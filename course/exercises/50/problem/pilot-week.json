@@ -1,5 +1,5 @@
 {
-  "_about": "Invented: week 3 of acme-travel's pilot. The gate report of step 4.5, accepted, and this week's contracts as build v0.4 read them.",
+  "_about": "Invented: week 3 of acme-travel's pilot. The gate report of step 4.5, accepted; the full signed golden set of step 3.2 (30 cases, the set the build was improved against, with the duplicate id of step 3.2's draft numbered acme-gs-30 before signing), of which the gate scored a ten-case extract; and this week's sixteen contracts as build v0.4 read them, the same contracts as week 3 of step 5.2's usage log.",
   "customer": "acme-travel",
   "build": "v0.4",
   "cases_passed": 10,
@@ -16,32 +16,70 @@
     "acme-gs-07",
     "acme-gs-08",
     "acme-gs-09",
-    "acme-gs-10"
+    "acme-gs-10",
+    "acme-gs-11",
+    "acme-gs-12",
+    "acme-gs-13",
+    "acme-gs-14",
+    "acme-gs-15",
+    "acme-gs-16",
+    "acme-gs-17",
+    "acme-gs-18",
+    "acme-gs-19",
+    "acme-gs-20",
+    "acme-gs-21",
+    "acme-gs-22",
+    "acme-gs-23",
+    "acme-gs-24",
+    "acme-gs-25",
+    "acme-gs-26",
+    "acme-gs-27",
+    "acme-gs-28",
+    "acme-gs-29",
+    "acme-gs-30"
   ],
   "contracts": [
     {
-      "id": "acme-ct-112",
-      "supplier": "Acme Lindos Studios",
+      "id": "acme-ct-113",
+      "supplier": "Acme Hillside Studios, Faliraki",
       "flagged": [],
       "for_person": null
     },
     {
-      "id": "acme-ct-113",
-      "supplier": "Acme Faliraki Suites",
+      "id": "acme-ct-114",
+      "supplier": "Acme Harbour Hotel, Rhodes Town",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-115",
+      "supplier": "Acme Olive Grove Suites, Lindos",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-116",
+      "supplier": "Acme Cliffside Apartments, Kallithea",
       "flagged": [],
       "for_person": null
     },
     {
       "id": "acme-ct-117",
-      "supplier": "Acme Kallithea Villas",
+      "supplier": "Acme Old Town Rooms, Rhodes Town",
       "flagged": [
         "release_days"
       ],
       "for_person": null
     },
     {
+      "id": "acme-ct-118",
+      "supplier": "Acme Bay Villas, Pefkos",
+      "flagged": [],
+      "for_person": null
+    },
+    {
       "id": "acme-ct-119",
-      "supplier": "Acme Pefkos Apartments",
+      "supplier": "Acme Hillside Studios, Faliraki",
       "flagged": [
         "season_start",
         "season_end"
@@ -49,10 +87,60 @@
       "for_person": null
     },
     {
+      "id": "acme-ct-120",
+      "supplier": "Acme Harbour Hotel, Rhodes Town",
+      "flagged": [],
+      "for_person": null
+    },
+    {
       "id": "acme-ct-121",
-      "supplier": "Acme Old Town Rooms",
+      "supplier": "Acme Olive Grove Suites, Lindos",
       "flagged": [],
       "for_person": "the reply was cut off at the token limit"
+    },
+    {
+      "id": "acme-ct-122",
+      "supplier": "Acme Cliffside Apartments, Kallithea",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-123",
+      "supplier": "Acme Old Town Rooms, Rhodes Town",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-124",
+      "supplier": "Acme Bay Villas, Pefkos",
+      "flagged": [
+        "cancellation"
+      ],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-125",
+      "supplier": "Acme Hillside Studios, Faliraki",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-126",
+      "supplier": "Acme Harbour Hotel, Rhodes Town",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-127",
+      "supplier": "Acme Olive Grove Suites, Lindos",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-128",
+      "supplier": "Acme Cliffside Apartments, Kallithea",
+      "flagged": [],
+      "for_person": null
     }
   ]
 }

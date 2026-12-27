@@ -6,7 +6,7 @@ Step 5.1's demo promises an adoption measure, and the gate cannot give it: a bui
 
 ## Theory
 
-**The usage log.** Each **event** is one recorded use: who (a user id, with a role, never a name), in which week of the pilot, and what happened. "opened" is the review screen opened; the three row events are a person's decision on one proposed catalogue row: accepted unchanged, edited before accepting, or rejected and typed by hand instead, each with the minutes it took. Recording this from the first day matters, because adoption cannot be measured backwards.
+**The usage log.** Each **event** is one recorded use: who (a user id, with a role, never a name; acme-u-90 is the sponsor, who is not an intended user), in which week of the pilot, and what happened. "opened" is the review screen opened; the three row events are a person's decision on one proposed catalogue row: accepted unchanged, edited before accepting, or rejected and typed by hand instead, each with its minutes: all the team's time on that contract, from opening its email to its row in the catalogue, a chase with the supplier and the contracts lead's check included, as the baseline counts them. Recording this from the first day matters, because adoption cannot be measured backwards.
 
 **The funnel.** Each stage keeps some of the people of the stage before it, and the biggest drop says what to fix:
 
@@ -21,7 +21,7 @@ Only intended users count: the sponsor looking at the screen is not adoption. **
 
 **The biggest drop.** The neighbouring stages that lose the most people, counted in people. At acme-travel it is tried to came back: 3 of 5 people lost. Most of the team tried it in week 1 and did not return. That points at the first week, at training or at the rows that were rejected then, not at the model. On a tie the earlier drop is named, because it is the one people meet first.
 
-**Hours saved, against the baseline.** [Step 1.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/12/README.md) measured the work by hand: 23.30 minutes a contract, 30 contracts a week, 11.7 hours. A row accepted or edited in the tool saves 23.30 minutes less the minutes it took. A rejected row costs its minutes, because the contract is then typed by hand as before. The minutes add up exactly, as `Decimal`, and the hours are rounded half up once, at the end. Week 3 saves 4.5 of the 11.7 hours: real, and less than half, which is the honest number to put in front of the sponsor.
+**Hours saved, against the baseline.** [Step 1.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/12/README.md) measured the work by hand: 23.3 minutes a contract (written 23.30 here), 30 contracts a week, 11.7 hours. Because a row's minutes count the same work as the baseline, a row accepted or edited in the tool saves 23.30 minutes less its minutes. A row edited after waiting for the supplier, such as acme-ct-117's missing release period, takes longer and saves less. A rejected row costs its minutes, because the contract is then typed by hand as before. The minutes add up exactly, as `Decimal`, and the hours are rounded half up once, at the end: 3.05 hours becomes 3.1, not 3.0, and rounding each row first would drift. Week 3 saves 4.1 of the 11.7 hours: real, and less than half, which is the honest number to put in front of the sponsor.
 
 **Monitoring in production** (dashboards, alerts, traces over live traffic) is [course 5, Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals)'s, and [Langfuse 101](https://github.com/IcodeNet/langfuse-101) shows a tracing tool; this step reads the log the build writes, with no extra service.
 
@@ -31,7 +31,7 @@ Only intended users count: the sponsor looking at the screen is not adoption. **
 
 ```question
 id: sponsor-counts
-prompt: The sponsor opens the screen in week 1 and accepts a row in week 3. How does that change the funnel?
+prompt: The sponsor opens the screen in weeks 1 and 3. How does that change the funnel?
 options:
   - Tried and came back go up by one
   - Not at all, because only the intended users count
@@ -72,7 +72,7 @@ answer: >-
   Most people tried it once and did not return, so the problem is in the first week: training, a confusing screen,
   or rows rejected then. Find out from the three who left, before improving the model.
 explanation: >-
-  The funnel says where people leave, not why. The why is a conversation, as in Module 1's interviews.
+  The funnel says where people leave, not why. The why is a conversation, as in [Module 1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/10/README.md)'s interviews.
 ```
 
 ## Hands-on
@@ -91,7 +91,7 @@ cd .workshop/tracks/python/playgrounds/52   # this step's folder: 52 is step 5.2
 python main.py
 ```
 
-It prints the funnel at week 3, the biggest drop, and 4.5 of 11.7 hours a week saved.
+It prints the funnel at week 3, the biggest drop, and 4.1 of 11.7 hours a week saved.
 
 ## Recap and next
 
