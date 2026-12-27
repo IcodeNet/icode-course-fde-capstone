@@ -1,5 +1,6 @@
 """Tests for step 4.4. They load rows into a catalogue in memory (SQLite): no network, no files written."""
 
+import sqlite3
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -77,10 +78,17 @@ def test_the_same_amount_written_differently_is_no_change():
     assert diff(db, [item(nightly_rate=Decimal("120"))]) == []
 
 
+def everything(db):
+    """Every column of every row, approved_by included."""
+    return db.execute("SELECT * FROM catalogue ORDER BY case_id").fetchall()
+
+
 def test_diff_changes_nothing():
     db = open_catalogue(CATALOGUE)
+    before = everything(db)
     diff(db, APPROVED)
     assert set(stored(db)) == {"acme-ct-01", "acme-ct-02", "acme-ct-04"}
+    assert everything(db) == before
 
 
 # load
@@ -123,3 +131,17 @@ def test_money_is_stored_exactly():
 
 def test_an_empty_load_does_nothing():
     assert load(open_catalogue(), []) == (0, 0, 0)
+
+
+@pytest.mark.parametrize("blank", ["", "   "])
+def test_blank_text_is_empty(blank):
+    assert not_ready([item(currency=blank)]) == ["acme-ct-90: currency is empty"]
+
+
+def test_zero_is_a_value_not_an_empty_field():
+    assert not_ready([item(release_days=0)]) == []
+
+
+def test_a_missing_rate_is_stored_as_null_and_refused_by_the_schema():
+    with pytest.raises(sqlite3.IntegrityError):
+        open_catalogue([item(nightly_rate=None)])
