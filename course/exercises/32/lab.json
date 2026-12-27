@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The golden set and the specification the customer signs",
+  "description": "Check acme-travel's evaluation specification: 30 invented contracts with agreed readings, every trap of step 1.3 covered at least twice, critical cases that test the costly fields, readings consistent with their traps, a pass mark, and the contracts lead's sign-off.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement trap_coverage and spec_problems in main.py, then run the tests."
+}

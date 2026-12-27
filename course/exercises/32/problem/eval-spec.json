@@ -1,0 +1,609 @@
+{
+ "_about": "Invented golden set and evaluation specification for acme-travel's supplier contract and rate extractor: 30 contracts with the readings the contracts team agreed, the traps each holds, and which cases are critical. It is not signed yet, and has gaps on purpose, for the step's code to find. test_main.py pins the counts, so edit by hand and update the lesson's figures.",
+ "customer": "acme-travel",
+ "version": 1,
+ "criteria": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6"
+ ],
+ "pass_mark": 0.95,
+ "prepared_on": "2027-01-19",
+ "signed_off_by": null,
+ "signed_on": null,
+ "cases": [
+  {
+   "id": "acme-gs-01",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "text": "Double room: GBP 107.00 per room per night, 15 April 2027 to 31 October 2027. Release: 7 days before arrival. Cancellation: free until 21 days before arrival, then 100% of the stay.",
+   "traps": [],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "107.00",
+    "currency": "GBP",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 7,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 100
+    }
+   }
+  },
+  {
+   "id": "acme-gs-02",
+   "supplier": "Acme Olive Grove Suites, Lindos",
+   "text": "Junior suite: GBP 63.00 per suite per night, 15 April 2027 to 31 October 2027. Release: 14 days before arrival. Cancellation: free until 14 days before arrival, then 25% of the stay.",
+   "traps": [],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "63.00",
+    "currency": "GBP",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 14,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-03",
+   "supplier": "Acme Cliffside Apartments, Kallithea",
+   "text": "One-bedroom apartment: EUR 217.00 per apartment per night, 15 April 2027 to 31 October 2027. Release: 14 days before arrival. Cancellation: free until 30 days before arrival, then 25% of the stay.",
+   "traps": [],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "217.00",
+    "currency": "EUR",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-04",
+   "supplier": "Acme Old Town Rooms, Rhodes Town",
+   "text": "Standard double: GBP 199.00 per room per night, 15 April 2027 to 31 October 2027. Release: 14 days before arrival. Cancellation: free until 7 days before arrival, then 50% of the stay.",
+   "traps": [],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "199.00",
+    "currency": "GBP",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 7,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-05",
+   "supplier": "Acme Bay Villas, Pefkos",
+   "text": "Two-bedroom villa: GBP 165.00 per villa per night, 1 June 2027 to 15 September 2027. Release: 10 days before arrival. Cancellation: free until 30 days before arrival, then 100% of the stay.",
+   "traps": [],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "165.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 10,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 100
+    }
+   }
+  },
+  {
+   "id": "acme-gs-06",
+   "supplier": "Acme Hillside Studios, Faliraki",
+   "text": "Studio for two: EUR 218.00 per studio per night, 1 June 2027 to 15 September 2027. Release: 30 days before arrival. Cancellation: free until 14 days before arrival, then 50% of the stay.",
+   "traps": [],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "218.00",
+    "currency": "EUR",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 30,
+    "cancellation": {
+     "free_until_days": 14,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-07",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "text": "Double room: GBP 279.00 per room per night, 1 June 2027 to 15 September 2027. Cancellation: free until 14 days before arrival, then 100% of the stay.",
+   "traps": [
+    "no_release"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "279.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": null,
+    "cancellation": {
+     "free_until_days": 14,
+     "charge_percent": 100
+    }
+   }
+  },
+  {
+   "id": "acme-gs-08",
+   "supplier": "Acme Olive Grove Suites, Lindos",
+   "text": "Junior suite: GBP 194.00 per suite per night, 1 May 2027 to 30 September 2027. Cancellation: free until 30 days before arrival, then 25% of the stay.",
+   "traps": [
+    "no_release"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "194.00",
+    "currency": "GBP",
+    "season_start": "2027-05-01",
+    "season_end": "2027-09-30",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-09",
+   "supplier": "Acme Cliffside Apartments, Kallithea",
+   "text": "One-bedroom apartment: GBP 264.00 per apartment per night, 1 May 2027 to 30 September 2027. Cancellation: free until 7 days before arrival, then 25% of the stay.",
+   "traps": [
+    "no_release"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "264.00",
+    "currency": "GBP",
+    "season_start": "2027-05-01",
+    "season_end": "2027-09-30",
+    "release_days": null,
+    "cancellation": {
+     "free_until_days": 7,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-10",
+   "supplier": "Acme Old Town Rooms, Rhodes Town",
+   "text": "Standard double: GBP 248.00 per room per night, 1 June 2027 to 15 September 2027. Cancellation: free until 7 days before arrival, then 100% of the stay.",
+   "traps": [
+    "no_release"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "248.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": null,
+    "cancellation": {
+     "free_until_days": 7,
+     "charge_percent": 100
+    }
+   }
+  },
+  {
+   "id": "acme-gs-11",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "text": "Double room: GBP 175.00 per person per night, based on two sharing, 15 April 2027 to 31 October 2027. Release: 14 days before arrival. Cancellation: free until 21 days before arrival, then 25% of the stay.",
+   "traps": [
+    "per_person"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "350.00",
+    "currency": "GBP",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-12",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "text": "Double room: GBP 247.00 per person per night, based on two sharing, 1 May 2027 to 30 September 2027. Release: 7 days before arrival. Cancellation: free until 21 days before arrival, then 25% of the stay.",
+   "traps": [
+    "per_person"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "494.00",
+    "currency": "GBP",
+    "season_start": "2027-05-01",
+    "season_end": "2027-09-30",
+    "release_days": 7,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-13",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "text": "Double room: GBP 136.00 per person per night, based on two sharing, 15 April 2027 to 31 October 2027. Release: 14 days before arrival. Cancellation: free until 30 days before arrival, then 50% of the stay.",
+   "traps": [
+    "per_person"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "272.00",
+    "currency": "GBP",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-14",
+   "supplier": "Acme Olive Grove Suites, Lindos",
+   "text": "Junior suite: EUR 205.00 per suite per night, 15/4/27 to 31/10/27. Release: 21 days before arrival. Cancellation: free until 21 days before arrival, then 100% of the stay.",
+   "traps": [
+    "numeric_dates"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "205.00",
+    "currency": "EUR",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 21,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 100
+    }
+   }
+  },
+  {
+   "id": "acme-gs-15",
+   "supplier": "Acme Cliffside Apartments, Kallithea",
+   "text": "One-bedroom apartment: GBP 191.00 per apartment per night, 15/4/27 to 31/10/27. Release: 7 days before arrival. Cancellation: free until 21 days before arrival, then 50% of the stay.",
+   "traps": [
+    "numeric_dates"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "191.00",
+    "currency": "GBP",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 7,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-16",
+   "supplier": "Acme Old Town Rooms, Rhodes Town",
+   "text": "Standard double: GBP 102.00 per room per night, 1/6/27 to 15/9/27. Release: 21 days before arrival. Cancellation: free until 7 days before arrival, then 50% of the stay.",
+   "traps": [
+    "numeric_dates"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "102.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 21,
+    "cancellation": {
+     "free_until_days": 7,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-17",
+   "supplier": "Acme Bay Villas, Pefkos",
+   "text": "Two-bedroom villa: GBP 207.00 per villa per night, 1/6/27 to 15/9/27. Release: 30 days before arrival. Cancellation: free until 30 days before arrival, then 50% of the stay.",
+   "traps": [
+    "numeric_dates"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "207.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 30,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-18",
+   "supplier": "Acme Hillside Studios, Faliraki",
+   "text": "Studio for two: 203.00 per studio per night, 1 June 2027 to 15 September 2027. Release: 30 days before arrival. Cancellation: free until 30 days before arrival, then 50% of the stay.",
+   "traps": [
+    "no_currency"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "203.00",
+    "currency": null,
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 30,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-19",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "text": "Double room: 193.00 per room per night, 15 April 2027 to 31 October 2027. Release: 7 days before arrival. Cancellation: free until 21 days before arrival, then 25% of the stay.",
+   "traps": [
+    "no_currency"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "193.00",
+    "currency": null,
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 7,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-20",
+   "supplier": "Acme Olive Grove Suites, Lindos",
+   "text": "Junior suite: 168.00 per suite per night, 15 April 2027 to 31 October 2027. Release: 14 days before arrival. Cancellation: free until 30 days before arrival, then 100% of the stay.",
+   "traps": [
+    "no_currency"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "168.00",
+    "currency": null,
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 100
+    }
+   }
+  },
+  {
+   "id": "acme-gs-21",
+   "supplier": "Acme Cliffside Apartments, Kallithea",
+   "text": "One-bedroom apartment: EUR 64.00 per apartment per night, 15 April 2027 to 31 October 2027. Release: 10 days before arrival. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 25% of the stay.",
+   "traps": [
+    "cancellation_in_prose"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "64.00",
+    "currency": "EUR",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 10,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-22",
+   "supplier": "Acme Old Town Rooms, Rhodes Town",
+   "text": "Standard double: GBP 181.00 per room per night, 15 April 2027 to 31 October 2027. Release: 7 days before arrival. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 100% of the stay.",
+   "traps": [
+    "cancellation_in_prose"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "181.00",
+    "currency": "GBP",
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 7,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 100
+    }
+   }
+  },
+  {
+   "id": "acme-gs-23",
+   "supplier": "Acme Bay Villas, Pefkos",
+   "text": "Two-bedroom villa: GBP 201.00 per villa per night, 1 June 2027 to 15 September 2027. Release: 7 days before arrival. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 50% of the stay.",
+   "traps": [
+    "cancellation_in_prose"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "201.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 7,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-24",
+   "supplier": "Acme Hillside Studios, Faliraki",
+   "text": "Studio for two: GBP 103.00 per studio per night, 1 June 2027 to 15 September 2027. Release: 14 days before arrival. Cancellations received 14 days or more before arrival are free of charge; after that the supplier charges 100% of the stay.",
+   "traps": [
+    "cancellation_in_prose"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "103.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 14,
+    "cancellation": {
+     "free_until_days": 14,
+     "charge_percent": 100
+    }
+   }
+  },
+  {
+   "id": "acme-gs-25",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "text": "Double room: GBP 238.00 per room per night, 1 May 2027 to 30 September 2027. Release: 30 days before arrival.",
+   "traps": [
+    "no_cancellation"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "238.00",
+    "currency": "GBP",
+    "season_start": "2027-05-01",
+    "season_end": "2027-09-30",
+    "release_days": 30,
+    "cancellation": null
+   }
+  },
+  {
+   "id": "acme-gs-26",
+   "supplier": "Acme Olive Grove Suites, Lindos",
+   "text": "Junior suite: GBP 117.00 per suite per night, 1/6/27 to 15/9/27. Cancellation: free until 7 days before arrival, then 50% of the stay.",
+   "traps": [
+    "no_release",
+    "numeric_dates"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "117.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": null,
+    "cancellation": {
+     "free_until_days": 7,
+     "charge_percent": 50
+    }
+   }
+  },
+  {
+   "id": "acme-gs-27",
+   "supplier": "Acme Harbour Hotel, Rhodes Town",
+   "text": "Double room: 239.00 per person per night, based on two sharing, 15 April 2027 to 31 October 2027. Release: 21 days before arrival. Cancellation: free until 30 days before arrival, then 25% of the stay.",
+   "traps": [
+    "per_person",
+    "no_currency"
+   ],
+   "critical": false,
+   "agreed": {
+    "nightly_rate": "478.00",
+    "currency": null,
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": 21,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-28",
+   "supplier": "Acme Old Town Rooms, Rhodes Town",
+   "text": "Standard double: GBP 67.00 per room per night, 1 June 2027 to 15 September 2027. Cancellations received 30 days or more before arrival are free of charge; after that the supplier charges 25% of the stay.",
+   "traps": [
+    "no_release",
+    "cancellation_in_prose"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "67.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": null,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-29",
+   "supplier": "Acme Bay Villas, Pefkos",
+   "text": "Two-bedroom villa: GBP 101.00 per villa per night, 1/6/27 to 15/9/27. Release: 30 days before arrival. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 25% of the stay.",
+   "traps": [
+    "numeric_dates",
+    "cancellation_in_prose"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "101.00",
+    "currency": "GBP",
+    "season_start": "2027-06-01",
+    "season_end": "2027-09-15",
+    "release_days": 30,
+    "cancellation": {
+     "free_until_days": 21,
+     "charge_percent": 25
+    }
+   }
+  },
+  {
+   "id": "acme-gs-29",
+   "supplier": "Acme Hillside Studios, Faliraki",
+   "text": "Studio for two: 121.00 per studio per night, 15 April 2027 to 31 October 2027. Cancellation: free until 30 days before arrival, then 50% of the stay.",
+   "traps": [
+    "no_currency",
+    "no_release"
+   ],
+   "critical": true,
+   "agreed": {
+    "nightly_rate": "121.00",
+    "currency": null,
+    "season_start": "2027-04-15",
+    "season_end": "2027-10-31",
+    "release_days": null,
+    "cancellation": {
+     "free_until_days": 30,
+     "charge_percent": 50
+    }
+   }
+  }
+ ]
+}
