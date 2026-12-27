@@ -2,7 +2,7 @@
 
 ## Concept
 
-Step 7.1's pattern tells the next team what to do and where to start. "Where to start" is usually last year's folder, copied, with the old customer's name searched for and replaced, and missed in a heading or two; and a signed specification from the old customer, sitting in the new folder as if it applied. A **starter kit** does it in code: one call makes a new engagement's folder from templates, with the new customer's names filled in and nothing of the old one left.
+[Step 7.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/70/README.md)'s pattern tells the next team what to do and where to start. "Where to start" is usually last year's folder, copied, with the old customer's name searched for and replaced, and missed in a heading or two; and a signed specification from the old customer, sitting in the new folder as if it applied. A **starter kit** does it in code: one call makes a new engagement's folder from templates, with the new customer's names filled in and nothing of the old one left.
 
 ## Theory
 
@@ -85,4 +85,4 @@ It makes acme-excursions' folder in a temporary folder, lists its six files, and
 
 ## Recap and next
 
-The next engagement starts from templates, filled exactly, all or none, never over anyone's work, with an unsigned specification for the new customer to agree. **Next:** step 7.3 counts the needs that keep coming back across engagements, for the product team.
+The next engagement starts from templates, filled exactly, all or none, never over anyone's work, with an unsigned specification for the new customer to agree. **Next:** [step 7.3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/74/README.md) counts the needs that keep coming back across engagements, for the product team.
