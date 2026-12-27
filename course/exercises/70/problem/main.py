@@ -46,6 +46,11 @@ def load_findings(path: Path = HERE / "findings.json") -> dict[str, Finding]:
     return {item["id"]: Finding.model_validate(item) for item in data["findings"]}
 
 
+def headings(text: str) -> list[str]:
+    """Every "## " heading, in order, repeats included. Given: nothing to write."""
+    return [line[3:].strip() for line in text.splitlines() if line.startswith("## ")]
+
+
 def sections(text: str) -> dict[str, list[str]]:
     """Each "## " section, with its lines stripped and blank lines left out. Given: nothing to write."""
     found: dict[str, list[str]] = {}
@@ -92,8 +97,8 @@ def trap_problems(lines: list[str], findings: dict[str, Finding]) -> list[str]:
 def pattern_problems(text: str, findings: dict[str, Finding]) -> list[str]:
     """Every problem with a pattern, in this order:
 
-    - The sections not exactly SECTIONS, in order: "the pattern's sections are <SECTIONS joined with ", ">, in this
-      order", and nothing else is checked.
+    - The headings (`headings`, repeats included) not exactly SECTIONS, in order: "the pattern's sections are
+      <SECTIONS joined with ", ">, in this order", and nothing else is checked.
     - Problem, Context and Design, each with fewer than MIN_WORDS words: "<section>: too short to stand on its own"
     - Each of GENERAL, in order, with a line that matches NAMES: "<section>: names a customer or a supplier; write it
       for the next customer"

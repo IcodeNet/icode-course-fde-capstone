@@ -1455,8 +1455,8 @@ PLANTED = [
     (
         "70",
         "sections in any order pass",
-        "    if list(found) != list(SECTIONS):",
-        "    if set(found) != set(SECTIONS):",
+        "    if headings(text) != list(SECTIONS):",
+        "    if set(headings(text)) != set(SECTIONS):",
     ),
     (
         "70",
@@ -1689,6 +1689,12 @@ PLANTED = [
         "text before the first section is not checked",
         "    for line in [*filter(None, before), *(line for name in SECTIONS for line in found[name])]:",
         "    for line in [line for name in SECTIONS for line in found[name]]:",
+    ),
+    (
+        "70",
+        "a repeated heading merges into the first",
+        "    if headings(text) != list(SECTIONS):",
+        "    if list(found) != list(SECTIONS):",
     ),
 ]
 

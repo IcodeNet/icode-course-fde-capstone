@@ -219,3 +219,10 @@ def test_your_pattern_uses_the_whole_structure_and_ties_traps_to_findings():
     found = sections(own())
     assert list(found) == list(SECTIONS)
     assert len([line for line in found["Traps"] if line.startswith("- T")]) >= 3
+
+
+def test_a_section_heading_given_twice_is_named():
+    text = GOOD + "\n## Traps\n- T9: An extra trap with nothing behind it at all\n"
+    assert pattern_problems(text, FINDINGS) == [
+        "the pattern's sections are Problem, Context, Design, Traps, Evidence, Template, Review, in this order"
+    ]
