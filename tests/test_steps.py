@@ -39,6 +39,11 @@ LEARNER_FUNCTIONS = {
     "30": {"vague_words", "criteria_problems"},
     "32": {"trap_coverage", "spec_problems"},
     "34": {"failed_fields", "gate", "report"},
+    "40": {"read_money", "read_date", "read_terms"},
+    "42": {"reply_text", "extract"},
+    "44": {"unit_rate", "rule_flags", "review_queue"},
+    "46": {"not_ready", "diff", "load"},
+    "48": {"run_build", "gate_report", "accept"},
 }
 
 
@@ -243,3 +248,21 @@ def test_every_customer_and_supplier_is_synthetic(step):
     for path in given_json(step):
         for key, name in names_in(json.loads(path.read_text(encoding="utf-8"))):
             assert name.startswith(prefixes[key]), f"{step}: {path.name} names the {key} {name!r}"
+
+
+def test_one_supplier_list_agrees_with_the_signed_golden_set():
+    """Step 4.3's supplier list, step 4.5's PAID_IN and the golden set of step 3.2 tell one story."""
+    listed = json.loads((EXERCISES / "44" / "solution" / "extractions.json").read_text(encoding="utf-8"))["currencies"]
+    paid_in = {entry["supplier"]: tuple(entry["paid_in"]) for entry in listed}
+    source = (EXERCISES / "48" / "solution" / "main.py").read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    build = next(
+        ast.literal_eval(node.value)
+        for node in tree.body
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", None) == "PAID_IN"
+    )
+    assert all(paid_in[supplier] == currencies for supplier, currencies in build.items())
+    spec = json.loads((EXERCISES / "32" / "solution" / "eval-spec.json").read_text(encoding="utf-8"))
+    for case in spec["cases"]:
+        currency = case["agreed"].get("currency")
+        assert currency is None or currency in paid_in[case["supplier"]], case["id"]

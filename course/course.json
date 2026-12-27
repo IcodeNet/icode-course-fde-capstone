@@ -155,6 +155,54 @@
           ]
         }
       ]
+    },
+    {
+      "id": "module-04-thin-build",
+      "title": "Module 4 · The thin build",
+      "exercises": [
+        {
+          "id": "extractor-contract",
+          "title": "The extractor's contract",
+          "steps": [
+            "40"
+          ]
+        },
+        {
+          "id": "recorded-extraction",
+          "title": "Extraction on recorded replies",
+          "steps": [
+            "42"
+          ]
+        },
+        {
+          "id": "rules-in-code",
+          "title": "Rules in code, and a person for the rest",
+          "steps": [
+            "44"
+          ]
+        },
+        {
+          "id": "into-the-catalogue",
+          "title": "Into the catalogue",
+          "steps": [
+            "46"
+          ]
+        },
+        {
+          "id": "gate-on-every-change",
+          "title": "The gate on every change",
+          "steps": [
+            "48"
+          ]
+        },
+        {
+          "id": "module-04-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "49"
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Extraction on recorded replies",
+  "description": "Call the Anthropic Messages API once per supplier contract, asking for its terms as JSON, and read the reply the way course 2 teaches: the stop reason first, then the text, one repair at most, and a person for anything unclear, all on recorded replies played through httpx2's MockTransport.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement reply_text and extract in main.py, then run the tests."
+}
