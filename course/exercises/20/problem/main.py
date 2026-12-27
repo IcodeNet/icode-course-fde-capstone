@@ -71,6 +71,43 @@ def real_problem_evidence(brief: str) -> set[str]:
     return {name for line in sections(brief).get("Real problem", []) for name in cited_ids(line)}
 
 
+# What acme-travel's brief requires the scope to state, as a pattern a line must match: the section, a short name,
+# and the pattern, matched in lower case. A line that matches still does not count if it carries a negation anywhere
+# (see NEGATION), except inside one of the ALLOWED phrases, which forbid the very thing the scope rules out.
+REQUIRED = (
+    ("In scope", "the release period", r"\brelease period\b"),
+    ("In scope", "flagged gaps", r"\bflag\w*\b.*\b(missing|absent|gaps?)\b"),
+    ("In scope", "a person's approval", r"\ba person approves\b.*\bbefore\b"),
+    ("Out of scope", "the booking system", r"\bbooking system\b"),
+    (
+        "Assumptions",
+        "the data processing agreement",
+        r"\ba data processing agreement is in place\b.*\(confirmed by: data protection officer\)",
+    ),
+)
+NEGATION = re.compile(
+    r"\b(not|no|never|without|nobody|no one|nothing|isn't|doesn't|don't|cannot|can't)\b|anything other than"
+)
+ALLOWED = re.compile(r"\bnever (guess|substitute a default|use a default)")
+
+
+def states(line: str, pattern: str) -> bool:
+    """True when a line matches a REQUIRED pattern and carries no negation outside the ALLOWED phrases. Given: nothing
+    to write."""
+    text = line.lower()
+    return bool(re.search(pattern, text)) and not NEGATION.search(ALLOWED.sub(" ", text))
+
+
+def missing_facts(text: str) -> list[str]:
+    """For each REQUIRED fact that no line of its section states: "<section>: state <name>". Given: nothing to write."""
+    found = sections(text)
+    return [
+        f"{section}: state {name}"
+        for section, name, pattern in REQUIRED
+        if not any(states(line, pattern) for line in found.get(section, []))
+    ]
+
+
 def confirmer(line: str) -> str | None:
     """The role in an assumption's "(confirmed by: <role>)", stripped, or None when the line has none."""
     raise NotImplementedError("Not implemented: confirmer")
@@ -100,5 +137,7 @@ def scope_problems(text: str, brief: str, stakeholders: tuple[str, ...] = STAKEH
 if __name__ == "__main__":
     scope = (HERE / "scope-of-work.md").read_text(encoding="utf-8")
     brief = (HERE / "discovery-brief.md").read_text(encoding="utf-8")
-    for line in scope_problems(scope, brief) or ["The scope of work is ready for the sponsor to sign off."]:
+    for line in scope_problems(scope, brief) + missing_facts(scope) or [
+        "The scope of work is ready for the sponsor to sign off."
+    ]:
         print(line)

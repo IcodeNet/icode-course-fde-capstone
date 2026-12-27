@@ -1,11 +1,10 @@
 """Tests for step 2.1. They check scopes made here, then your own scope in scope-of-work.md: no network."""
 
-import re
 from pathlib import Path
 
 import pytest
 
-from main import SECTIONS, confirmer, scope_problems, sections
+from main import REQUIRED, SECTIONS, confirmer, missing_facts, scope_problems, sections, states
 
 HERE = Path(__file__).parent
 BRIEF = (HERE / "discovery-brief.md").read_text(encoding="utf-8")
@@ -191,39 +190,6 @@ def test_words_are_counted_without_the_id_citations_and_confirmer():
 
 # Your scope: write scope-of-work.md for acme-travel, then these tests check it, line by line.
 
-# A line that states a fact and then reverses it does not count: "nobody approves", "never flag", "anything other than
-# the booking system", "a default value".
-REVERSED = re.compile(r"\b(nobody|no one|default|anything other than)\b")
-
-
-def states(line: str, fact: str) -> bool:
-    """True when a line names the fact and does not reverse it."""
-    text = line.lower()
-    if fact not in text or REVERSED.search(text):
-        return False
-    return not re.search(rf"\b(never|not|no)\s+(\w+\s+)?{re.escape(fact)}", text)
-
-
-def dpa_assumed(lines: list[str]) -> bool:
-    """True when one assumption names the data processing agreement, says it is in place, and is confirmed by the data
-    protection officer."""
-    for line in lines:
-        text = line.lower()
-        if (
-            "data processing agreement" in text
-            and confirmer(line) == "data protection officer"
-            and not re.search(r"\b(no|without|not needed|unnecessary)\b", text)
-        ):
-            return True
-    return False
-
-
-FACTS = [
-    ("In scope", "release period", "cover the release period, where the costly mistakes are"),
-    ("In scope", "flag", "flag the fields a contract does not state, rather than guess them"),
-    ("In scope", "approve", "keep a person's approval before anything enters the catalogue"),
-    ("Out of scope", "booking system", "keep writes to the booking system out of scope, as the IT lead asks"),
-]
 JUNK_SCOPE = """# Scope of work
 
 ## Goal
@@ -260,36 +226,63 @@ def test_your_scope_has_at_least_four_items_in_scope_and_three_assumptions():
     assert len(found.get("Assumptions", [])) >= 3, "Assumptions: name at least three"
 
 
-@pytest.mark.parametrize(("section", "fact", "why"), FACTS)
-def test_your_scope_states_what_the_brief_requires(section, fact, why):
-    assert any(states(line, fact) for line in sections(yours()).get(section, [])), f"{section}: {why}"
+def test_your_scope_states_what_the_brief_requires():
+    assert missing_facts(yours()) == []
 
 
-def test_your_scope_assumes_a_data_processing_agreement_confirmed_by_the_data_protection_officer():
-    assert dpa_assumed(sections(yours()).get("Assumptions", [])), (
-        "Assumptions: assume a data processing agreement for contract text, confirmed by the data protection officer"
-    )
-
-
-def test_a_scope_that_reverses_every_rule_passes_the_code_and_fails_these_checks():
+def test_a_scope_that_reverses_every_rule_passes_the_code_and_fails_the_facts():
     # The form is right, so scope_problems finds nothing: only the checks on the content catch it.
     assert scope_problems(JUNK_SCOPE, BRIEF) == []
-    found = sections(JUNK_SCOPE)
-    failed = [fact for section, fact, _ in FACTS if not any(states(line, fact) for line in found[section])]
-    assert failed == ["flag", "approve", "booking system"]
-    assert not dpa_assumed(found["Assumptions"])
+    assert missing_facts(JUNK_SCOPE) == [
+        "In scope: state the release period",
+        "In scope: state flagged gaps",
+        "In scope: state a person's approval",
+        "Out of scope: state the booking system",
+        "Assumptions: state the data processing agreement",
+    ]
+
+
+PATTERNS = {name: pattern for _, name, pattern in REQUIRED}
 
 
 @pytest.mark.parametrize(
     ("line", "fact", "stated"),
     [
-        ("- S2: Flag for a person every field a contract does not state, and never guess one [N4].", "flag", True),
-        ("- S2: Never flag a field [N4].", "flag", False),
-        ("- S5: A person must approve every row [N3].", "approve", True),
-        ("- S5: No one has to approve the rows [N3].", "approve", False),
-        ("- O1: Writing to the booking system [N16].", "booking system", True),
-        ("- O1: Not the booking system, but everything else [N16].", "booking system", False),
+        ("- S2: Flag every absent field and never substitute a default value [N4].", "flagged gaps", True),
+        ("- S2: Flag every missing field, never use a default value [N4].", "flagged gaps", True),
+        ("- S2: Flag for a person every missing field, and never guess one [N4].", "flagged gaps", True),
+        ("- S2: Flag no missing fields; always guess their values [N4].", "flagged gaps", False),
+        ("- S2: Flag the supplier in the catalogue for a person [N4].", "flagged gaps", False),
+        (
+            "- S5: A person approves every proposed row before it enters the catalogue [N3].",
+            "a person's approval",
+            True,
+        ),
+        (
+            "- S5: A person does not need to approve any row before it enters the catalogue [N3].",
+            "a person's approval",
+            False,
+        ),
+        ("- S5: The contracts lead may approve rows later, if there is time [N3].", "a person's approval", False),
+        (
+            "- A1: A data processing agreement is in place for contract text (confirmed by: data protection officer).",
+            "the data processing agreement",
+            True,
+        ),
+        (
+            "- A1: A data processing agreement is not in place for contract text "
+            "(confirmed by: data protection officer).",
+            "the data processing agreement",
+            False,
+        ),
+        (
+            "- A1: A data processing agreement is in place for contract text (confirmed by: sponsor).",
+            "the data processing agreement",
+            False,
+        ),
+        ("- O1: Writing to the booking system, which the nightly export does [N16].", "the booking system", True),
+        ("- O1: Anything other than the booking system is out of scope here.", "the booking system", False),
     ],
 )
-def test_a_fact_counts_only_when_it_is_not_reversed(line, fact, stated):
-    assert states(line, fact) is stated
+def test_a_fact_counts_only_when_its_line_states_it_without_a_negation(line, fact, stated):
+    assert states(line, PATTERNS[fact]) is stated

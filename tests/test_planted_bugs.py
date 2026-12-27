@@ -461,6 +461,42 @@ PLANTED = [
         "        if len(text.split()) < MIN_WORDS:",
         "        if not text:",
     ),
+    (
+        "20",
+        "a negation anywhere in the line is not checked",
+        '    return bool(re.search(pattern, text)) and not NEGATION.search(ALLOWED.sub(" ", text))',
+        "    return bool(re.search(pattern, text))",
+    ),
+    (
+        "20",
+        "an allowed phrase such as never guess counts as a negation",
+        'not NEGATION.search(ALLOWED.sub(" ", text))',
+        "not NEGATION.search(text)",
+    ),
+    (
+        "20",
+        "the agreement needs no confirmation by the data protection officer",
+        'r"\\ba data processing agreement is in place\\b.*\\(confirmed by: data protection officer\\)",',
+        'r"\\ba data processing agreement is in place\\b",',
+    ),
+    (
+        "20",
+        "any mention of approval counts",
+        'r"\\ba person approves\\b.*\\bbefore\\b"',
+        'r"\\bapprov"',
+    ),
+    (
+        "20",
+        "any flag counts as flagged gaps",
+        'r"\\bflag\\w*\\b.*\\b(missing|absent|gaps?)\\b"',
+        'r"\\bflag"',
+    ),
+    (
+        "20",
+        "an Anything other than line counts",
+        '\\b|anything other than"',
+        '\\b"',
+    ),
 ]
 
 

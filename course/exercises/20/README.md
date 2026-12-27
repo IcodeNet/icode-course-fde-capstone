@@ -21,7 +21,17 @@ Module 1 ends with a discovery brief that the sponsor signs: the request, the re
 
 **Assumptions have owners.** An assumption is a fact the plan depends on and nobody has checked yet: that a service account can read the mailbox, that contract text may go to a provider in the EU. Each one names the role that confirms it, so it gets checked by the person who knows, before the build depends on it. "(confirmed by: sponsor)" for a question about data protection is a signature in the wrong place, and the review of the scope is where someone says so.
 
-**What the code checks, and what it cannot.** `scope_problems` checks the form, and a scope can pass it while saying the opposite of what it should, such as "nobody needs to approve a row". So the tests on your own scope read it line by line: each required fact needs a line that states it and does not reverse it with "nobody", "no one", "never", "not", "a default" or "anything other than", and the data processing agreement needs an assumption that says it is in place and is confirmed by the data protection officer. `scope_problems` checks four sections, items with their ids, ids used once, at least six words to each item, every item in scope tracing to the real problem, at least two exclusions, nothing both in and out, and a confirmer on the map for every assumption. Your own scope is also checked for what this brief requires: the release period, flagged gaps and a person's approval in scope, the booking system out, and a data processing agreement confirmed by the data protection officer. Whether the goal is the right size, or an assumption the right one, is for you and the sponsor to judge.
+**What the code checks, and what it cannot.** `scope_problems` checks the form, and a scope can pass it while saying the opposite of what it should, such as "nobody needs to approve a row". So the tests on your own scope read it line by line, for what acme-travel's brief requires, written so that a line has to say it plainly:
+
+| Section | A line that counts says | For example |
+|---|---|---|
+| In scope | the release period | S4: Propose the release period once, for both the catalogue and the allocation tracker |
+| In scope | flag, with missing, absent or gaps | S2: Flag for a person every missing field, leave it empty, and never guess one |
+| In scope | a person approves, then before | S5: A person approves every proposed row before it enters the catalogue |
+| Out of scope | the booking system | O1: Writing to the booking system, which only the nightly export does today |
+| Assumptions | a data processing agreement is in place, confirmed by the data protection officer | A1: A data processing agreement is in place with the model provider … (confirmed by: data protection officer) |
+
+A line that matches still does not count if it carries a negation anywhere: not, no, never, without, nobody, no one, nothing, isn't, doesn't, don't, cannot, can't, or "anything other than". The one exception is a phrase that forbids what the scope rules out: "never guess", "never substitute a default", "never use a default". So "A person does not need to approve any row" and "Flag no missing fields" do not count, and "Flag every absent field and never substitute a default value" does. The patterns are `REQUIRED` in `main.py`, and `python main.py` says which fact a scope still has to state. `scope_problems` checks four sections, items with their ids, ids used once, at least six words to each item, every item in scope tracing to the real problem, at least two exclusions, nothing both in and out, and a confirmer on the map for every assumption. Your own scope is also checked for what this brief requires: the release period, flagged gaps and a person's approval in scope, the booking system out, and a data processing agreement confirmed by the data protection officer. Whether the goal is the right size, or an assumption the right one, is for you and the sponsor to judge.
 
 ## Check questions
 
@@ -89,7 +99,7 @@ cd .workshop/tracks/python/playgrounds/20   # this step's folder: 20 is step 2.1
 python main.py
 ```
 
-It lists every problem with your scope, or prints "The scope of work is ready for the sponsor to sign off." With the starter's empty scope it lists the four empty sections.
+It lists every problem with your scope, then every fact it still has to state, or prints "The scope of work is ready for the sponsor to sign off." With the starter's empty scope it lists the four empty sections.
 
 ## Recap and next
 
