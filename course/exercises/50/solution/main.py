@@ -29,6 +29,8 @@ PERCENT = re.compile(r"(?<![0-9.])([0-9]+(?:\.[0-9]+)?) ?(?:%|per ?cent\b)")
 CHOSEN_BY = re.compile(r"\(chosen by: ([^)]*)\)")
 # A line that says what the build does must say it, not deny it.
 NEGATION = re.compile(r"\b(not|no|never|without|nobody|nothing|cannot|can't|doesn't|don't|isn't|won't)\b")
+# The whole forms that count as a word in `says`: a word not listed is matched as it is.
+FORMS = {"flag": ("flag", "flags", "flagged")}
 # How the fields of step 4.1 are said in words.
 FIELD_WORDS = {
     "nightly_rate": "rate",
@@ -91,10 +93,15 @@ def sections(text: str) -> dict[str, list[str]]:
 
 
 def says(line: str, *words: str) -> bool:
-    """Whether a line holds every one of the words, in lower case, each starting a word ("flags" holds "flag",
-    "unflagged" does not), and no negation. Given: nothing to write."""
+    """Whether a line holds every one of the words, in lower case, each as a whole word (see FORMS: "flags" and
+    "flagged" hold "flag", "unflagged" and "flagless" do not), and no negation. Given: nothing to write."""
     lower = line.lower()
-    return all(re.search(rf"(?<![a-z]){re.escape(word)}", lower) for word in words) and not NEGATION.search(lower)
+
+    def held(word: str) -> bool:
+        forms = "|".join(map(re.escape, FORMS.get(word, (word,))))
+        return re.search(rf"(?<![a-z])(?:{forms})(?![a-z])", lower) is not None
+
+    return all(held(word) for word in words) and not NEGATION.search(lower)
 
 
 def holds(text: str, fact: str) -> bool:

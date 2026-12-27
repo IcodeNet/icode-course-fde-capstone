@@ -1136,9 +1136,8 @@ PLANTED = [
     (
         "54",
         "a line with a number needs no source",
-        "            if not cited:\n                problems.append(f"
-        '"a number with no source: {line}")\n                continue',
-        "            if not cited:\n                continue",
+        '        if not cited:\n            problems.append(f"a number with no source: {line}")\n            continue',
+        "        if not cited:\n            continue",
     ),
     (
         "54",
@@ -1616,8 +1615,8 @@ PLANTED = [
     (
         "54",
         "a number may come from any source",
-        "                if number in allowed and number not in held:",
-        "                if False:",
+        "            if number in allowed and number not in held:",
+        "            if False:",
     ),
     (
         "50",
@@ -1634,8 +1633,8 @@ PLANTED = [
     (
         "50",
         "a word ending in flag counts",
-        're.search(rf"(?<![a-z]){re.escape(word)}", lower)',
-        "word in lower",
+        "    return all(held(word) for word in words) and not NEGATION.search(lower)",
+        "    return all(word in lower for word in words) and not NEGATION.search(lower)",
     ),
     (
         "50",
@@ -1678,6 +1677,18 @@ PLANTED = [
         "the decider may be part of a longer word",
         "    if not holds(decision, evidence.decider):",
         "    if evidence.decider not in decision:",
+    ),
+    (
+        "50",
+        "flagless counts as a flag",
+        '        return re.search(rf"(?<![a-z])(?:{forms})(?![a-z])", lower) is not None',
+        '        return re.search(rf"(?<![a-z])(?:{forms})", lower) is not None',
+    ),
+    (
+        "54",
+        "text before the first section is not checked",
+        "    for line in [*filter(None, before), *(line for name in SECTIONS for line in found[name])]:",
+        "    for line in [line for name in SECTIONS for line in found[name]]:",
     ),
 ]
 
