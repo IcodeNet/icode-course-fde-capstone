@@ -2,7 +2,7 @@
 
 ## Concept
 
-Module 7 ends with a pattern and a starter kit, and a pattern is only reusable if it is reused. This module runs the engagement again for a second customer, acme-excursions: an invented activity provider on Rhodes that sells boat trips, jeep safaris and dives, and whose supplier contracts price per person by age band. The lessons are shorter than Module 1's: the rules are the ones you have already written, and the work is noticing where the second customer differs. Step 7.2's kit made the folder ([Module 7](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-7--the-reusable-pattern)); discovery starts in it.
+Module 7 ends with a pattern and a starter kit, and a pattern is only reusable if it is reused. This module runs the engagement again for a second customer, acme-excursions: an invented activity provider on Rhodes that sells boat trips, jeep safaris and dives, and whose supplier contracts price per person by age band. The lessons are shorter than Module 1's: the rules are the ones you have already written, and the work is noticing where the second customer differs. Step 7.2's kit made the folder ([step 7.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/72/README.md)); discovery starts in it.
 
 ## Theory
 
