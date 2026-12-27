@@ -56,6 +56,7 @@ class Evidence(BaseModel):
     biggest_drop: str
     hours_saved: str
     baseline_hours: str
+    next_step: str
     decision: str
     decider: str
 
@@ -85,6 +86,30 @@ def numbers_in(text: str) -> list[Decimal]:
     raise NotImplementedError("Not implemented: numbers_in")
 
 
+def holds(text: str, fact: str) -> bool:
+    """Whether a text holds a fact as a whole: "10 of 10" is not in "110 of 100". Given: nothing to write."""
+    return re.search(rf"(?<![0-9A-Za-z.]){re.escape(fact)}(?![0-9A-Za-z])", text) is not None
+
+
+def numbers_by_source(evidence: Evidence) -> dict[str, set[Decimal]]:
+    """The numbers each source in SOURCES holds. Given: nothing to write.
+
+    The gate report holds the gate's score and pass mark; the usage log holds the week, the funnel, the numbers of
+    the biggest drop and the hours saved; the baseline holds step 1.2's hours.
+    """
+    gate = evidence.gate
+    return {
+        "[gate report]": {Decimal(gate.cases_passed), Decimal(gate.cases), Decimal(gate.pass_mark_percent)},
+        "[usage log]": {
+            Decimal(evidence.week),
+            *(Decimal(count) for count in evidence.funnel.values()),
+            *numbers_in(evidence.biggest_drop),
+            Decimal(evidence.hours_saved),
+        },
+        "[baseline]": {Decimal(evidence.baseline_hours)},
+    }
+
+
 def summary(evidence: Evidence) -> str:
     """The one-page summary, exactly these lines, with a blank line after the title and after each section:
 
@@ -92,15 +117,16 @@ def summary(evidence: Evidence) -> str:
     ## Outcome
     <outcome>
     ## Today's score
-    - Build <build> passes <passed> of <cases> cases of the signed golden set, against a pass mark of <percent>%.
-      [gate report]
-    - The <accepted_by> accepted it on its gate report.
+    - Build <build> passes <passed> of <cases> cases of the signed extract, ten cases of the golden set, against a
+      pass mark of <percent>%. [gate report]
+    - The <accepted_by> accepted it on its gate report; the whole golden set runs before the roll-out.
     ## The failure we showed
     - <case_id>: <what_happens>
     ## Adoption
     - <intended> intended, <tried> tried, <came back> came back, <relied on it> relied on it. [usage log]
     - The biggest drop: <biggest_drop>. [usage log]
     - <hours_saved> of <baseline_hours> hours a week saved against typing contracts by hand. [usage log] [baseline]
+    - Next: <next_step>
     ## Decision needed
     - <decision>
 
@@ -116,10 +142,12 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
     - The sections not exactly SECTIONS, in order: "the summary's sections are <SECTIONS joined with ", ">, in this
       order", and nothing else is checked.
     - More than PAGE_WORDS words in the whole text: "the summary is <count> words; one page is 300".
-    - Each number of the text (`numbers_in`) that is not a number of the evidence (`numbers_in` over the evidence
-      as JSON, `model_dump(mode="json")`), each once, in the order of first use: "<number> is not in the evidence".
-    - Each line of a section that holds a number and none of SOURCES: "a number with no source: <line>".
-    - Today's score without "<passed> of <cases>": "Today's score: does not give <passed> of <cases>".
+    - Each number of the text (`numbers_in`) that no source holds (`numbers_by_source`), each once, in the order of
+      first use: "<number> is not in the evidence".
+    - Each line of a section that holds a number: citing none of SOURCES: "a number with no source: <line>";
+      otherwise each number of the evidence on it that none of the sources it cites holds, in order: "<number> does
+      not come from <the sources it cites, joined with " ">: <line>".
+    - Today's score without "<passed> of <cases>" (`holds`): "Today's score: does not give <passed> of <cases>".
     - The failure we showed without the failure's case id: "The failure we showed: does not name <case id>".
     - Adoption without "<hours_saved> of <baseline_hours> hours": "Adoption: does not give the hours saved, <hours
       saved> of <baseline_hours>".

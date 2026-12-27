@@ -3,7 +3,7 @@
   "customer": "acme-travel",
   "system": "supplier contract and rate extractor",
   "week": 3,
-  "outcome": "The contracts lead and the sponsor agreed that the build must read the costly fields right on the signed golden set, and be blocked by any critical case it gets wrong.",
+  "outcome": "The contracts lead signed what correct means: the costly fields read right on the signed golden set, and a block on any critical case the build gets wrong.",
   "gate": {
     "build": "v0.4",
     "cases_passed": 10,
@@ -22,8 +22,9 @@
     "relied on it": 2
   },
   "biggest_drop": "tried to came back: 3 of 5 people lost",
-  "hours_saved": "4.5",
+  "hours_saved": "4.1",
   "baseline_hours": "11.7",
+  "next_step": "Ask the people who tried it once and did not come back what stopped them, and fix that before changing the model.",
   "decision": "Will the sponsor roll the extractor out to the whole contracts team for the summer season?",
   "decider": "sponsor"
 }

@@ -1,5 +1,5 @@
 {
-  "_about": "Invented: the usage log of the extractor's first three weeks at acme-travel. Users are ids, each with a role; no names.",
+  "_about": "Invented: the usage log of the extractor's first three weeks at acme-travel. Users are ids, each with a role; no names. acme-u-90 is the sponsor, who looks at the screen and is not an intended user. A row event's minutes are all the team's time on that contract, from opening its email to its row in the catalogue: a chase with the supplier and the contracts lead's check included, as step 1.2's baseline counts them.",
   "customer": "acme-travel",
   "intended": [
     {
@@ -180,77 +180,77 @@
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-113",
-      "minutes": "4.0"
+      "minutes": "5.0"
     },
     {
       "user": "acme-u-01",
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-114",
-      "minutes": "4.0"
+      "minutes": "5.0"
     },
     {
       "user": "acme-u-01",
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-115",
-      "minutes": "4.0"
+      "minutes": "5.0"
     },
     {
       "user": "acme-u-01",
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-116",
-      "minutes": "4.0"
+      "minutes": "5.0"
     },
     {
       "user": "acme-u-01",
       "week": 3,
-      "kind": "row_accepted_unchanged",
+      "kind": "row_edited",
       "case_id": "acme-ct-117",
-      "minutes": "4.0"
+      "minutes": "14.0"
     },
     {
       "user": "acme-u-01",
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-118",
-      "minutes": "4.0"
+      "minutes": "5.0"
     },
     {
       "user": "acme-u-01",
       "week": 3,
-      "kind": "row_accepted_unchanged",
+      "kind": "row_edited",
       "case_id": "acme-ct-119",
-      "minutes": "4.0"
+      "minutes": "12.0"
     },
     {
       "user": "acme-u-01",
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-120",
-      "minutes": "4.0"
-    },
-    {
-      "user": "acme-u-01",
-      "week": 3,
-      "kind": "row_edited",
-      "case_id": "acme-ct-121",
-      "minutes": "9.0"
-    },
-    {
-      "user": "acme-u-01",
-      "week": 3,
-      "kind": "row_edited",
-      "case_id": "acme-ct-122",
-      "minutes": "9.0"
+      "minutes": "5.0"
     },
     {
       "user": "acme-u-01",
       "week": 3,
       "kind": "row_rejected",
-      "case_id": "acme-ct-123",
+      "case_id": "acme-ct-121",
       "minutes": "2.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-122",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-123",
+      "minutes": "5.0"
     },
     {
       "user": "acme-u-02",
@@ -262,44 +262,44 @@
     {
       "user": "acme-u-02",
       "week": 3,
-      "kind": "row_accepted_unchanged",
+      "kind": "row_edited",
       "case_id": "acme-ct-124",
-      "minutes": "4.5"
+      "minutes": "11.0"
     },
     {
       "user": "acme-u-02",
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-125",
-      "minutes": "4.5"
+      "minutes": "5.5"
     },
     {
       "user": "acme-u-02",
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-126",
-      "minutes": "4.5"
+      "minutes": "5.5"
     },
     {
       "user": "acme-u-02",
       "week": 3,
       "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-127",
-      "minutes": "4.5"
+      "minutes": "5.5"
     },
     {
       "user": "acme-u-02",
       "week": 3,
-      "kind": "row_edited",
+      "kind": "row_accepted_unchanged",
       "case_id": "acme-ct-128",
-      "minutes": "10.5"
+      "minutes": "5.5"
     },
     {
       "user": "acme-u-90",
       "week": 3,
-      "kind": "row_accepted_unchanged",
-      "case_id": "acme-ct-129",
-      "minutes": "3.0"
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
     }
   ]
 }

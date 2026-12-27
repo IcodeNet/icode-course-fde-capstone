@@ -16,7 +16,7 @@ Time: 3 min
 
 ## Live case
 Time: 7 min
-- acme-ct-112, read live while everyone watches (chosen by: contracts lead).
+- acme-ct-114, read live while everyone watches (chosen by: contracts lead).
 
 ## Failure on purpose
 Time: 4 min
@@ -103,7 +103,14 @@ def test_every_section_needs_a_time_and_enough_words():
 
 
 def test_six_words_are_enough_for_a_section():
+    text = script(Decision="Time: 2 min\n- Sponsor, will you roll it out?")
+    assert script_problems(text, WEEK) == []
+
+
+def test_the_bullet_is_not_a_word():
     text = script(Decision="Time: 2 min\n- Sponsor, will you roll out?")
+    assert script_problems(text, WEEK) == ["Decision: says too little to check"]
+    text = script(Decision="Time: 2 min\nSponsor, roll - it out - now?")
     assert script_problems(text, WEEK) == []
 
 
@@ -149,7 +156,7 @@ def test_another_score_in_the_outcome_is_named():
             "acme-ct-999 is not one of this week's contracts",
         ),
         (
-            "- acme-ct-112 and acme-ct-113, two cases (chosen by: contracts lead).",
+            "- acme-ct-114 and acme-ct-113, two cases (chosen by: contracts lead).",
             "names 2 contracts; name the one the customer chose",
         ),
         (
@@ -163,7 +170,7 @@ def test_the_live_case_is_one_of_this_weeks_contracts_not_the_golden_set(live, p
 
 
 def test_the_same_live_case_named_twice_is_one_contract():
-    text = script(Live_case="Time: 7 min\n- acme-ct-112 again: acme-ct-112 read live (chosen by: contracts lead).")
+    text = script(Live_case="Time: 7 min\n- acme-ct-114 again: acme-ct-114 read live (chosen by: contracts lead).")
     assert script_problems(text, WEEK) == []
 
 
@@ -179,13 +186,13 @@ def test_the_same_live_case_named_twice_is_one_contract():
     ],
 )
 def test_the_customer_chooses_the_live_case(chosen, problem):
-    text = script(Live_case=f"Time: 7 min\n- acme-ct-112, read live while everyone watches {chosen}.")
+    text = script(Live_case=f"Time: 7 min\n- acme-ct-114, read live while everyone watches {chosen}.")
     assert script_problems(text, WEEK) == [problem]
 
 
 @pytest.mark.parametrize("role", ["sponsor", "contracts assistant", "IT lead", " contracts lead "])
 def test_any_role_at_acme_travel_may_choose(role):
-    text = script(Live_case=f"Time: 7 min\n- acme-ct-112, read live while everyone watches (chosen by: {role}).")
+    text = script(Live_case=f"Time: 7 min\n- acme-ct-114, read live while everyone watches (chosen by: {role}).")
     assert script_problems(text, WEEK) == []
 
 
@@ -193,8 +200,8 @@ def test_any_role_at_acme_travel_may_choose(role):
     ("failure", "problem"),
     [
         (
-            "- acme-ct-112 is read and the build flags it for review.",
-            "acme-ct-112 is read cleanly; show one the build cannot read",
+            "- acme-ct-113 is read and the build flags it for review.",
+            "acme-ct-113 is read cleanly; show one the build cannot read",
         ),
         (
             "- acme-gs-07 has its release period flagged by the build.",
@@ -306,3 +313,65 @@ def test_your_script_has_no_problems():
 def test_your_script_uses_the_whole_structure():
     assert list(sections(own())) == list(SECTIONS)
     assert all(timings(sections(own())).values())
+
+
+def test_a_golden_set_case_outside_the_extract_is_still_the_golden_set():
+    text = script(Live_case="Time: 7 min\n- acme-gs-12, read live while everyone watches (chosen by: contracts lead).")
+    assert script_problems(text, WEEK) == [
+        "Live case: acme-gs-12 is in the golden set, which the gate has scored already"
+    ]
+
+
+def test_the_live_case_is_not_the_failure():
+    live = "Time: 7 min\n- acme-ct-117, read live while everyone watches (chosen by: contracts lead)."
+    assert script_problems(script(Live_case=live), WEEK) == [
+        "Live case: acme-ct-117 is the failure on purpose; show two contracts"
+    ]
+
+
+@pytest.mark.parametrize("contract", ["acme-ct-119", "acme-ct-121"])
+def test_the_live_case_is_one_the_build_reads_cleanly(contract):
+    live = f"Time: 7 min\n- {contract}, read live while everyone watches (chosen by: contracts lead)."
+    assert script_problems(script(Live_case=live), WEEK) == [
+        f"Live case: {contract} is not read cleanly; the live case shows the build working"
+    ]
+
+
+def test_another_percentage_in_the_outcome_is_named():
+    text = GOOD.replace(
+        "accepted by the contracts lead.",
+        "accepted by the contracts lead, with 99% accuracy and 97 percent of fields right.",
+    )
+    assert script_problems(text, WEEK) == ["Outcome: 99% is not the pass mark", "Outcome: 97% is not the pass mark"]
+
+
+def test_the_pass_mark_written_as_per_cent_is_the_pass_mark():
+    text = GOOD.replace("is 90%,", "is 90%, and 90 per cent it stays,")
+    assert script_problems(text, WEEK) == []
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "what"),
+    [
+        ("v0.4", "v0.41", "the build, v0.4"),
+        ("90%", "190%", "the pass mark, 90%"),
+        ("10 of 10", "110 of 100", "the gate score, 10 of 10"),
+    ],
+)
+def test_a_fact_inside_a_longer_one_does_not_count(old, new, what):
+    problems = script_problems(GOOD.replace(old, new), WEEK)
+    assert f"Outcome: does not give {what}" in problems
+
+
+def test_every_flagged_field_is_said():
+    contracts = tuple(
+        c.model_copy(update={"flagged": ("release_days", "currency")}) if c.id == "acme-ct-117" else c
+        for c in WEEK.contracts
+    )
+    week = WEEK.model_copy(update={"contracts": contracts})
+    assert script_problems(GOOD, week) == ["Failure on purpose: does not say that the currency is flagged"]
+
+
+def test_the_stages_may_be_written_with_capitals():
+    text = script(Adoption="Time: 4 min\n- Intended users, those who Tried it, who Came Back, and who Relied On It.")
+    assert script_problems(text, WEEK) == []

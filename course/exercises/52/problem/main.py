@@ -12,11 +12,12 @@ from itertools import pairwise
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 
 HERE = Path(__file__).parent
 
-# Step 1.2's baseline: one contract typed by hand takes 23.30 minutes, and 30 contracts arrive a week (11.7 hours).
+# Step 1.2's baseline: one contract typed by hand takes 23.3 minutes (23.30), and 30 contracts arrive a week (11.7
+# hours). It counts the whole team's time on a contract, so a row event's minutes do too.
 BASELINE_MINUTES = Decimal("23.30")
 CONTRACTS_PER_WEEK = 30
 # The funnel's stages, in order: each keeps some of the people of the stage before it.
@@ -41,6 +42,14 @@ class Event(BaseModel):
     kind: Literal["opened", "row_accepted_unchanged", "row_edited", "row_rejected"]
     case_id: str | None
     minutes: Decimal | None
+
+    @model_validator(mode="after")
+    def minutes_go_with_rows(self) -> "Event":
+        """A row event has its minutes and its contract; "opened" has neither."""
+        row = self.kind != "opened"
+        if row != (self.minutes is not None) or row != (self.case_id is not None):
+            raise ValueError(f"{self.kind}: a row event has minutes and a case id, and opened has neither")
+        return self
 
 
 class UsageLog(BaseModel):

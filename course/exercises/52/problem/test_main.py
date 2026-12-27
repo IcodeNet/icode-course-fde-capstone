@@ -102,7 +102,22 @@ def test_the_biggest_drop_names_its_stages_and_the_earlier_on_a_tie(counts, word
 
 
 def test_the_pilots_hours_saved_in_week_three():
-    assert hours_saved(LOG, 3) == Decimal("4.5")
+    # 8 x (23.30 - 5.0) + (23.30 - 14.0) + (23.30 - 12.0) - 2.0 + (23.30 - 11.0) + 4 x (23.30 - 5.5) = 248.5 minutes
+    assert hours_saved(LOG, 3) == Decimal("4.1")
+
+
+@pytest.mark.parametrize(
+    ("kind", "case_id", "minutes"),
+    [
+        ("opened", "acme-ct-1", "3.0"),
+        ("opened", None, "3.0"),
+        ("row_edited", "acme-ct-1", None),
+        ("row_edited", None, "3.0"),
+    ],
+)
+def test_minutes_and_a_contract_go_with_row_events_only(kind, case_id, minutes):
+    with pytest.raises(ValueError):
+        Event(user="u1", week=1, kind=kind, case_id=case_id, minutes=minutes)
 
 
 def test_the_pilots_hours_saved_in_week_one():
