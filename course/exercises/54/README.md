@@ -84,4 +84,4 @@ It prints the page, then that it is one page with every number sourced.
 
 ## Recap and next
 
-The sponsor's page is written from the evidence and checked whenever it changes: one page, every number sourced, the failure kept, one decision asked. **Next:** the Module 5 recap, then [Module 6](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-6--handover), handover, coming soon.
+The sponsor's page is written from the evidence and checked whenever it changes: one page, every number sourced, the failure kept, one decision asked. **Next:** the Module 5 recap, then [Module 6](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/60/README.md), handover.

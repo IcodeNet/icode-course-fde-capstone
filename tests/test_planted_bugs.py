@@ -1229,21 +1229,15 @@ PLANTED = [
     (
         "60",
         "the pass mark is not compared",
-        "        elif spec_mark is not None and Decimal(mark.group(1)) != spec_mark:",
-        "        elif False:",
+        "            if spec_mark is not None and Decimal(mark) != spec_mark:",
+        "            if False:",
     ),
     (
         "60",
         "a missing kind of change passes",
         '            if change not in rules:\n                problems.append(f"'
-        'access.md: does not say who may change the {change}")\n            else:',
-        "            if change not in rules:\n                pass\n            else:",
-    ),
-    (
-        "60",
-        "the last line for a change counts",
-        "            if match and match.group(1) not in rules:",
-        "            if match:",
+        'access.md: does not say who may change the {change}")\n            elif',
+        "            if change not in rules:\n                pass\n            elif",
     ),
     (
         "60",
@@ -1377,7 +1371,7 @@ PLANTED = [
     (
         "64",
         "an owner who answered nothing passes",
-        '            problems.append(f"the {owner} answered no alert in the shadow week")',
+        '            problems.append(f"the {owner} answered no alert alone in the shadow week")',
         "            pass",
     ),
     (
@@ -1695,6 +1689,80 @@ PLANTED = [
         "a repeated heading merges into the first",
         "    if headings(text) != list(SECTIONS):",
         "    if list(found) != list(SECTIONS):",
+    ),
+    (
+        "60",
+        "a repeated heading merges into the first",
+        "for name in dict.fromkeys(named) if named.count(name) > 1",
+        "for name in dict.fromkeys(named) if False",
+    ),
+    (
+        "60",
+        "only the first owner is checked",
+        "        for owner in owners:\n",
+        "        for owner in owners[:1]:\n",
+    ),
+    (
+        "60",
+        "two roles for one change pass",
+        "            elif len(rules[change]) > 1:",
+        "            elif False:",
+    ),
+    (
+        "60",
+        "only the first pass mark is compared",
+        "        for mark in marks:\n",
+        "        for mark in marks[:1]:\n",
+    ),
+    (
+        "60",
+        "any pytest command counts",
+        "        if RUN_EVALS not in text:",
+        '        if "pytest" not in text:',
+    ),
+    (
+        "62",
+        "two entries for one alert pass",
+        '            if current in entries:\n                raise ValueError(f"{current}: two runbook entries")\n',
+        "",
+    ),
+    (
+        "64",
+        "an event outside the week counts",
+        "        if event.day not in days:\n            problems.append("
+        'f"{where}: not a day of the shadow week")\n            continue\n',
+        "",
+    ),
+    (
+        "64",
+        "an owner counts though the engineer stepped in",
+        "        elif not event.engineer_stepped_in:\n            answered.add(owner)",
+        "        else:\n            answered.add(owner)",
+    ),
+    (
+        "64",
+        "the hands-off days need no alert",
+        "    if not alone_on_hands_off:\n        problems.append"
+        '("no alert was answered alone on the hands-off days")\n',
+        "",
+    ),
+    (
+        "64",
+        "a section given twice in a record passes",
+        "        if named.count(section) > 1:",
+        "        if False:",
+    ),
+    (
+        "64",
+        "a runbook entry given twice passes",
+        '            if current in seen:\n                raise ValueError(f"{current}: two runbook entries")\n',
+        "",
+    ),
+    (
+        "54",
+        "a blank line before the title hides it",
+        "    top = next(index for index, line in enumerate(lines) if line.strip())",
+        "    top = 0",
     ),
 ]
 

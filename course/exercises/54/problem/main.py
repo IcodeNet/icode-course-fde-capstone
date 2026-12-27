@@ -148,8 +148,8 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
 
     - The headings (`headings`, repeats included) not exactly SECTIONS, in order: "the summary's sections are
       <SECTIONS joined with ", ">, in this order", and nothing else is checked.
-    - Each number in the title (the first line, when it starts with "# ") that is not the evidence's week: "the
-      title's <number> is not the week of the pilot, <week>"
+    - Each number in the title (the first line that is not blank, when it starts with "# ") that is not the
+      evidence's week: "the title's <number> is not the week of the pilot, <week>"
     - More than PAGE_WORDS words in the whole text: "the summary is <count> words; one page is 300".
     - Each number of the text (`numbers_in`) that no source holds (`numbers_by_source`), each once, in the order of
       first use: "<number> is not in the evidence".

@@ -53,7 +53,8 @@ def alerts_in(source: str) -> list[str]:
 def runbook_entries(text: str) -> dict[str, Entry]:
     """Each "## <alert>" section of a runbook, in order, as an Entry: its owner from the first line that matches OWNER
     (stripped), or None; and its steps, every line that matches STEP, stripped, in order. Lines outside a section are
-    ignored."""
+    ignored. An alert with two entries is refused, since nobody could tell which to follow: ValueError "<alert>: two
+    runbook entries"."""
     entries: dict[str, Entry] = {}
     current: str | None = None
     owner: str | None = None
@@ -64,6 +65,8 @@ def runbook_entries(text: str) -> dict[str, Entry]:
             if current is not None:
                 entries[current] = Entry(owner=owner, steps=tuple(steps))
             current, owner, steps = line[3:].strip() or None, None, []
+            if current in entries:
+                raise ValueError(f"{current}: two runbook entries")
         elif current is not None:
             match = OWNER.match(stripped)
             if match and owner is None:

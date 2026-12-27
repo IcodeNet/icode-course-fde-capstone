@@ -59,12 +59,17 @@ def load_week(path: Path = HERE / "shadow-week.json") -> ShadowWeek:
 
 
 def runbook_owners(text: str) -> dict[str, str]:
-    """Each runbook entry's alert and its owner (step 6.2), in order. Given: nothing to write."""
+    """Each runbook entry's alert and its owner (step 6.2), in order. An alert with two entries is refused, as step
+    6.2 refuses it: ValueError "<alert>: two runbook entries". Given: nothing to write."""
     owners: dict[str, str] = {}
+    seen: set[str] = set()
     current: str | None = None
     for line in text.splitlines():
         if line.startswith("## "):
             current = line[3:].strip()
+            if current in seen:
+                raise ValueError(f"{current}: two runbook entries")
+            seen.add(current)
         elif current is not None and current not in owners and (match := OWNER.match(line.strip())):
             owners[current] = match.group(1).strip()
     return owners
@@ -87,8 +92,8 @@ def record_problems(name: str, text: str) -> list[str]:
 
     - The first non-blank line not "# <title>": "<name>: no title"
     - No line that matches STATUS: "<name>: no status, such as Status: accepted"
-    - Each of SECTIONS, in order: absent: "<name>: no section '<section>'"; fewer than MIN_WORDS words: "<name>:
-      '<section>' says too little"
+    - Each of SECTIONS, in order: given more than once: "<name>: section '<section>' appears twice"; absent:
+      "<name>: no section '<section>'"; fewer than MIN_WORDS words: "<name>: '<section>' says too little"
     - "Given up", when it is there, matching NOTHING: "<name>: every choice gives something up"
     """
     problems: list[str] = []
@@ -98,7 +103,10 @@ def record_problems(name: str, text: str) -> list[str]:
     if not any(STATUS.match(line.strip()) for line in lines):
         problems.append(f"{name}: no status, such as Status: accepted")
     found = sections(text)
+    named = [line[3:].strip() for line in text.splitlines() if line.startswith("## ")]
     for section in SECTIONS:
+        if named.count(section) > 1:
+            problems.append(f"{name}: section '{section}' appears twice")
         if section not in found:
             problems.append(f"{name}: no section '{section}'")
         elif sum(len(line.split()) for line in found[section]) < MIN_WORDS:
@@ -113,6 +121,7 @@ def shadow_problems(week: ShadowWeek, owners: dict[str, str]) -> list[str]:
 
     - Fewer than SHADOW_DAYS different days: "the shadow week lasts <n> days; it needs 5"
     - Each event, in order, as "day <day>, <alert>: ...":
+      - a day that is not one of the week's days: "... not a day of the shadow week", and nothing else for that event
       - an alert the runbook does not hold: "... not an alert in the runbook", and nothing else for that event
       - answered by ENGINEER: "... answered by the forward deployed engineer"; otherwise by anyone but the alert's
         owner: "... answered by the <role>, not its owner, the <owner>"
@@ -120,8 +129,10 @@ def shadow_problems(week: ShadowWeek, owners: dict[str, str]) -> list[str]:
         during the hands-off days"
       - the runbook not followed and its entry not fixed: "... the runbook was not followed and its entry is not
         fixed"
-    - Each owner of the runbook, in the runbook's order and each once, who answered no alert: "the <owner> answered no
-      alert in the shadow week"
+    - No alert on a hands-off day answered by its owner with the engineer only watching: "no alert was answered alone
+      on the hands-off days"
+    - Each owner of the runbook, in the runbook's order and each once, who answered no alert alone (as its owner,
+      with the engineer not stepping in): "the <owner> answered no alert alone in the shadow week"
     """
     problems: list[str] = []
     days = sorted(set(week.days))
@@ -129,9 +140,13 @@ def shadow_problems(week: ShadowWeek, owners: dict[str, str]) -> list[str]:
         problems.append(f"the shadow week lasts {len(days)} days; it needs {SHADOW_DAYS}")
     hands_off = set(days[-HANDS_OFF_DAYS:])
     answered: set[str] = set()
+    alone_on_hands_off = False
     for event in week.events:
         where = f"day {event.day}, {event.alert}"
         owner = owners.get(event.alert)
+        if event.day not in days:
+            problems.append(f"{where}: not a day of the shadow week")
+            continue
         if owner is None:
             problems.append(f"{where}: not an alert in the runbook")
             continue
@@ -139,15 +154,18 @@ def shadow_problems(week: ShadowWeek, owners: dict[str, str]) -> list[str]:
             problems.append(f"{where}: answered by the {ENGINEER}")
         elif event.handled_by != owner:
             problems.append(f"{where}: answered by the {event.handled_by}, not its owner, the {owner}")
-        else:
+        elif not event.engineer_stepped_in:
             answered.add(owner)
+            alone_on_hands_off = alone_on_hands_off or event.day in hands_off
         if event.engineer_stepped_in and event.day in hands_off:
             problems.append(f"{where}: the engineer stepped in during the hands-off days")
         if not event.runbook_followed and not event.entry_fixed:
             problems.append(f"{where}: the runbook was not followed and its entry is not fixed")
+    if not alone_on_hands_off:
+        problems.append("no alert was answered alone on the hands-off days")
     for owner in dict.fromkeys(owners.values()):
         if owner not in answered:
-            problems.append(f"the {owner} answered no alert in the shadow week")
+            problems.append(f"the {owner} answered no alert alone in the shadow week")
     return problems
 
 

@@ -35,7 +35,9 @@ CHANGES = ("prompts", "models", "permissions")
 OWNER = re.compile(r"^- Owner: ([^,]+)")
 SPEC_LINK = re.compile(r"\]\((?:\./)?evals/eval-spec\.json\)")
 ACCESS = re.compile(r"^- (\w+): (.+)$")
-PASS_MARK = re.compile(r"\bpass mark of ([0-9]+)%")
+PASS_MARK = re.compile(r"\bpass mark of ([0-9]+(?:\.[0-9]+)?)%")
+# The command that runs the evals, as the pack gives it.
+RUN_EVALS = "python -m pytest evals"
 
 
 def sections(text: str) -> dict[str, list[str]]:
@@ -71,16 +73,19 @@ def role_problem(where: str, what: str, role: str) -> str | None:
 def pack_problems(pack: Path) -> list[str]:
     """Every problem with a handover pack: `missing_parts` first, then the checks below on each part that is there.
 
-    README.md: each of README_SECTIONS absent or empty: "README.md: no section '<name>'"; no OWNER line in "Who owns
-    it": "README.md: names no owner"; an owner that `role_problem` rejects (where "README.md", what "the owner");
-    no link to the specification (SPEC_LINK) anywhere: "README.md: does not link the signed specification".
+    README.md: each "## " heading given more than once, in order of first use: "README.md: section '<name>' appears
+    twice"; each of README_SECTIONS absent or empty: "README.md: no section '<name>'"; no OWNER line in "Who owns
+    it": "README.md: names no owner"; each owner, in order, that `role_problem` rejects (where "README.md", what "the
+    owner"); no link to the specification (SPEC_LINK) anywhere: "README.md: does not link the signed specification".
     evals/eval-spec.json: not signed off by SIGNER on a date ("signed_off_by", "signed_on"): "evals/eval-spec.json:
     not signed by the contracts lead".
-    evals/README.md: no "python -m pytest" in it: "evals/README.md: does not say how to run the evals"; no PASS_MARK:
-    "evals/README.md: does not give the pass mark"; one that is not the specification's ("pass_mark" times 100, when
-    the specification is there): "evals/README.md: gives a pass mark of <n>%; the signed specification's is <m>%".
+    evals/README.md: no RUN_EVALS in it: "evals/README.md: does not say how to run the evals"; no PASS_MARK:
+    "evals/README.md: does not give the pass mark"; each one, in order, that is not the specification's ("pass_mark"
+    times 100, compared as values, when the specification is there): "evals/README.md: gives a pass mark of <n>%;
+    the signed specification's is <m>%".
     access.md: for each of CHANGES, no ACCESS line for it: "access.md: does not say who may change the <change>";
-    otherwise its role as `role_problem` sees it (where "access.md", what "who changes the <change>").
+    more than one: "access.md: names two roles for the <change>"; otherwise its role as `role_problem` sees it
+    (where "access.md", what "who changes the <change>").
     """
     raise NotImplementedError("Not implemented: pack_problems")
 

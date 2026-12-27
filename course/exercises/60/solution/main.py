@@ -35,7 +35,9 @@ CHANGES = ("prompts", "models", "permissions")
 OWNER = re.compile(r"^- Owner: ([^,]+)")
 SPEC_LINK = re.compile(r"\]\((?:\./)?evals/eval-spec\.json\)")
 ACCESS = re.compile(r"^- (\w+): (.+)$")
-PASS_MARK = re.compile(r"\bpass mark of ([0-9]+)%")
+PASS_MARK = re.compile(r"\bpass mark of ([0-9]+(?:\.[0-9]+)?)%")
+# The command that runs the evals, as the pack gives it.
+RUN_EVALS = "python -m pytest evals"
 
 
 def sections(text: str) -> dict[str, list[str]]:
@@ -80,16 +82,19 @@ def role_problem(where: str, what: str, role: str) -> str | None:
 def pack_problems(pack: Path) -> list[str]:
     """Every problem with a handover pack: `missing_parts` first, then the checks below on each part that is there.
 
-    README.md: each of README_SECTIONS absent or empty: "README.md: no section '<name>'"; no OWNER line in "Who owns
-    it": "README.md: names no owner"; an owner that `role_problem` rejects (where "README.md", what "the owner");
-    no link to the specification (SPEC_LINK) anywhere: "README.md: does not link the signed specification".
+    README.md: each "## " heading given more than once, in order of first use: "README.md: section '<name>' appears
+    twice"; each of README_SECTIONS absent or empty: "README.md: no section '<name>'"; no OWNER line in "Who owns
+    it": "README.md: names no owner"; each owner, in order, that `role_problem` rejects (where "README.md", what "the
+    owner"); no link to the specification (SPEC_LINK) anywhere: "README.md: does not link the signed specification".
     evals/eval-spec.json: not signed off by SIGNER on a date ("signed_off_by", "signed_on"): "evals/eval-spec.json:
     not signed by the contracts lead".
-    evals/README.md: no "python -m pytest" in it: "evals/README.md: does not say how to run the evals"; no PASS_MARK:
-    "evals/README.md: does not give the pass mark"; one that is not the specification's ("pass_mark" times 100, when
-    the specification is there): "evals/README.md: gives a pass mark of <n>%; the signed specification's is <m>%".
+    evals/README.md: no RUN_EVALS in it: "evals/README.md: does not say how to run the evals"; no PASS_MARK:
+    "evals/README.md: does not give the pass mark"; each one, in order, that is not the specification's ("pass_mark"
+    times 100, compared as values, when the specification is there): "evals/README.md: gives a pass mark of <n>%;
+    the signed specification's is <m>%".
     access.md: for each of CHANGES, no ACCESS line for it: "access.md: does not say who may change the <change>";
-    otherwise its role as `role_problem` sees it (where "access.md", what "who changes the <change>").
+    more than one: "access.md: names two roles for the <change>"; otherwise its role as `role_problem` sees it
+    (where "access.md", what "who changes the <change>").
     """
     problems = missing_parts(pack)
     present = {part for part in PARTS if not any(p.startswith(f"{part}:") for p in problems)}
@@ -97,12 +102,16 @@ def pack_problems(pack: Path) -> list[str]:
     if "README.md" in present:
         text = (pack / "README.md").read_text(encoding="utf-8")
         found = sections(text)
+        named = [line[3:].strip() for line in text.splitlines() if line.startswith("## ")]
+        problems += [
+            f"README.md: section '{name}' appears twice" for name in dict.fromkeys(named) if named.count(name) > 1
+        ]
         problems += [f"README.md: no section '{name}'" for name in README_SECTIONS if not found.get(name)]
         owners = [m.group(1).strip() for line in found.get("Who owns it", []) if (m := OWNER.match(line))]
         if not owners:
             problems.append("README.md: names no owner")
-        else:
-            problem = role_problem("README.md", "the owner", owners[0])
+        for owner in owners:
+            problem = role_problem("README.md", "the owner", owner)
             if problem:
                 problems.append(problem)
         if not SPEC_LINK.search(text):
@@ -117,28 +126,31 @@ def pack_problems(pack: Path) -> list[str]:
 
     if "evals/README.md" in present:
         text = (pack / "evals" / "README.md").read_text(encoding="utf-8")
-        if "python -m pytest" not in text:
+        if RUN_EVALS not in text:
             problems.append("evals/README.md: does not say how to run the evals")
-        mark = PASS_MARK.search(text)
-        if mark is None:
+        marks = PASS_MARK.findall(text)
+        if not marks:
             problems.append("evals/README.md: does not give the pass mark")
-        elif spec_mark is not None and Decimal(mark.group(1)) != spec_mark:
-            problems.append(
-                f"evals/README.md: gives a pass mark of {mark.group(1)}%; "
-                f"the signed specification's is {spec_mark.normalize():f}%"
-            )
+        for mark in marks:
+            if spec_mark is not None and Decimal(mark) != spec_mark:
+                problems.append(
+                    f"evals/README.md: gives a pass mark of {mark}%; "
+                    f"the signed specification's is {spec_mark.normalize():f}%"
+                )
 
     if "access.md" in present:
-        rules = {}
+        rules: dict[str, list[str]] = {}
         for line in (pack / "access.md").read_text(encoding="utf-8").splitlines():
             match = ACCESS.match(line.strip())
-            if match and match.group(1) not in rules:
-                rules[match.group(1)] = match.group(2).strip()
+            if match:
+                rules.setdefault(match.group(1), []).append(match.group(2).strip())
         for change in CHANGES:
             if change not in rules:
                 problems.append(f"access.md: does not say who may change the {change}")
+            elif len(rules[change]) > 1:
+                problems.append(f"access.md: names two roles for the {change}")
             else:
-                problem = role_problem("access.md", f"who changes the {change}", rules[change])
+                problem = role_problem("access.md", f"who changes the {change}", rules[change][0])
                 if problem:
                     problems.append(problem)
     return problems

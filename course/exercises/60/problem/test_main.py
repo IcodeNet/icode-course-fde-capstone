@@ -113,11 +113,17 @@ def test_spaces_around_roles_do_not_count(pack):
     assert pack_problems(pack) == []
 
 
-def test_the_first_owner_line_counts(pack):
+def test_every_owner_line_is_checked(pack):
     edit(
         pack / "README.md", "- The contracts lead owns", "- Owner: forward deployed engineer\n- The contracts lead owns"
     )
-    assert pack_problems(pack) == []
+    assert pack_problems(pack) == ["README.md: the owner is the forward deployed engineer, who leaves"]
+
+
+def test_a_section_given_twice_is_named(pack):
+    text = (pack / "README.md").read_text(encoding="utf-8")
+    (pack / "README.md").write_text(text + "\n## Who owns it  \n\n- Owner: service owner\n", encoding="utf-8")
+    assert pack_problems(pack) == ["README.md: section 'Who owns it' appears twice"]
 
 
 def test_an_owner_line_outside_its_section_does_not_count(pack):
@@ -185,10 +191,23 @@ def test_access_names_a_role_at_acme_travel_for_each_change(pack, old, new, prob
     assert pack_problems(pack) == [problem]
 
 
-def test_the_first_line_for_a_change_counts(pack):
-    edit(
-        pack / "access.md", "- permissions: IT lead", "- permissions: IT lead\n- permissions: forward deployed engineer"
-    )
+def test_two_lines_for_one_change_are_named(pack):
+    edit(pack / "access.md", "- permissions: IT lead", "- permissions: IT lead\n- permissions: IT lead")
+    assert pack_problems(pack) == ["access.md: names two roles for the permissions"]
+
+
+def test_the_command_is_given_in_full(pack):
+    edit(pack / "evals" / "README.md", "python -m pytest evals", "pytest evals")
+    assert pack_problems(pack) == ["evals/README.md: does not say how to run the evals"]
+
+
+def test_every_pass_mark_given_is_compared(pack):
+    edit(pack / "evals" / "README.md", "a pass mark of 90%.", "a pass mark of 90% (in practice a pass mark of 82.5%).")
+    assert pack_problems(pack) == ["evals/README.md: gives a pass mark of 82.5%; the signed specification's is 90%"]
+
+
+def test_a_pass_mark_written_with_decimals_is_read(pack):
+    edit(pack / "evals" / "README.md", "a pass mark of 90%", "a pass mark of 90.0%")
     assert pack_problems(pack) == []
 
 
