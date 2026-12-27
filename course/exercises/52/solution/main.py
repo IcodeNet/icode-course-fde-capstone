@@ -17,7 +17,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, model_validator
 HERE = Path(__file__).parent
 
 # Step 1.2's baseline: one contract typed by hand takes 23.3 minutes (23.30), and 30 contracts arrive a week (11.7
-# hours). It counts the whole team's time on a contract, so a row event's minutes do too.
+# hours). It counts the whole team's time on a contract, so an accepted or edited row's minutes do too; a rejected
+# row's minutes are only the time in the tool before rejecting it, since the hand typing that follows saves nothing.
 BASELINE_MINUTES = Decimal("23.30")
 CONTRACTS_PER_WEEK = 30
 # The funnel's stages, in order: each keeps some of the people of the stage before it.

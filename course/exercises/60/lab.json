@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The handover pack, checked like code",
+  "description": "Check acme-travel's handover pack the way code is checked: every part there (what it does and who owns it, the runbook, the evals and how to run them, decision records, who may change what), an owner at acme-travel rather than the engineer who leaves, and the signed specification linked with its pass mark.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement missing_parts and pack_problems in main.py, then run the tests."
+}

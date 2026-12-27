@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "A runbook entry for every alert",
+  "description": "Read the alerts the service raises from its own code, read the runbook's entries, and check that they match both ways: every alert has an entry with steps and an owner at acme-travel, and every entry an alert.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement alerts_in, runbook_entries and runbook_problems in main.py, then run the tests."
+}

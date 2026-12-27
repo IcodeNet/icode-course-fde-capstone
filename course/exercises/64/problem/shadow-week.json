@@ -1,0 +1,69 @@
+{
+  "_about": "Invented: acme-travel's shadow week, five working days in which the alerts' owners answer every alert while the forward deployed engineer watches. On day 2 the model-service-error entry missed a step; it was fixed that day.",
+  "customer": "acme-travel",
+  "days": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "events": [
+    {
+      "day": 1,
+      "alert": "reply-cut-off",
+      "handled_by": "service owner",
+      "engineer_stepped_in": true,
+      "runbook_followed": true,
+      "entry_fixed": false
+    },
+    {
+      "day": 1,
+      "alert": "review-queue-old",
+      "handled_by": "contracts lead",
+      "engineer_stepped_in": false,
+      "runbook_followed": true,
+      "entry_fixed": false
+    },
+    {
+      "day": 2,
+      "alert": "model-service-error",
+      "handled_by": "service owner",
+      "engineer_stepped_in": true,
+      "runbook_followed": false,
+      "entry_fixed": true
+    },
+    {
+      "day": 3,
+      "alert": "load-refused",
+      "handled_by": "contracts lead",
+      "engineer_stepped_in": false,
+      "runbook_followed": true,
+      "entry_fixed": false
+    },
+    {
+      "day": 3,
+      "alert": "model-unreachable",
+      "handled_by": "IT lead",
+      "engineer_stepped_in": false,
+      "runbook_followed": true,
+      "entry_fixed": false
+    },
+    {
+      "day": 4,
+      "alert": "model-service-error",
+      "handled_by": "service owner",
+      "engineer_stepped_in": false,
+      "runbook_followed": true,
+      "entry_fixed": false
+    },
+    {
+      "day": 5,
+      "alert": "gate-blocked",
+      "handled_by": "service owner",
+      "engineer_stepped_in": false,
+      "runbook_followed": true,
+      "entry_fixed": false
+    }
+  ]
+}

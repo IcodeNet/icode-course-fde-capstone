@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Decision records and the shadow week",
+  "description": "Check the decision records (what was chosen, why, what was given up) and the shadow week, in which each alert's owner answers it while the engineer watches, then let the service owner accept the handover, which closes the stage.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement record_problems, shadow_problems and accept_handover in main.py, then run the tests."
+}

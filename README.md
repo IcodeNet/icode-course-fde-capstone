@@ -46,7 +46,10 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 5.2 | The adoption funnel from the usage log | Intended, tried, came back, relied on it: adoption read from the log the build writes | The funnel, its biggest drop, and the hours saved against step 1.2's baseline | Written |
 | 5.3 | The one-page executive summary | One page the sponsor forwards: every number from the evidence, with its source | The summary generated from the evidence, and the checks on any version of it | Written |
 | 5.4 | Recap | What Module 5 solved | | Written |
-| 6 | Handover | Everything the customer's team needs to run it without you | A handover pack checked like code, a runbook entry for every alert, decision records | Coming soon |
+| 6.1 | The handover pack, checked like code | Everything acme-travel's team needs to run, change and fix the extractor, kept beside the code, owned at acme-travel | The checks on a handover pack, and acme-travel's pack | Written |
+| 6.2 | A runbook entry for every alert | Alerts read from the service's own code, and the runbook checked against them both ways | The alerts read with `ast`, and the runbook's gaps | Written |
+| 6.3 | Decision records and the shadow week | What each choice gave up, and five days in which each alert's owner answers it while the engineer watches | The checks on the records and the shadow week, and the service owner's acceptance | Written |
+| 6.4 | Recap | What Module 6 solved | | Written |
 | 7 | The reusable pattern | One engagement's lesson, written for the next team | A pattern, a starter kit for the next engagement, and a report of needs that keep coming back | Coming soon |
 | 8 | Capstone (advanced) | A second engagement, for a new customer, run with your pattern | Every document and the build again, for acme-excursions, whose contracts come in another shape; as an optional, untested stretch, the starter kit run on any portfolio project you pick | Coming soon |
 

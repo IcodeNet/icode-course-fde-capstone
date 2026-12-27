@@ -1136,9 +1136,8 @@ PLANTED = [
     (
         "54",
         "a line with a number needs no source",
-        "            if not cited:\n                problems.append(f"
-        '"a number with no source: {line}")\n                continue',
-        "            if not cited:\n                continue",
+        '        if not cited:\n            problems.append(f"a number with no source: {line}")\n            continue',
+        "        if not cited:\n            continue",
     ),
     (
         "54",
@@ -1186,6 +1185,208 @@ PLANTED = [
         "            if value is None:",
     ),
     (
+        "60",
+        "a blank file counts as a part",
+        'present = path.is_file() and bool(path.read_text(encoding="utf-8").strip())',
+        "present = path.is_file()",
+    ),
+    (
+        "60",
+        "an empty decisions folder counts",
+        'present = path.is_dir() and any(path.glob("*.md"))',
+        "present = path.is_dir()",
+    ),
+    (
+        "60",
+        "the engineer may own the service",
+        '    if role == ENGINEER:\n        return f"{where}: {what} is the {ENGINEER}, who leaves"\n',
+        "",
+    ),
+    (
+        "60",
+        "any owner is accepted",
+        '    if role not in ROLES:\n        return f"{where}: {role} is not a role at acme-travel"\n',
+        "",
+    ),
+    (
+        "60",
+        "the specification need not be linked",
+        "        if not SPEC_LINK.search(text):",
+        "        if False:",
+    ),
+    (
+        "60",
+        "any signer of the specification is accepted",
+        'spec.get("signed_off_by") != SIGNER or not spec.get("signed_on")',
+        'not spec.get("signed_on")',
+    ),
+    (
+        "60",
+        "an unsigned specification is accepted",
+        'spec.get("signed_off_by") != SIGNER or not spec.get("signed_on")',
+        'spec.get("signed_off_by") != SIGNER',
+    ),
+    (
+        "60",
+        "the pass mark is not compared",
+        "            if spec_mark is not None and Decimal(mark) != spec_mark:",
+        "            if False:",
+    ),
+    (
+        "60",
+        "a missing kind of change passes",
+        '            if change not in rules:\n                problems.append(f"'
+        'access.md: does not say who may change the {change}")\n            elif',
+        "            if change not in rules:\n                pass\n            elif",
+    ),
+    (
+        "60",
+        "an owner line anywhere counts",
+        'for line in found.get("Who owns it", [])',
+        "for line in text.splitlines()",
+    ),
+    (
+        "60",
+        "a missing part stops every check",
+        "    problems = missing_parts(pack)\n",
+        "    problems = missing_parts(pack)\n    if problems:\n        return problems\n",
+    ),
+    (
+        "62",
+        "only plain calls count as alerts",
+        "name = func.id if isinstance(func, ast.Name) else func.attr if isinstance(func, ast.Attribute) else None",
+        "name = func.id if isinstance(func, ast.Name) else None",
+    ),
+    (
+        "62",
+        "an alert name that is not written out is skipped",
+        '            raise ValueError(f"line {call.lineno}: an alert whose name is not written out")',
+        "            continue",
+    ),
+    (
+        "62",
+        "an alert raised twice is listed twice",
+        "        if first.value not in names:\n            names.append(first.value)",
+        "        names.append(first.value)",
+    ),
+    (
+        "62",
+        "the alerts are not in the source's order",
+        "    for call in sorted(calls, key=lambda node: (node.lineno, node.col_offset)):",
+        "    for call in calls:",
+    ),
+    (
+        "62",
+        "the last owner line counts",
+        "            if match and owner is None:",
+        "            if match:",
+    ),
+    (
+        "62",
+        "the last entry is dropped",
+        '    for line in [*text.splitlines(), "## "]:',
+        "    for line in text.splitlines():",
+    ),
+    (
+        "62",
+        "a stale entry passes",
+        '    problems += [f"{name}: an entry for an alert the code'
+        ' never raises" for name in entries if name not in alerts]\n',
+        "",
+    ),
+    (
+        "62",
+        "an entry with no steps passes",
+        '        if not entry.steps:\n            problems.append(f"{name}: no steps")\n',
+        "",
+    ),
+    (
+        "62",
+        "the engineer may own an entry",
+        "        elif entry.owner == ENGINEER:\n            problem"
+        's.append(f"{name}: owned by the {ENGINEER}, who leaves")\n',
+        "",
+    ),
+    (
+        "62",
+        "any owner is accepted",
+        "        elif entry.owner not in ROLES:",
+        "        elif not entry.owner:",
+    ),
+    (
+        "64",
+        "a record without a status passes",
+        '        problems.append(f"{name}: no status, such as Status: accepted")',
+        "        pass",
+    ),
+    (
+        "64",
+        "a choice that gave up nothing passes",
+        '    if "Given up" in found and NOTHING.search(" ".join(found["Given up"])):',
+        "    if False:",
+    ),
+    (
+        "64",
+        "a short section passes",
+        "        elif sum(len(line.split()) for line in found[section]) < MIN_WORDS:",
+        "        elif not found[section]:",
+    ),
+    (
+        "64",
+        "a short shadow week passes",
+        "    if len(days) < SHADOW_DAYS:",
+        "    if len(days) < SHADOW_DAYS - 2:",
+    ),
+    (
+        "64",
+        "the engineer may answer alerts",
+        "        if event.handled_by == ENGINEER:\n            problem"
+        's.append(f"{where}: answered by the {ENGINEER}")\n        elif',
+        "        if",
+    ),
+    (
+        "64",
+        "anyone may answer an alert",
+        "        elif event.handled_by != owner:",
+        "        elif event.handled_by == ENGINEER:",
+    ),
+    (
+        "64",
+        "the engineer may step in at any time",
+        "        if event.engineer_stepped_in and event.day in hands_off:",
+        "        if False:",
+    ),
+    (
+        "64",
+        "the hands-off days are the first two",
+        "    hands_off = set(days[-HANDS_OFF_DAYS:])",
+        "    hands_off = set(days[:HANDS_OFF_DAYS])",
+    ),
+    (
+        "64",
+        "a fixed entry still counts against the week",
+        "        if not event.runbook_followed and not event.entry_fixed:",
+        "        if not event.runbook_followed:",
+    ),
+    (
+        "64",
+        "an owner who answered nothing passes",
+        '            problems.append(f"the {owner} answered no alert alone in the shadow week")',
+        "            pass",
+    ),
+    (
+        "64",
+        "anyone may accept the handover",
+        '    if role != ACCEPTOR:\n        raise ValueError("only the service owner accepts the handover")\n',
+        "",
+    ),
+    (
+        "64",
+        "a handover with problems is accepted",
+        '    if problems:\n        raise ValueError("the handover cannot be accepted: " + "; ".join(problems))\n',
+        "",
+    ),
+    (
         "50",
         "another percentage in the outcome passes",
         "        if Decimal(percent) != week.pass_mark_percent:",
@@ -1219,8 +1420,8 @@ PLANTED = [
     (
         "54",
         "a number may come from any source",
-        "                if number in allowed and number not in held:",
-        "                if False:",
+        "            if number in allowed and number not in held:",
+        "            if False:",
     ),
     (
         "50",
@@ -1237,8 +1438,8 @@ PLANTED = [
     (
         "50",
         "a word ending in flag counts",
-        're.search(rf"(?<![a-z]){re.escape(word)}", lower)',
-        "word in lower",
+        "    return all(held(word) for word in words) and not NEGATION.search(lower)",
+        "    return all(word in lower for word in words) and not NEGATION.search(lower)",
     ),
     (
         "50",
@@ -1281,6 +1482,92 @@ PLANTED = [
         "the decider may be part of a longer word",
         "    if not holds(decision, evidence.decider):",
         "    if evidence.decider not in decision:",
+    ),
+    (
+        "50",
+        "flagless counts as a flag",
+        '        return re.search(rf"(?<![a-z])(?:{forms})(?![a-z])", lower) is not None',
+        '        return re.search(rf"(?<![a-z])(?:{forms})", lower) is not None',
+    ),
+    (
+        "54",
+        "text before the first section is not checked",
+        "    for line in [*filter(None, before), *(line for name in SECTIONS for line in found[name])]:",
+        "    for line in [line for name in SECTIONS for line in found[name]]:",
+    ),
+    (
+        "60",
+        "a repeated heading merges into the first",
+        "for name in dict.fromkeys(named) if named.count(name) > 1",
+        "for name in dict.fromkeys(named) if False",
+    ),
+    (
+        "60",
+        "only the first owner is checked",
+        "        for owner in owners:\n",
+        "        for owner in owners[:1]:\n",
+    ),
+    (
+        "60",
+        "two roles for one change pass",
+        "            elif len(rules[change]) > 1:",
+        "            elif False:",
+    ),
+    (
+        "60",
+        "only the first pass mark is compared",
+        "        for mark in marks:\n",
+        "        for mark in marks[:1]:\n",
+    ),
+    (
+        "60",
+        "any pytest command counts",
+        "        if RUN_EVALS not in text:",
+        '        if "pytest" not in text:',
+    ),
+    (
+        "62",
+        "two entries for one alert pass",
+        '            if current in entries:\n                raise ValueError(f"{current}: two runbook entries")\n',
+        "",
+    ),
+    (
+        "64",
+        "an event outside the week counts",
+        "        if event.day not in days:\n            problems.append("
+        'f"{where}: not a day of the shadow week")\n            continue\n',
+        "",
+    ),
+    (
+        "64",
+        "an owner counts though the engineer stepped in",
+        "        elif not event.engineer_stepped_in:\n            answered.add(owner)",
+        "        else:\n            answered.add(owner)",
+    ),
+    (
+        "64",
+        "the hands-off days need no alert",
+        "    if not alone_on_hands_off:\n        problems.append"
+        '("no alert was answered alone on the hands-off days")\n',
+        "",
+    ),
+    (
+        "64",
+        "a section given twice in a record passes",
+        "        if named.count(section) > 1:",
+        "        if False:",
+    ),
+    (
+        "64",
+        "a runbook entry given twice passes",
+        '            if current in seen:\n                raise ValueError(f"{current}: two runbook entries")\n',
+        "",
+    ),
+    (
+        "54",
+        "a blank line before the title hides it",
+        "    top = next(index for index, line in enumerate(lines) if line.strip())",
+        "    top = 0",
     ),
 ]
 

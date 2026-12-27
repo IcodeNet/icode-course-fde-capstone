@@ -402,3 +402,17 @@ def test_a_word_that_only_ends_in_flag_does_not_count():
 def test_the_sponsor_is_a_word_of_its_own():
     text = script(Decision="Time: 2 min\n- Will the sponsorship committee roll it out to everyone?")
     assert script_problems(text, WEEK) == ["Decision: does not say who decides: the sponsor"]
+
+
+@pytest.mark.parametrize("word", ["unflagged", "flagless", "flagship"])
+def test_only_the_whole_forms_of_flag_count(word):
+    failure = f"Time: 4 min\n- acme-ct-117: the build leaves the release period {word} for review."
+    assert script_problems(script(Failure_on_purpose=failure), WEEK) == [
+        "Failure on purpose: does not say that the release period is flagged"
+    ]
+
+
+@pytest.mark.parametrize("word", ["flag", "flags", "flagged"])
+def test_the_whole_forms_of_flag_count(word):
+    failure = f"Time: 4 min\n- acme-ct-117: the build will {word} the release period for review today."
+    assert script_problems(script(Failure_on_purpose=failure), WEEK) == []
