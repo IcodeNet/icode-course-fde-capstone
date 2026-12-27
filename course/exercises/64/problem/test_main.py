@@ -37,11 +37,17 @@ def week(*events: Event, days=(1, 2, 3, 4, 5)):
     return WEEK.model_copy(update={"days": days, "events": events})
 
 
-EVERY_OWNER = (
-    event(1, "gate-blocked", "service owner"),
-    event(2, "load-refused", "contracts lead"),
-    event(3, "model-unreachable", "IT lead"),
-)
+def every_owner(days=(1, 2, 3, 4, 5)) -> tuple[Event, ...]:
+    """Each owner answering one alert alone on the week's days, the last of them a hands-off day."""
+    return (
+        event(days[0], "gate-blocked", "service owner"),
+        event(days[1], "load-refused", "contracts lead"),
+        event(days[2], "model-unreachable", "IT lead"),
+        event(days[-1], "model-refused", "service owner"),
+    )
+
+
+EVERY_OWNER = every_owner()
 
 
 # record_problems
@@ -62,6 +68,22 @@ def test_a_status_line_with_spaces_around_it_counts():
 
 def test_blank_lines_with_spaces_before_the_title_are_skipped():
     assert record_problems("0009.md", "   \n\t\n" + GOOD) == []
+
+
+def test_a_section_given_twice_is_named():
+    text = GOOD.replace("## Given up", "## Why\n\nIt was cheaper for the engagement in the end.\n\n## Given up")
+    assert record_problems("0009.md", text) == ["0009.md: section 'Why' appears twice"]
+    spaced = GOOD.replace("## Given up", "## Why   \n\nIt was cheaper for the engagement in the end.\n\n## Given up")
+    assert record_problems("0009.md", spaced) == ["0009.md: section 'Why' appears twice"]
+
+
+def test_a_runbook_with_two_entries_for_one_alert_is_refused():
+    text = (HERE / "runbook.md").read_text(
+        encoding="utf-8"
+    ) + "\n## model-refused\n\nOwner: forward deployed engineer\n"
+    with pytest.raises(ValueError) as refused:
+        runbook_owners(text)
+    assert str(refused.value) == "model-refused: two runbook entries"
 
 
 def test_a_record_superseded_by_another_is_fine():
@@ -126,7 +148,7 @@ def test_a_week_with_every_owner_answering_has_no_problems():
 
 
 def test_a_short_shadow_week_is_named():
-    assert shadow_problems(week(*EVERY_OWNER, days=(1, 2, 3, 3)), OWNERS) == [
+    assert shadow_problems(week(*every_owner((1, 2, 3)), days=(1, 2, 3, 3)), OWNERS) == [
         "the shadow week lasts 3 days; it needs 5"
     ]
 
@@ -145,7 +167,7 @@ def test_an_alert_outside_the_runbook_is_named_and_nothing_else_for_it():
 )
 def test_each_alert_is_answered_by_its_owner(handled_by, problem):
     problems = shadow_problems(week(event(1, "gate-blocked", handled_by), *EVERY_OWNER[1:]), OWNERS)
-    assert problems == [problem, "the service owner answered no alert in the shadow week"]
+    assert problems == [problem]
 
 
 @pytest.mark.parametrize(("day", "named"), [(3, False), (4, True), (5, True)])
@@ -158,10 +180,12 @@ def test_the_engineer_only_watches_in_the_last_two_days(day, named):
 
 def test_the_hands_off_days_are_the_last_two_of_the_week():
     days = (2, 3, 6, 7, 9)
-    stepped_in = shadow_problems(week(*EVERY_OWNER, event(7, engineer_stepped_in=True), days=days), OWNERS)
+    owners = every_owner(days)
+    stepped_in = shadow_problems(week(*owners, event(7, engineer_stepped_in=True), days=days), OWNERS)
     assert stepped_in == ["day 7, gate-blocked: the engineer stepped in during the hands-off days"]
-    assert shadow_problems(week(*EVERY_OWNER, event(6, engineer_stepped_in=True), days=days), OWNERS) == []
-    last = shadow_problems(week(*EVERY_OWNER, event(33, engineer_stepped_in=True), days=(33, 2, 3, 4, 5)), OWNERS)
+    assert shadow_problems(week(*owners, event(6, engineer_stepped_in=True), days=days), OWNERS) == []
+    owners = every_owner((2, 3, 4, 5, 33))
+    last = shadow_problems(week(*owners, event(33, engineer_stepped_in=True), days=(33, 2, 3, 4, 5)), OWNERS)
     assert last == ["day 33, gate-blocked: the engineer stepped in during the hands-off days"]
 
 
@@ -173,9 +197,39 @@ def test_a_runbook_not_followed_needs_its_entry_fixed():
 
 
 def test_every_owner_answers_at_least_one_alert_named_once_in_runbook_order():
-    assert shadow_problems(week(event(1, "gate-blocked", "service owner")), OWNERS) == [
-        "the IT lead answered no alert in the shadow week",
-        "the contracts lead answered no alert in the shadow week",
+    assert shadow_problems(week(event(1, "gate-blocked", "service owner"), event(5, "gate-blocked")), OWNERS) == [
+        "the IT lead answered no alert alone in the shadow week",
+        "the contracts lead answered no alert alone in the shadow week",
+    ]
+
+
+def test_an_event_on_a_day_outside_the_week_is_named_and_nothing_else_for_it():
+    stray = event(9, "gate-blocked", "forward deployed engineer", engineer_stepped_in=True)
+    assert shadow_problems(week(*EVERY_OWNER, stray), OWNERS) == ["day 9, gate-blocked: not a day of the shadow week"]
+
+
+def test_an_owner_counts_only_when_the_engineer_did_not_step_in():
+    helped = (
+        event(1, "gate-blocked", "service owner"),
+        event(2, "load-refused", "contracts lead", engineer_stepped_in=True),
+        event(3, "model-unreachable", "IT lead"),
+        event(5, "model-refused", "service owner"),
+    )
+    assert shadow_problems(week(*helped), OWNERS) == ["the contracts lead answered no alert alone in the shadow week"]
+
+
+def test_an_owner_answers_alone_on_the_hands_off_days():
+    early = EVERY_OWNER[:3]
+    assert shadow_problems(week(*early), OWNERS) == ["no alert was answered alone on the hands-off days"]
+    helped = shadow_problems(week(*early, event(4, "gate-blocked", engineer_stepped_in=True)), OWNERS)
+    assert helped == [
+        "day 4, gate-blocked: the engineer stepped in during the hands-off days",
+        "no alert was answered alone on the hands-off days",
+    ]
+    wrong = shadow_problems(week(*early, event(4, "gate-blocked", "contracts lead")), OWNERS)
+    assert wrong == [
+        "day 4, gate-blocked: answered by the contracts lead, not its owner, the service owner",
+        "no alert was answered alone on the hands-off days",
     ]
 
 

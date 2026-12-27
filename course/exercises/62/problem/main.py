@@ -41,7 +41,8 @@ def alerts_in(source: str) -> list[str]:
 def runbook_entries(text: str) -> dict[str, Entry]:
     """Each "## <alert>" section of a runbook, in order, as an Entry: its owner from the first line that matches OWNER
     (stripped), or None; and its steps, every line that matches STEP, stripped, in order. Lines outside a section are
-    ignored."""
+    ignored. An alert with two entries is refused, since nobody could tell which to follow: ValueError "<alert>: two
+    runbook entries"."""
     raise NotImplementedError("Not implemented: runbook_entries")
 
 

@@ -166,8 +166,8 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
 
     - The headings (`headings`, repeats included) not exactly SECTIONS, in order: "the summary's sections are
       <SECTIONS joined with ", ">, in this order", and nothing else is checked.
-    - Each number in the title (the first line, when it starts with "# ") that is not the evidence's week: "the
-      title's <number> is not the week of the pilot, <week>"
+    - Each number in the title (the first line that is not blank, when it starts with "# ") that is not the
+      evidence's week: "the title's <number> is not the week of the pilot, <week>"
     - More than PAGE_WORDS words in the whole text: "the summary is <count> words; one page is 300".
     - Each number of the text (`numbers_in`) that no source holds (`numbers_by_source`), each once, in the order of
       first use: "<number> is not in the evidence".
@@ -186,7 +186,9 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
     if headings(text) != list(SECTIONS):
         return [f"the summary's sections are {', '.join(SECTIONS)}, in this order"]
     problems: list[str] = []
-    first = text.splitlines()[0]
+    lines = text.splitlines()
+    top = next(index for index, line in enumerate(lines) if line.strip())
+    first = lines[top]
     if first.startswith("# "):
         problems += [
             f"the title's {number} is not the week of the pilot, {evidence.week}"
@@ -200,9 +202,8 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
     allowed = set().union(*by_source.values())
     unknown = [number for number in numbers_in(text) if number not in allowed]
     problems += [f"{number} is not in the evidence" for number in dict.fromkeys(unknown)]
-    lines = text.splitlines()
     start = next(index for index, line in enumerate(lines) if line.startswith("## "))
-    before = [line.strip() for line in lines[1 if first.startswith("# ") else 0 : start]]
+    before = [line.strip() for line in lines[top + 1 if first.startswith("# ") else top : start]]
     for line in [*filter(None, before), *(line for name in SECTIONS for line in found[name])]:
         numbers = numbers_in(line)
         if not numbers:

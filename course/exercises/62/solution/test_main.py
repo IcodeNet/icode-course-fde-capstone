@@ -137,3 +137,12 @@ def test_an_alert_removed_from_the_code_leaves_a_stale_entry():
 @pytest.mark.parametrize("owner", ["sponsor", "contracts assistant", "data protection officer", "service owner"])
 def test_any_role_at_acme_travel_may_own_an_entry(owner):
     assert runbook_problems(["a"], {"a": Entry(owner=owner, steps=GOOD.steps)}) == []
+
+
+def test_an_alert_with_two_entries_is_refused():
+    text = RUNBOOK + "\n## model-refused\n\nOwner: forward deployed engineer\n\n1. Ask the engineer.\n"
+    with pytest.raises(ValueError) as refused:
+        runbook_entries(text)
+    assert str(refused.value) == "model-refused: two runbook entries"
+    with pytest.raises(ValueError):
+        runbook_entries("## a\n1. Do it\n## b\n## a  \n1. Again\n")
