@@ -6,7 +6,7 @@ A forward deployed engineer is handed a request: "an AI that loads the rates fro
 
 **What you build:** the first version of the supplier contract and rate extractor, project 4 in iCode's holiday and travel portfolio: it reads invented supplier contracts, proposes catalogue rows with every rate, season, release period and cancellation term checked by rules in code, sends anything doubtful to a person, and is scored on every change by a golden set the customer signed. Around it, the full set of engagement documents for two invented customers, each with a fixed structure that a test checks, as a hiring manager would want to see them.
 
-**Who it is for:** people who have finished courses 1 to 7 of the forward deployed AI engineer track, or who have the same skills. Courses 1 and 2 are written: [Production Python for AI engineers](https://github.com/IcodeNet/icode-course-fde-python) and [Calling frontier models in production](https://github.com/IcodeNet/icode-course-fde-models). Courses 3 to 7 are planned. Each module names the course it builds on and links back to it rather than teaching it again.
+**Who it is for:** people who have finished courses 1 to 7 of the forward deployed AI engineer track, or who have the same skills. Courses 1 and 2 are written: [Production Python for AI engineers](https://github.com/IcodeNet/icode-course-fde-python) and [Calling frontier models in production](https://github.com/IcodeNet/icode-course-fde-models). Courses 3 to 7 are coming: [MCP servers and agent skills for customer systems](https://github.com/IcodeNet/icode-course-fde-agents), [Retrieval in the enterprise](https://github.com/IcodeNet/icode-course-fde-retrieval), [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), [Data pipelines for AI](https://github.com/IcodeNet/icode-course-fde-data), [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship). Each module names the course it builds on and links back to it rather than teaching it again.
 
 **Free and offline.** There is no account, no API key and no charge. The tests run offline and give the same answer every time; when Module 4 calls a model, the model is played by recorded replies, as in course 2, and CI never calls a provider. Trying a real model is optional: free with Ollama on your own computer, or with your own key in a step marked **paid-optional**. Every example follows acme-travel, an invented tour operator that sells holidays on Rhodes, and its invented suppliers: every person, contract, price and message is made up. `npm run setup` installs the packages the lessons use into the course's own Python environment, at the versions pinned in [`pyproject.toml`](pyproject.toml) and [`requirements.lock`](requirements.lock).
 
@@ -19,16 +19,16 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 0.1 | Start here | The goal, the main terms and the path; the seven stages of an engagement, each with one document and the role that signs it off | A check of where an engagement stands: the stages done, the next action, and the work that has run ahead of an open stage | Written |
 | 0.2 | Two scores for one prototype | A prototype built from the sponsor's sentence scores 100% on the request and 17% on what the contracts team needs | Both scores, and a finding in plain words for every wrong, missing or guessed value | Written |
 | 0.3 | Recap | What Module 0 solved | | Written |
-| 1 | Discovery: the stated problem and the real one | Interview notes as evidence, the workflow and the data as they really are | A discovery brief whose every claim cites a note, checked by tests | Planned |
-| 2 | Scope of work | In and out of scope, assumptions, risks and data protection, acceptance and change control | A scope of work and a risk register, checked by tests | Planned |
-| 3 | Success criteria as evals | Criteria you can measure, from the discovery notes; a golden set with traps; a pass mark and critical cases the customer signs | An eval specification the contracts lead signs, and the scorer that reads it | Planned |
-| 4 | The thin build | The extractor on the earlier courses' parts: structured output on recorded replies, rules in code, a person for the rest | The supplier contract and rate extractor, gated by the signed specification | Planned |
-| 5 | The executive demo and the adoption number | Outcome first, a live case, one failure on purpose, and people using it | A demo script, an adoption funnel from the usage log, and a one-page executive summary | Planned |
-| 6 | Handover | Everything the customer's team needs to run it without you | A handover pack checked like code, a runbook entry for every alert, decision records | Planned |
-| 7 | The reusable pattern | One engagement's lesson, written for the next team | A pattern, a starter kit for the next engagement, and a report of needs that keep coming back | Planned |
-| 8 | Capstone (advanced) | A second engagement, for a new customer, run with your pattern | Every document and the build again, for acme-excursions, whose contracts come in another shape; as an optional, untested stretch, the starter kit run on any portfolio project you pick | Planned |
+| 1 | Discovery: the stated problem and the real one | Interview notes as evidence, the workflow and the data as they really are | A discovery brief whose every claim cites a note, checked by tests | Coming soon |
+| 2 | Scope of work | In and out of scope, assumptions, risks and data protection, acceptance and change control | A scope of work and a risk register, checked by tests | Coming soon |
+| 3 | Success criteria as evals | Criteria you can measure, from the discovery notes; a golden set with traps; a pass mark and critical cases the customer signs | An eval specification the contracts lead signs, and the scorer that reads it | Coming soon |
+| 4 | The thin build | The extractor on the earlier courses' parts: structured output on recorded replies, rules in code, a person for the rest | The supplier contract and rate extractor, gated by the signed specification | Coming soon |
+| 5 | The executive demo and the adoption number | Outcome first, a live case, one failure on purpose, and people using it | A demo script, an adoption funnel from the usage log, and a one-page executive summary | Coming soon |
+| 6 | Handover | Everything the customer's team needs to run it without you | A handover pack checked like code, a runbook entry for every alert, decision records | Coming soon |
+| 7 | The reusable pattern | One engagement's lesson, written for the next team | A pattern, a starter kit for the next engagement, and a report of needs that keep coming back | Coming soon |
+| 8 | Capstone (advanced) | A second engagement, for a new customer, run with your pattern | Every document and the build again, for acme-excursions, whose contracts come in another shape; as an optional, untested stretch, the starter kit run on any portfolio project you pick | Coming soon |
 
-The # column is the step number that the workshop shows: the module, a dot, and the step's place in the module. A planned module has one row until it is written.
+The # column is the step number that the workshop shows: the module, a dot, and the step's place in the module. A module that is coming soon has one row until it is written.
 
 ## Where this course fits
 
@@ -36,11 +36,11 @@ It is course 8, the last, of the **forward deployed AI engineer** track. A forwa
 
 1. [Production Python for AI engineers](https://github.com/IcodeNet/icode-course-fde-python): the engineering under every AI system.
 2. [Calling frontier models in production](https://github.com/IcodeNet/icode-course-fde-models): calling hosted models safely.
-3. MCP servers and agent skills for customer systems (planned).
-4. Retrieval in the enterprise (planned).
-5. Eval gates and production monitoring (planned).
-6. Data pipelines for AI (planned).
-7. Ship it in the customer's environment (planned).
+3. [MCP servers and agent skills for customer systems](https://github.com/IcodeNet/icode-course-fde-agents).
+4. [Retrieval in the enterprise](https://github.com/IcodeNet/icode-course-fde-retrieval).
+5. [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals).
+6. [Data pipelines for AI](https://github.com/IcodeNet/icode-course-fde-data).
+7. [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship).
 8. **This course:** the engagement that the engineering serves. Its result is a portfolio piece: the extractor and the documents that show how it was found, agreed, built, accepted and handed over.
 
 [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals) teaches golden sets and metrics; this course uses them as the contract with the customer.
