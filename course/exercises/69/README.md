@@ -66,4 +66,4 @@ explanation: >-
 - [Python: ast](https://docs.python.org/3/library/ast.html), reading code without running it
 - [Documenting architecture decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), Michael Nygard's short essay that started decision records
 
-**Next:** [Module 7](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-7--the-reusable-pattern), the reusable pattern, coming soon.
+**Next:** [Module 7](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/70/README.md), the reusable pattern.

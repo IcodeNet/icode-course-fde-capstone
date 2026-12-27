@@ -90,4 +90,4 @@ It prints the handover stage, signed off by the service owner.
 
 ## Recap and next
 
-Each main choice has a record of what it gave up, each alert's owner has answered one while the engineer watched, and the service owner accepts the handover. **Next:** the Module 6 recap, then [Module 7](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-7--the-reusable-pattern), the reusable pattern, coming soon.
+Each main choice has a record of what it gave up, each alert's owner has answered one while the engineer watched, and the service owner accepts the handover. **Next:** the Module 6 recap, then [Module 7](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/70/README.md), the reusable pattern.
