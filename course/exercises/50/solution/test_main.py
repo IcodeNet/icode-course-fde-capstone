@@ -375,3 +375,30 @@ def test_every_flagged_field_is_said():
 def test_the_stages_may_be_written_with_capitals():
     text = script(Adoption="Time: 4 min\n- Intended users, those who Tried it, who Came Back, and who Relied On It.")
     assert script_problems(text, WEEK) == []
+
+
+def test_a_section_heading_given_twice_is_named():
+    text = GOOD + "\n## Outcome\nTime: 5 min\n- And here the architecture, in great detail.\n"
+    assert script_problems(text, WEEK) == [
+        "the script's sections are Outcome, Live case, Failure on purpose, Adoption, Decision, in this order"
+    ]
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "what"),
+    [("v0.4", "v0.4.1", "the build, v0.4"), ("10 of 10", "10 of 10.5", "the gate score, 10 of 10")],
+)
+def test_a_fact_followed_by_more_decimals_does_not_count(old, new, what):
+    assert f"Outcome: does not give {what}" in script_problems(GOOD.replace(old, new), WEEK)
+
+
+def test_a_word_that_only_ends_in_flag_does_not_count():
+    failure = "Time: 4 min\n- acme-ct-117: the build leaves the release period unflagged for review."
+    assert script_problems(script(Failure_on_purpose=failure), WEEK) == [
+        "Failure on purpose: does not say that the release period is flagged"
+    ]
+
+
+def test_the_sponsor_is_a_word_of_its_own():
+    text = script(Decision="Time: 2 min\n- Will the sponsorship committee roll it out to everyone?")
+    assert script_problems(text, WEEK) == ["Decision: does not say who decides: the sponsor"]

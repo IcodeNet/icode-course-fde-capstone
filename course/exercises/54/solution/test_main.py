@@ -246,3 +246,49 @@ def test_numbers_written_in_words_are_not_read():
 def test_a_score_inside_a_longer_one_does_not_count():
     text = edited("passes 10 of 10 cases", "passes 110 of 100 cases")
     assert "Today's score: does not give 10 of 10" in summary_problems(text, EVIDENCE)
+
+
+def test_a_section_heading_given_twice_is_named():
+    text = page() + "\n## Outcome\nIt is a great success, everyone agrees.\n"
+    assert summary_problems(text, EVIDENCE) == [
+        "the summary's sections are Outcome, Today's score, The failure we showed, Adoption, Decision needed, "
+        "in this order"
+    ]
+
+
+def test_a_minus_sign_is_part_of_the_number():
+    assert numbers_in("saved -4.1 hours, weeks 1-3, item - 6") == [
+        Decimal("-4.1"),
+        Decimal("1"),
+        Decimal("3"),
+        Decimal("6"),
+    ]
+    text = edited("- 4.1 of 11.7 hours", "- -4.1 of 11.7 hours")
+    assert summary_problems(text, EVIDENCE) == [
+        "-4.1 is not in the evidence",
+        "Adoption: does not give the hours saved, 4.1 of 11.7",
+    ]
+
+
+def test_the_hours_are_compared_as_values():
+    assert summary_problems(edited("4.1 of 11.7 hours", "4.10 of 11.70 hours"), EVIDENCE) == []
+
+
+def test_the_titles_week_is_the_evidences():
+    text = edited("week 3 of the pilot", "week 4 of the pilot")
+    assert summary_problems(text, EVIDENCE) == [
+        "the title's 4 is not the week of the pilot, 3",
+        "4 is not in the evidence",
+    ]
+    other = edited("week 3 of the pilot", "week 5 of the pilot")
+    assert summary_problems(other, EVIDENCE) == ["the title's 5 is not the week of the pilot, 3"]
+
+
+def test_a_longer_id_is_not_the_failures():
+    text = edited("- acme-ct-117: the contract", "- acme-ct-1170: the contract")
+    assert summary_problems(text, EVIDENCE) == ["The failure we showed: does not name acme-ct-117"]
+
+
+def test_the_decider_is_a_word_of_its_own():
+    text = edited(f"- {EVIDENCE.decision}", "- Will the sponsorship committee roll it out to everyone?")
+    assert summary_problems(text, EVIDENCE) == ["Decision needed: does not say who decides: the sponsor"]

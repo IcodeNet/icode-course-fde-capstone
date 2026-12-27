@@ -992,8 +992,8 @@ PLANTED = [
     (
         "50",
         "a line that denies the flag counts",
-        "    return all(word in lower for word in words) and not NEGATION.search(lower)",
-        "    return all(word in lower for word in words)",
+        "for word in words) and not NEGATION.search(lower)",
+        "for word in words)",
     ),
     (
         "50",
@@ -1022,8 +1022,8 @@ PLANTED = [
     (
         "50",
         "sections in any order pass",
-        "    if list(found) != list(SECTIONS):",
-        "    if set(found) != set(SECTIONS):",
+        "    if headings(text) != list(SECTIONS):",
+        "    if set(headings(text)) != set(SECTIONS):",
     ),
     (
         "50",
@@ -1161,7 +1161,7 @@ PLANTED = [
     (
         "54",
         "the failure need not be named",
-        '    if evidence.failure.case_id not in " ".join(found["The failure we showed"]):',
+        '    if not holds(" ".join(found["The failure we showed"]), evidence.failure.case_id):',
         '    if not found["The failure we showed"]:',
     ),
     (
@@ -1221,6 +1221,66 @@ PLANTED = [
         "a number may come from any source",
         "                if number in allowed and number not in held:",
         "                if False:",
+    ),
+    (
+        "50",
+        "a repeated heading merges into the first",
+        "    if headings(text) != list(SECTIONS):",
+        "    if list(found) != list(SECTIONS):",
+    ),
+    (
+        "50",
+        "a fact counts before more decimals",
+        "(?![0-9A-Za-z]|\\.[0-9])",
+        "(?![0-9A-Za-z])",
+    ),
+    (
+        "50",
+        "a word ending in flag counts",
+        're.search(rf"(?<![a-z]){re.escape(word)}", lower)',
+        "word in lower",
+    ),
+    (
+        "50",
+        "the sponsor may be part of a longer word",
+        '    if not re.search(r"\\bsponsor\\b", decision.lower()):',
+        '    if "sponsor" not in decision.lower():',
+    ),
+    (
+        "54",
+        "a repeated heading merges into the first",
+        "    if headings(text) != list(SECTIONS):",
+        "    if list(found) != list(SECTIONS):",
+    ),
+    (
+        "54",
+        "the minus sign is dropped",
+        'NUMBER = re.compile(r"(?:(?<![0-9A-Za-z])-)?[0-9]+(?:\\.[0-9]+)?")',
+        'NUMBER = re.compile(r"[0-9]+(?:\\.[0-9]+)?")',
+    ),
+    (
+        "54",
+        "the hours are compared as text",
+        "    if not any(Decimal(a) == saved and Decimal(b) == baseline for a, b in pairs):",
+        "    if (evidence.hours_saved, evidence.baseline_hours) not in pairs:",
+    ),
+    (
+        "54",
+        "the title's week is not checked",
+        "            if number != evidence.week\n",
+        "            if False\n",
+    ),
+    (
+        "54",
+        "a longer id counts as the failure's",
+        '    if not holds(" ".join(found["The failure we showed"]), evidence.failure.case_id):',
+        '    if evidence.failure.case_id not in " ".join(found["The failure we showed"]):',
+    ),
+    (
+        "54",
+        "the decider may be part of a longer word",
+        "    if not holds(decision, evidence.decider):",
+        "    if evidence.decider not in decision:",
     ),
 ]
 

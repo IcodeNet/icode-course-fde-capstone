@@ -92,7 +92,8 @@ def hours_saved(log: UsageLog, this_week: int) -> Decimal:
     """The hours the intended users saved in this_week against BASELINE_MINUTES a contract, to one decimal place.
 
     Each row event of an intended user in this_week: accepted unchanged or edited saves BASELINE_MINUTES less the
-    minutes it took; rejected costs its minutes, because the contract is then typed by hand as before. "opened" saves
+    minutes it took; rejected costs its minutes (the time in the tool before rejecting it), because the contract is
+    then typed by hand as before, which saves nothing. "opened" saves
     nothing. Minutes add up exactly; the hours are rounded half up at the end.
     """
     raise NotImplementedError("Not implemented: hours_saved")
