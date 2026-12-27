@@ -48,13 +48,15 @@ def test_the_summary_of_week_three():
     assert page().splitlines()[0] == "# acme-travel: supplier contract and rate extractor, week 3 of the pilot"
     assert list(sections(page())) == list(SECTIONS)
     assert sections(page())["Today's score"] == [
-        "- Build v0.4 passes 10 of 10 cases of the signed golden set, against a pass mark of 90%. [gate report]",
-        "- The contracts lead accepted it on its gate report.",
+        "- Build v0.4 passes 10 of 10 cases of the signed extract, ten cases of the golden set, against a pass mark "
+        "of 90%. [gate report]",
+        "- The contracts lead accepted it on its gate report; the whole golden set runs before the roll-out.",
     ]
     assert sections(page())["Adoption"] == [
         "- 6 intended, 5 tried, 2 came back, 2 relied on it. [usage log]",
         "- The biggest drop: tried to came back: 3 of 5 people lost. [usage log]",
-        "- 4.5 of 11.7 hours a week saved against typing contracts by hand. [usage log] [baseline]",
+        "- 4.1 of 11.7 hours a week saved against typing contracts by hand. [usage log] [baseline]",
+        f"- Next: {EVIDENCE.next_step}",
     ]
 
 
@@ -132,23 +134,23 @@ def test_a_number_from_nowhere_is_named_once():
 
 
 def test_a_rounded_number_is_not_the_evidences():
-    text = edited("4.5 of 11.7 hours", "4.5 of 12 hours")
+    text = edited("4.1 of 11.7 hours", "4.1 of 12 hours")
     assert summary_problems(text, EVIDENCE) == [
         "12 is not in the evidence",
-        "Adoption: does not give the hours saved, 4.5 of 11.7",
+        "Adoption: does not give the hours saved, 4.1 of 11.7",
     ]
 
 
 def test_the_same_number_written_with_a_trailing_zero_is_the_same():
-    text = edited("[usage log] [baseline]", "(4.50 hours) [usage log] [baseline]")
+    text = edited("[usage log] [baseline]", "(4.10 hours) [usage log] [baseline]")
     assert summary_problems(text, EVIDENCE) == []
 
 
 def test_every_line_with_a_number_cites_its_source():
     text = edited(" against a pass mark of 90%. [gate report]", " against a pass mark of 90%.")
     assert summary_problems(text, EVIDENCE) == [
-        "a number with no source: - Build v0.4 passes 10 of 10 cases of the signed golden set, against a pass mark "
-        "of 90%."
+        "a number with no source: - Build v0.4 passes 10 of 10 cases of the signed extract, ten cases of the golden "
+        "set, against a pass mark of 90%."
     ]
 
 
@@ -160,7 +162,9 @@ def test_a_source_that_is_not_on_the_list_does_not_count():
 
 
 def test_a_line_without_numbers_needs_no_source():
-    text = edited("- The contracts lead accepted it on its gate report.", "- The contracts lead accepted it.")
+    text = edited(
+        "- The contracts lead accepted it on its gate report; the whole", "- The contracts lead accepted it; the whole"
+    )
     assert summary_problems(text, EVIDENCE) == []
 
 
@@ -197,7 +201,48 @@ def test_a_page_with_every_fact_taken_out_names_every_one():
     assert summary_problems(bare, EVIDENCE) == [
         "Today's score: does not give 10 of 10",
         "The failure we showed: does not name acme-ct-117",
-        "Adoption: does not give the hours saved, 4.5 of 11.7",
+        "Adoption: does not give the hours saved, 4.1 of 11.7",
         "Decision needed: ask for one decision",
         "Decision needed: does not say who decides: the sponsor",
     ]
+
+
+def test_a_number_is_checked_against_the_source_its_line_cites():
+    text = edited("- Next: ", "- 90% of the team relied on it, saving 6 hours a week. [usage log]\n- Next: ")
+    assert summary_problems(text, EVIDENCE) == [
+        "90 does not come from [usage log]: - 90% of the team relied on it, saving 6 hours a week. [usage log]"
+    ]
+
+
+def test_a_gate_figure_cited_to_the_baseline_is_named():
+    text = edited("pass mark of 90%. [gate report]", "pass mark of 90%. [baseline]")
+    assert summary_problems(text, EVIDENCE) == [
+        "10 does not come from [baseline]: - Build v0.4 passes 10 of 10 cases of the signed extract, ten cases of the "
+        "golden set, against a pass mark of 90%. [baseline]",
+        "10 does not come from [baseline]: - Build v0.4 passes 10 of 10 cases of the signed extract, ten cases of the "
+        "golden set, against a pass mark of 90%. [baseline]",
+        "90 does not come from [baseline]: - Build v0.4 passes 10 of 10 cases of the signed extract, ten cases of the "
+        "golden set, against a pass mark of 90%. [baseline]",
+    ]
+
+
+def test_a_line_may_cite_two_sources():
+    text = edited("[usage log] [baseline]", "[baseline] [usage log]")
+    assert summary_problems(text, EVIDENCE) == []
+
+
+def test_a_number_in_the_decision_needs_its_source_too():
+    text = edited(f"- {EVIDENCE.decision}", "- Will the sponsor roll it out to all 6 people?")
+    assert summary_problems(text, EVIDENCE) == [
+        "a number with no source: - Will the sponsor roll it out to all 6 people?"
+    ]
+
+
+def test_numbers_written_in_words_are_not_read():
+    text = edited("4.1 of 11.7 hours a week saved", "4.1 of 11.7 hours a week saved, about five in all,")
+    assert summary_problems(text, EVIDENCE) == []
+
+
+def test_a_score_inside_a_longer_one_does_not_count():
+    text = edited("passes 10 of 10 cases", "passes 110 of 100 cases")
+    assert "Today's score: does not give 10 of 10" in summary_problems(text, EVIDENCE)

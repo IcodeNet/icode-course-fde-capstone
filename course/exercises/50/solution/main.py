@@ -9,6 +9,7 @@ decision asked for, within the time. Run it with `python main.py`.
 
 import json
 import re
+from decimal import Decimal
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
@@ -24,6 +25,7 @@ SLOT_MINUTES = 20
 MIN_WORDS = 6
 TIME = re.compile(r"^Time: (\d+) min$")
 CONTRACT_ID = re.compile(r"\bacme-(?:ct|gs)-\d+\b")
+PERCENT = re.compile(r"(?<![0-9.])([0-9]+(?:\.[0-9]+)?) ?(?:%|per ?cent\b)")
 CHOSEN_BY = re.compile(r"\(chosen by: ([^)]*)\)")
 # A line that says what the build does must say it, not deny it.
 NEGATION = re.compile(r"\b(not|no|never|without|nobody|nothing|cannot|can't|doesn't|don't|isn't|won't)\b")
@@ -89,6 +91,17 @@ def says(line: str, *words: str) -> bool:
     return all(word in lower for word in words) and not NEGATION.search(lower)
 
 
+def holds(text: str, fact: str) -> bool:
+    """Whether a text holds a fact as a whole: "v0.4" is not in "v0.41", and "90%" is not in "190%". Given: nothing to
+    write."""
+    return re.search(rf"(?<![0-9A-Za-z.]){re.escape(fact)}(?![0-9A-Za-z])", text) is not None
+
+
+def words_in(line: str) -> int:
+    """The words of a line, without a leading "- ". Given: nothing to write."""
+    return len(re.sub(r"^- ", "", line).split())
+
+
 def timings(found: dict[str, list[str]]) -> dict[str, int | None]:
     """Each of SECTIONS with its minutes, in SECTIONS order: from its first line that matches TIME exactly, or None
     when it has none (or the section is missing)."""
@@ -109,15 +122,19 @@ def script_problems(text: str, week: Week) -> list[str]:
     - The sections not exactly SECTIONS, in order: "the script's sections are <SECTIONS joined with ", ">, in this
       order", and nothing else is checked.
     - Each section in order: no time line (see `timings`): "<section>: no time line, such as Time: 3 min"; fewer than
-      MIN_WORDS words in its other lines: "<section>: says too little to check".
+      MIN_WORDS words in its other lines (`words_in`): "<section>: says too little to check".
     - The times that are given add up to more than SLOT_MINUTES: "the demo runs <total> minutes; the sponsor has 20".
-    - Outcome, for each fact the text does not hold: "Outcome: does not give the gate score, <passed> of <cases>",
-      "... the pass mark, <percent>%", "... the build, <build>", "... who accepted it, the <role>". And each
-      "<n> of <m>" in it that is not the gate score: "Outcome: <n> of <m> is not the gate score".
+    - Outcome, for each fact it does not hold (`holds`): "Outcome: does not give the gate score, <passed> of
+      <cases>", "... the pass mark, <percent>%", "... the build, <build>", "... who accepted it, the <role>". Each
+      "<n> of <m>" in it that is not the gate score: "Outcome: <n> of <m> is not the gate score"; each percentage
+      (PERCENT) that is not the pass mark: "Outcome: <n>% is not the pass mark".
     - Live case: not exactly one id: "Live case: names <count> contracts; name the one the customer chose"; one in the
       golden set: "Live case: <id> is in the golden set, which the gate has scored already"; one not among this
-      week's contracts: "Live case: <id> is not one of this week's contracts". Then no "(chosen by: <role>)": "Live
-      case: does not say who chose it"; a role not in STAKEHOLDERS: "Live case: chosen by <role>, not by acme-travel".
+      week's contracts: "Live case: <id> is not one of this week's contracts"; the failure on purpose's one contract:
+      "Live case: <id> is the failure on purpose; show two contracts"; otherwise one not read cleanly (flagged, or
+      for a person): "Live case: <id> is not read cleanly; the live case shows the build working". Then no
+      "(chosen by: <role>)": "Live case: does not say who chose it"; a role not in STAKEHOLDERS: "Live case: chosen by
+      <role>, not by acme-travel".
     - Failure on purpose: not exactly one id: "Failure on purpose: names <count> contracts; show one"; not among this
       week's contracts: "Failure on purpose: <id> is not one of this week's contracts"; read cleanly (nothing flagged,
       not for a person): "Failure on purpose: <id> is read cleanly; show one the build cannot read". Otherwise, for a
@@ -136,7 +153,7 @@ def script_problems(text: str, week: Week) -> list[str]:
     for name in SECTIONS:
         if times[name] is None:
             problems.append(f"{name}: no time line, such as Time: 3 min")
-        words = sum(len(line.split()) for line in found[name] if not TIME.match(line))
+        words = sum(words_in(line) for line in found[name] if not TIME.match(line))
         if words < MIN_WORDS:
             problems.append(f"{name}: says too little to check")
     total = sum(minutes for minutes in times.values() if minutes is not None)
@@ -151,13 +168,18 @@ def script_problems(text: str, week: Week) -> list[str]:
         (week.build, f"the build, {week.build}"),
         (week.accepted_by, f"who accepted it, the {week.accepted_by}"),
     ):
-        if fact not in outcome:
+        if not holds(outcome, fact):
             problems.append(f"Outcome: does not give {what}")
-    for n, m in re.findall(r"\b(\d+) of (\d+)\b", outcome):
+    for n, m in re.findall(r"\b([0-9]+) of ([0-9]+)\b", outcome):
         if f"{n} of {m}" != score:
             problems.append(f"Outcome: {n} of {m} is not the gate score")
+    for percent in PERCENT.findall(outcome):
+        if Decimal(percent) != week.pass_mark_percent:
+            problems.append(f"Outcome: {percent}% is not the pass mark")
 
     this_week = {contract.id: contract for contract in week.contracts}
+    failure = found["Failure on purpose"]
+    failures = set(CONTRACT_ID.findall(" ".join(failure)))
     live = " ".join(found["Live case"])
     ids = set(CONTRACT_ID.findall(live))
     one = next(iter(ids)) if len(ids) == 1 else None
@@ -167,17 +189,19 @@ def script_problems(text: str, week: Week) -> list[str]:
         problems.append(f"Live case: {one} is in the golden set, which the gate has scored already")
     elif one not in this_week:
         problems.append(f"Live case: {one} is not one of this week's contracts")
+    elif failures == {one}:
+        problems.append(f"Live case: {one} is the failure on purpose; show two contracts")
+    elif this_week[one].flagged or this_week[one].for_person is not None:
+        problems.append(f"Live case: {one} is not read cleanly; the live case shows the build working")
     chosen = CHOSEN_BY.search(live)
     if chosen is None:
         problems.append("Live case: does not say who chose it")
     elif chosen.group(1).strip() not in STAKEHOLDERS:
         problems.append(f"Live case: chosen by {chosen.group(1).strip()}, not by acme-travel")
 
-    failure = found["Failure on purpose"]
-    ids = set(CONTRACT_ID.findall(" ".join(failure)))
-    one = next(iter(ids)) if len(ids) == 1 else None
+    one = next(iter(failures)) if len(failures) == 1 else None
     if one is None:
-        problems.append(f"Failure on purpose: names {len(ids)} contracts; show one")
+        problems.append(f"Failure on purpose: names {len(failures)} contracts; show one")
     elif one not in this_week:
         problems.append(f"Failure on purpose: {one} is not one of this week's contracts")
     else:

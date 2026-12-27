@@ -56,6 +56,7 @@ class Evidence(BaseModel):
     biggest_drop: str
     hours_saved: str
     baseline_hours: str
+    next_step: str
     decision: str
     decider: str
 
@@ -85,6 +86,30 @@ def numbers_in(text: str) -> list[Decimal]:
     return [Decimal(found) for found in NUMBER.findall(IDS.sub(" ", text))]
 
 
+def holds(text: str, fact: str) -> bool:
+    """Whether a text holds a fact as a whole: "10 of 10" is not in "110 of 100". Given: nothing to write."""
+    return re.search(rf"(?<![0-9A-Za-z.]){re.escape(fact)}(?![0-9A-Za-z])", text) is not None
+
+
+def numbers_by_source(evidence: Evidence) -> dict[str, set[Decimal]]:
+    """The numbers each source in SOURCES holds. Given: nothing to write.
+
+    The gate report holds the gate's score and pass mark; the usage log holds the week, the funnel, the numbers of
+    the biggest drop and the hours saved; the baseline holds step 1.2's hours.
+    """
+    gate = evidence.gate
+    return {
+        "[gate report]": {Decimal(gate.cases_passed), Decimal(gate.cases), Decimal(gate.pass_mark_percent)},
+        "[usage log]": {
+            Decimal(evidence.week),
+            *(Decimal(count) for count in evidence.funnel.values()),
+            *numbers_in(evidence.biggest_drop),
+            Decimal(evidence.hours_saved),
+        },
+        "[baseline]": {Decimal(evidence.baseline_hours)},
+    }
+
+
 def summary(evidence: Evidence) -> str:
     """The one-page summary, exactly these lines, with a blank line after the title and after each section:
 
@@ -92,15 +117,16 @@ def summary(evidence: Evidence) -> str:
     ## Outcome
     <outcome>
     ## Today's score
-    - Build <build> passes <passed> of <cases> cases of the signed golden set, against a pass mark of <percent>%.
-      [gate report]
-    - The <accepted_by> accepted it on its gate report.
+    - Build <build> passes <passed> of <cases> cases of the signed extract, ten cases of the golden set, against a
+      pass mark of <percent>%. [gate report]
+    - The <accepted_by> accepted it on its gate report; the whole golden set runs before the roll-out.
     ## The failure we showed
     - <case_id>: <what_happens>
     ## Adoption
     - <intended> intended, <tried> tried, <came back> came back, <relied on it> relied on it. [usage log]
     - The biggest drop: <biggest_drop>. [usage log]
     - <hours_saved> of <baseline_hours> hours a week saved against typing contracts by hand. [usage log] [baseline]
+    - Next: <next_step>
     ## Decision needed
     - <decision>
 
@@ -112,16 +138,17 @@ def summary(evidence: Evidence) -> str:
         f"# {evidence.customer}: {evidence.system}, week {evidence.week} of the pilot",
         f"## Outcome\n{evidence.outcome}",
         "## Today's score\n"
-        f"- Build {gate.build} passes {gate.cases_passed} of {gate.cases} cases of the signed golden set, against a "
-        f"pass mark of {gate.pass_mark_percent}%. [gate report]\n"
-        f"- The {gate.accepted_by} accepted it on its gate report.",
+        f"- Build {gate.build} passes {gate.cases_passed} of {gate.cases} cases of the signed extract, ten cases of "
+        f"the golden set, against a pass mark of {gate.pass_mark_percent}%. [gate report]\n"
+        f"- The {gate.accepted_by} accepted it on its gate report; the whole golden set runs before the roll-out.",
         f"## The failure we showed\n- {evidence.failure.case_id}: {evidence.failure.what_happens}",
         "## Adoption\n"
         f"- {funnel['intended']} intended, {funnel['tried']} tried, {funnel['came back']} came back, "
         f"{funnel['relied on it']} relied on it. [usage log]\n"
         f"- The biggest drop: {evidence.biggest_drop}. [usage log]\n"
         f"- {evidence.hours_saved} of {evidence.baseline_hours} hours a week saved against typing contracts by hand. "
-        "[usage log] [baseline]",
+        "[usage log] [baseline]\n"
+        f"- Next: {evidence.next_step}",
         f"## Decision needed\n- {evidence.decision}",
     ]
     return "\n\n".join(parts) + "\n"
@@ -133,10 +160,12 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
     - The sections not exactly SECTIONS, in order: "the summary's sections are <SECTIONS joined with ", ">, in this
       order", and nothing else is checked.
     - More than PAGE_WORDS words in the whole text: "the summary is <count> words; one page is 300".
-    - Each number of the text (`numbers_in`) that is not a number of the evidence (`numbers_in` over the evidence
-      as JSON, `model_dump(mode="json")`), each once, in the order of first use: "<number> is not in the evidence".
-    - Each line of a section that holds a number and none of SOURCES: "a number with no source: <line>".
-    - Today's score without "<passed> of <cases>": "Today's score: does not give <passed> of <cases>".
+    - Each number of the text (`numbers_in`) that no source holds (`numbers_by_source`), each once, in the order of
+      first use: "<number> is not in the evidence".
+    - Each line of a section that holds a number: citing none of SOURCES: "a number with no source: <line>";
+      otherwise each number of the evidence on it that none of the sources it cites holds, in order: "<number> does
+      not come from <the sources it cites, joined with " ">: <line>".
+    - Today's score without "<passed> of <cases>" (`holds`): "Today's score: does not give <passed> of <cases>".
     - The failure we showed without the failure's case id: "The failure we showed: does not name <case id>".
     - Adoption without "<hours_saved> of <baseline_hours> hours": "Adoption: does not give the hours saved, <hours
       saved> of <baseline_hours>".
@@ -150,15 +179,25 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
     words = len(text.split())
     if words > PAGE_WORDS:
         problems.append(f"the summary is {words} words; one page is {PAGE_WORDS}")
-    allowed = set(numbers_in(json.dumps(evidence.model_dump(mode="json"))))
+    by_source = numbers_by_source(evidence)
+    allowed = set().union(*by_source.values())
     unknown = [number for number in numbers_in(text) if number not in allowed]
     problems += [f"{number} is not in the evidence" for number in dict.fromkeys(unknown)]
     for name in SECTIONS:
         for line in found[name]:
-            if numbers_in(line) and not any(source in line for source in SOURCES):
+            numbers = numbers_in(line)
+            if not numbers:
+                continue
+            cited = [source for source in SOURCES if source in line]
+            if not cited:
                 problems.append(f"a number with no source: {line}")
+                continue
+            held = set().union(*(by_source[source] for source in cited))
+            for number in numbers:
+                if number in allowed and number not in held:
+                    problems.append(f"{number} does not come from {' '.join(cited)}: {line}")
     gate = evidence.gate
-    if f"{gate.cases_passed} of {gate.cases}" not in " ".join(found["Today's score"]):
+    if not holds(" ".join(found["Today's score"]), f"{gate.cases_passed} of {gate.cases}"):
         problems.append(f"Today's score: does not give {gate.cases_passed} of {gate.cases}")
     if evidence.failure.case_id not in " ".join(found["The failure we showed"]):
         problems.append(f"The failure we showed: does not name {evidence.failure.case_id}")

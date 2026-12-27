@@ -4,14 +4,15 @@
 
 Time: 3 min
 
-- We agreed with the contracts lead what correct means: the costly fields read right on the signed golden set, at a pass mark of 90%, and a block on any critical case.
-- Today build v0.4 passes 10 of 10 cases, and the contracts lead accepted it on its gate report.
+- The contracts lead signed what correct means: the costly fields read right, at a pass mark of 90%, and a block on any critical case.
+- Today build v0.4 passes 10 of 10 cases of the signed extract, ten cases of the golden set, and the contracts lead accepted it on its gate report.
+- Before the roll-out, the same gate runs on the whole signed golden set.
 
 ## Live case
 
 Time: 7 min
 
-- acme-ct-112, a studio contract that arrived on Monday, read live from the PDF the supplier sent (chosen by: contracts lead).
+- acme-ct-114, a hotel contract that arrived on Monday, read live from the PDF the supplier sent (chosen by: contracts lead).
 - Its row goes to the review queue, and the contracts lead approves it on screen.
 
 ## Failure on purpose
@@ -27,7 +28,8 @@ Time: 4 min
 Time: 4 min
 
 - Six intended users: five contracts assistants and the contracts lead.
-- We report how many tried it, how many came back in a second week, and how many relied on it this week by accepting rows unchanged.
+- After three weeks, 5 tried it, 2 came back in a second week, and 2 relied on it this week by accepting rows unchanged.
+- The biggest drop is from tried to came back, so this week we ask the three who left what stopped them, before changing the model.
 
 ## Decision
 

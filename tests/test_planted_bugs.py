@@ -1028,8 +1028,8 @@ PLANTED = [
     (
         "50",
         "the time line counts as words",
-        "        words = sum(len(line.split()) for line in found[name] if not TIME.match(line))",
-        "        words = sum(len(line.split()) for line in found[name])",
+        "        words = sum(words_in(line) for line in found[name] if not TIME.match(line))",
+        "        words = sum(words_in(line) for line in found[name])",
     ),
     (
         "50",
@@ -1136,8 +1136,9 @@ PLANTED = [
     (
         "54",
         "a line with a number needs no source",
-        "            if numbers_in(line) and not any(source in line for source in SOURCES):",
-        '            if numbers_in(line) and "[" not in line:',
+        "            if not cited:\n                problems.append(f"
+        '"a number with no source: {line}")\n                continue',
+        "            if not cited:\n                continue",
     ),
     (
         "54",
@@ -1148,8 +1149,8 @@ PLANTED = [
     (
         "54",
         "a better score than the gate passes",
-        '    if f"{gate.cases_passed} of {gate.cases}" not in',
-        '    if f"of {gate.cases}" not in',
+        '    if not holds(" ".join(found["Today\'s score"]), f"{gate.cases_passed} of {gate.cases}"):',
+        '    if not holds(" ".join(found["Today\'s score"]), f"of {gate.cases}"):',
     ),
     (
         "54",
@@ -1166,8 +1167,8 @@ PLANTED = [
     (
         "54",
         "the summary leaves out the source of the hours",
-        '"[usage log] [baseline]",',
-        '"[usage log]",',
+        '"[usage log] [baseline]\\n"',
+        '"[usage log]\\n"',
     ),
     (
         "46",
@@ -1391,6 +1392,43 @@ PLANTED = [
         "a handover with problems is accepted",
         '    if problems:\n        raise ValueError("the handover cannot be accepted: " + "; ".join(problems))\n',
         "",
+    ),
+    (
+        "50",
+        "another percentage in the outcome passes",
+        "        if Decimal(percent) != week.pass_mark_percent:",
+        "        if False:",
+    ),
+    (
+        "50",
+        "the failure may be the live case",
+        '    elif failures == {one}:\n        problems.append(f"Live '
+        'case: {one} is the failure on purpose; show two contracts")\n',
+        "",
+    ),
+    (
+        "50",
+        "a flagged contract may be the live case",
+        "    elif this_week[one].flagged or this_week[one].for_person is not None:",
+        "    elif this_week[one].for_person is not None:",
+    ),
+    (
+        "50",
+        "a fact counts inside a longer one",
+        "        if not holds(outcome, fact):",
+        "        if fact not in outcome:",
+    ),
+    (
+        "50",
+        "the bullet counts as a word",
+        '    return len(re.sub(r"^- ", "", line).split())',
+        "    return len(line.split())",
+    ),
+    (
+        "54",
+        "a number may come from any source",
+        "                if number in allowed and number not in held:",
+        "                if False:",
     ),
 ]
 

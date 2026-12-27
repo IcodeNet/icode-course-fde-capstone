@@ -287,3 +287,24 @@ def test_one_supplier_list_agrees_with_the_signed_golden_set():
     for case in spec["cases"]:
         currency = case["agreed"].get("currency")
         assert currency is None or currency in paid_in[case["supplier"]], case["id"]
+
+
+def test_the_pilot_week_the_usage_log_and_the_golden_set_tell_one_story():
+    """Step 5.1's week, step 5.2's log and step 3.2's golden set agree: the same week-3 contracts, none that the
+    build flagged or sent to a person accepted unchanged, and the full golden set listed."""
+    week = json.loads((EXERCISES / "50" / "solution" / "pilot-week.json").read_text(encoding="utf-8"))
+    log = json.loads((EXERCISES / "52" / "solution" / "usage-log.json").read_text(encoding="utf-8"))
+    spec = json.loads((EXERCISES / "32" / "solution" / "eval-spec.json").read_text(encoding="utf-8"))
+    intended = {user["id"] for user in log["intended"]}
+    rows = {e["case_id"]: e["kind"] for e in log["events"] if e["week"] == 3 and e["case_id"] and e["user"] in intended}
+    contracts = {c["id"]: c for c in week["contracts"]}
+    assert set(contracts) == set(rows)
+    for case_id, contract in contracts.items():
+        if contract["flagged"] or contract["for_person"]:
+            assert rows[case_id] != "row_accepted_unchanged", case_id
+        if contract["for_person"]:
+            assert rows[case_id] == "row_rejected", case_id
+    # Step 3.2's draft uses acme-gs-29 twice on purpose; the signed set numbers the second one acme-gs-30.
+    assert len(week["golden_set"]) == len(set(week["golden_set"])) == len(spec["cases"])
+    assert {case["id"] for case in spec["cases"]} < set(week["golden_set"])
+    assert log["events"] and all(e["kind"] == "opened" for e in log["events"] if e["user"] not in intended)
