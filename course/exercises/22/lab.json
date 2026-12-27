@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Risks, data protection and who approves",
+  "description": "Check acme-travel's risk register (scores, owners, evidence, a mitigation for every high risk) and its data map (where the contracts' data goes, and contact details leaving the UK and the EU without an agreement), and write the questions the data protection officer answers.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement risk_problems, ranked, data_map_problems and dpo_questions in main.py, then run the tests."
+}

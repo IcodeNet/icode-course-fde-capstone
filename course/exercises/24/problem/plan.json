@@ -1,0 +1,36 @@
+{
+  "_about": "Invented delivery plan for acme-travel's supplier contract and rate extractor: the signed scope of step 2.1, the draft success criteria that Module 3 turns into the signed specification, the milestones with their estimates in working days, and one change request. It has gaps on purpose, for the step's code to find.",
+  "customer": "acme-travel",
+  "scope": {
+    "version": 1,
+    "items": {
+      "S1": "Read each supplier contract from the contracts mailbox and propose its six catalogue fields",
+      "S2": "Leave empty and flag for a person every field a contract does not state",
+      "S3": "Read a rate per person as a room rate only when the contract states the occupancy",
+      "S4": "Propose the release period once, for both the catalogue and the allocation tracker",
+      "S5": "Show the contracts team every proposed row, and add nothing until a person approves it"
+    },
+    "signed_off_by": "sponsor",
+    "history": ["v1: the scope of work, signed off by the sponsor"]
+  },
+  "criteria": {
+    "C1": "Every proposed release period matches the agreed reading",
+    "C2": "A field the contract does not state is flagged, and never guessed",
+    "C3": "A rate per person becomes a room rate only when the occupancy is stated",
+    "C4": "No proposed row reaches the catalogue without a person's approval",
+    "C5": "The six fields match the agreed reading on the golden set, at the pass mark"
+  },
+  "milestones": [
+    {"id": "M1", "slice": "One contract in, one proposed row out, on the contracts team's screen", "delivers": ["S1", "S5"], "accepted_by": ["C4"], "days": [3, 5]},
+    {"id": "M2", "slice": "Gaps flagged, and rates per person read safely", "delivers": ["S2", "S3"], "accepted_by": ["C2", "C3"], "days": [4, 6]},
+    {"id": "M3", "slice": "Release periods for the catalogue and the allocation tracker", "delivers": ["S4"], "accepted_by": ["C1", "C9"], "days": [5, 20]},
+    {"id": "M4", "slice": "A two-week pilot with the contracts team", "delivers": [], "accepted_by": ["C5"], "days": [0, 3]}
+  ],
+  "change": {
+    "id": "CR1",
+    "add": {"S6": "Read each contract's allocation and propose it for the allocation tracker"},
+    "remove": [],
+    "reason": "The contracts assistants type the allocation from the same contracts, beside the release period",
+    "requested_by": "contracts lead"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Milestones, acceptance and change control",
+  "description": "Plan acme-travel's build as thin milestones, each delivering items of the signed scope and accepted by draft success criteria, with estimates as usable ranges; then apply a change request so that the scope gets a new version, a history line and a fresh sign-off.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement milestone_problems, total_estimate and apply_change in main.py, then run the tests."
+}

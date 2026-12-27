@@ -38,8 +38,12 @@ Every folder ID this course uses, with its learner number. Add a line when a ste
 | `14` | 1.3 | The data on a bad day |
 | `16` | 1.4 | The discovery brief |
 | `19` | 1.5 | Recap: what we learned (Module 1) |
+| `20` | 2.1 | In scope, out of scope, assumptions |
+| `22` | 2.2 | Risks, data protection and who approves |
+| `24` | 2.3 | Milestones, acceptance and change control |
+| `29` | 2.4 | Recap: what we learned (Module 2) |
 
-The free IDs `03`–`08`, `11`, `13`, `15`, `17` and `18` leave room for a step added to Modules 0 and 1 later. [The course plan](course-plan.md) gives the IDs of Modules 2 to 8, coming soon; they are reserved here as each module is written.
+The free IDs `03`–`08`, `11`, `13`, `15`, `17`, `18`, `21`, `23` and `25`–`28` leave room for a step added to Modules 0 to 2 later. [The course plan](course-plan.md) gives the IDs of Modules 3 to 8, coming soon; they are reserved here as each module is written.
 
 ## Plan the course
 

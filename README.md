@@ -28,7 +28,10 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 1.3 | The data on a bad day | How often each trap turns up in a sample of this season's contracts | A profile of 40 contracts and a report in whole percentages | Written |
 | 1.4 | The discovery brief | One page for the sponsor: the stated and the real problem, with every line citing its evidence | The checks on a brief, and acme-travel's discovery brief | Written |
 | 1.5 | Recap | What Module 1 solved | | Written |
-| 2 | Scope of work | In and out of scope, assumptions, risks and data protection, acceptance and change control | A scope of work and a risk register, checked by tests | Coming soon |
+| 2.1 | In scope, out of scope, assumptions | What is built, each item traced to the real problem; what is not; what is assumed, and by whom | The checks on a scope, and acme-travel's scope of work | Written |
+| 2.2 | Risks, data protection and who approves | Risks scored, owned and mitigated; every place the contracts' data goes | A risk register and a data map checked by code, and the questions for the data protection officer | Written |
+| 2.3 | Milestones, acceptance and change control | Thin slices accepted by named criteria, estimates as ranges, and a scope that changes only as a new version | Milestone checks, the plan's estimate, and change requests applied with a fresh sign-off | Written |
+| 2.4 | Recap | What Module 2 solved | | Written |
 | 3 | Success criteria as evals | Criteria you can measure, from the discovery notes; a golden set with traps; a pass mark and critical cases the customer signs | An eval specification the contracts lead signs, and the scorer that reads it | Coming soon |
 | 4 | The thin build | The extractor on the earlier courses' parts: structured output on recorded replies, rules in code, a person for the rest | The supplier contract and rate extractor, gated by the signed specification | Coming soon |
 | 5 | The executive demo and the adoption number | Outcome first, a live case, one failure on purpose, and people using it | A demo script, an adoption funnel from the usage log, and a one-page executive summary | Coming soon |

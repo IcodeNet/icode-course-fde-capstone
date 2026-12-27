@@ -23,7 +23,7 @@ CREDENTIAL_NAMES = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY
 RECORDS = {"engagement.json"}
 # Engagement documents that the learner writes in a step, by step: the starter holds the headings and the solution a
 # finished example, so they differ, like main.py. Every other file is the same in both.
-LEARNER_DOCUMENTS: dict[str, set[str]] = {"16": {"discovery-brief.md"}}
+LEARNER_DOCUMENTS: dict[str, set[str]] = {"16": {"discovery-brief.md"}, "20": {"scope-of-work.md"}}
 # The functions the learner writes in each hands-on step. Each one's body in the starter is its docstring and one
 # `raise NotImplementedError("Not implemented: <name>")`, and no other function in the starter raises it.
 LEARNER_FUNCTIONS = {
@@ -33,6 +33,9 @@ LEARNER_FUNCTIONS = {
     "12": {"minutes_per_contract", "hours_per_week", "typed_by_hand", "against_process"},
     "14": {"traps_in", "trap_counts", "report"},
     "16": {"cited_ids", "brief_problems"},
+    "20": {"confirmer", "scope_problems"},
+    "22": {"risk_problems", "ranked", "data_map_problems", "dpo_questions"},
+    "24": {"milestone_problems", "total_estimate", "apply_change"},
 }
 
 
@@ -202,7 +205,7 @@ def test_a_learner_documents_starter_holds_only_its_title_and_the_solutions_head
 
 
 def test_learner_documents_are_the_narrow_exception():
-    assert LEARNER_DOCUMENTS == {"16": {"discovery-brief.md"}}
+    assert LEARNER_DOCUMENTS == {"16": {"discovery-brief.md"}, "20": {"scope-of-work.md"}}
 
 
 def given_json(step):
