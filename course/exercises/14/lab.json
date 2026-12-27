@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The data on a bad day",
+  "description": "Profile a sample of 40 invented supplier contracts from acme-travel's mailbox: how often each trap from step 0.2 turns up (no currency, a rate per person, dates written in numbers, no release period, no cancellation terms, cancellation terms in a sentence), and a report the brief can quote.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement traps_in, trap_counts and report in main.py, then run the tests."
+}

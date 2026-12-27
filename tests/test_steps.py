@@ -23,12 +23,16 @@ CREDENTIAL_NAMES = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY
 RECORDS = {"engagement.json"}
 # Engagement documents that the learner writes in a step, by step: the starter holds the headings and the solution a
 # finished example, so they differ, like main.py. Every other file is the same in both.
-LEARNER_DOCUMENTS: dict[str, set[str]] = {}
+LEARNER_DOCUMENTS: dict[str, set[str]] = {"16": {"discovery-brief.md"}}
 # The functions the learner writes in each hands-on step. Each one's body in the starter is its docstring and one
 # `raise NotImplementedError("Not implemented: <name>")`, and no other function in the starter raises it.
 LEARNER_FUNCTIONS = {
     "01": {"done_stages", "next_action", "out_of_order"},
     "02": {"asked_score", "findings", "needed_score"},
+    "10": {"note_problems", "evidence_by_role", "opinion_only"},
+    "12": {"minutes_per_contract", "hours_per_week", "typed_by_hand", "against_process"},
+    "14": {"traps_in", "trap_counts", "report"},
+    "16": {"cited_ids", "brief_problems"},
 }
 
 
@@ -181,6 +185,24 @@ def test_a_step_that_names_a_provider_credential_says_it_can_cost_money():
                 cost = lab(step).get("cost")
                 kind = cost.get("kind") if isinstance(cost, dict) else cost
                 assert kind == "paid-optional", f"{step}: {path.relative_to(EXERCISES / step)}"
+
+
+@pytest.mark.parametrize(
+    ("step", "name"), [(step, name) for step, names in LEARNER_DOCUMENTS.items() for name in names]
+)
+def test_a_learner_documents_starter_holds_only_its_title_and_the_solutions_headings(step, name):
+    starter = [
+        line for line in (EXERCISES / step / "problem" / name).read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
+    solution = (EXERCISES / step / "solution" / name).read_text(encoding="utf-8").splitlines()
+    assert starter and starter[0].startswith("# "), f"{step}: {name} starts with its title"
+    assert all(line.startswith("## ") for line in starter[1:]), f"{step}: {name}'s starter holds only headings"
+    assert starter[0] == solution[0], f"{step}: {name} has the same title in both"
+    assert starter[1:] == [line for line in solution if line.startswith("## ")], f"{step}: {name} has the same headings"
+
+
+def test_learner_documents_are_the_narrow_exception():
+    assert LEARNER_DOCUMENTS == {"16": {"discovery-brief.md"}}
 
 
 def given_json(step):

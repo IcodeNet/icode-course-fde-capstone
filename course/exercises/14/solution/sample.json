@@ -1,0 +1,205 @@
+{
+  "_about": "Invented sample of 40 supplier contracts for acme-travel, a synthetic tour operator, drawn from this season's contracts mailbox in week one. Every supplier, price and term is made up. Written to hold set shares of each trap; test_main.py pins the counts, so edit by hand and update the lessons' figures.",
+  "contracts": [
+    {
+      "id": "acme-sc-01",
+      "supplier": "Acme Hillside Studios, Faliraki",
+      "text": "Studio for two: GBP 95.00 per studio per night, 1 May 2027 to 30 September 2027. Release: 14 days before arrival. Cancellation: free until 42 days before arrival, then 25% of the stay."
+    },
+    {
+      "id": "acme-sc-02",
+      "supplier": "Acme Cliffside Apartments, Kallithea",
+      "text": "One-bedroom apartment: GBP 89.00 per apartment per night, 15 April 2027 to 31 October 2027. Release period 7 days. Cancellations received 14 days or more before arrival are free of charge; after that the supplier charges 100% of the stay."
+    },
+    {
+      "id": "acme-sc-03",
+      "supplier": "Acme Sunset Studios, Kallithea",
+      "text": "Studio for two: 246.00 per studio per night, 1 May 2027 to 30 September 2027. Release period 7 days. Cancellation: free until 42 days before arrival, then 25% of the stay. Allocation: 4 units a night."
+    },
+    {
+      "id": "acme-sc-04",
+      "supplier": "Acme Bay Villas, Pefkos",
+      "text": "Two-bedroom villa: €100.00 per villa per night, 01/05/2027 to 30/09/2027. Cancellation: free until 7 days before arrival, then 25% of the stay."
+    },
+    {
+      "id": "acme-sc-05",
+      "supplier": "Acme Harbour Hotel, Rhodes Town",
+      "text": "Double room: £69.00 per person per night, based on two sharing, 01/05/2027 to 30/09/2027. Cancellation: free until 21 days before arrival, then 100% of the stay."
+    },
+    {
+      "id": "acme-sc-06",
+      "supplier": "Acme Fig Garden Villas, Gennadi",
+      "text": "Two-bedroom villa: €251.00 per villa per night, 15 April 2027 to 31 October 2027. Release: 21 days before arrival. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 100% of the stay."
+    },
+    {
+      "id": "acme-sc-07",
+      "supplier": "Acme Stone House Villas, Lindos",
+      "text": "Two-bedroom villa: GBP 133.00 per villa per night, 1 May 2027 to 30 September 2027. Release period 14 days. Cancellation: free until 21 days before arrival, then 50% of the stay."
+    },
+    {
+      "id": "acme-sc-08",
+      "supplier": "Acme Pine Bay Apartments, Pefkos",
+      "text": "One-bedroom apartment: GBP 274.00 per apartment per night, 1 June 2027 to 15 September 2027. Release: 30 days before arrival. Cancellation: free until 21 days before arrival, then 25% of the stay. Allocation: 6 units a night."
+    },
+    {
+      "id": "acme-sc-09",
+      "supplier": "Acme Olive Grove Suites, Lindos",
+      "text": "Junior suite: EUR 186.00 per suite per night, 15 April 2027 to 31 October 2027. Release: 14 days before arrival. Cancellation: free until 21 days before arrival, then 50% of the stay. Allocation: 4 units a night."
+    },
+    {
+      "id": "acme-sc-10",
+      "supplier": "Acme Windmill Suites, Kolymbia",
+      "text": "Junior suite: EUR 61.00 per suite per night, 15 April 2027 to 31 October 2027. Release: 7 days before arrival. Cancellation: free until 30 days before arrival, then 50% of the stay."
+    },
+    {
+      "id": "acme-sc-11",
+      "supplier": "Acme Marina Suites, Rhodes Town",
+      "text": "Junior suite: £215.00 per person per night, based on two sharing, 1 June 2027 to 15 September 2027. Release period 14 days. Cancellations received 14 days or more before arrival are free of charge; after that the supplier charges 50% of the stay. Allocation: 6 units a night."
+    },
+    {
+      "id": "acme-sc-12",
+      "supplier": "Acme Bay Villas, Pefkos",
+      "text": "Two-bedroom villa: GBP 224.00 per villa per night, 01/05/2027 to 30/09/2027. Cancellation: free until 21 days before arrival, then 25% of the stay. Allocation: 4 units a night."
+    },
+    {
+      "id": "acme-sc-13",
+      "supplier": "Acme Olive Grove Suites, Lindos",
+      "text": "Junior suite: EUR 120.00 per suite per night, 1 June 2027 to 15 September 2027. Release: 7 days before arrival. Cancellation: free until 30 days before arrival, then 25% of the stay."
+    },
+    {
+      "id": "acme-sc-14",
+      "supplier": "Acme Windmill Suites, Kolymbia",
+      "text": "Junior suite: 206.00 per suite per night, 15/4/27 to 31/10/27. Release: 21 days before arrival. Cancellation: free until 42 days before arrival, then 100% of the stay. Allocation: 2 units a night."
+    },
+    {
+      "id": "acme-sc-15",
+      "supplier": "Acme Marina Suites, Rhodes Town",
+      "text": "Junior suite: EUR 137.00 per person per night, based on two sharing, 1/5/27 to 30/9/27. Release period 14 days. Cancellation: free until 30 days before arrival, then 50% of the stay. Allocation: 2 units a night."
+    },
+    {
+      "id": "acme-sc-16",
+      "supplier": "Acme Old Town Rooms, Rhodes Town",
+      "text": "Double room: 73.00 per person per night, based on two sharing, 1 June 2027 to 15 September 2027. Release: 7 days before arrival. Cancellation: free until 14 days before arrival, then 100% of the stay."
+    },
+    {
+      "id": "acme-sc-17",
+      "supplier": "Acme Olive Grove Suites, Lindos",
+      "text": "Junior suite: £219.00 per suite per night, 1 June 2027 to 15 September 2027. Release: 14 days before arrival. Cancellation: free until 30 days before arrival, then 50% of the stay."
+    },
+    {
+      "id": "acme-sc-18",
+      "supplier": "Acme Cypress Apartments, Gennadi",
+      "text": "One-bedroom apartment: EUR 139.00 per apartment per night, 15 April 2027 to 31 October 2027. Release period 14 days. Cancellation: free until 21 days before arrival, then 50% of the stay."
+    },
+    {
+      "id": "acme-sc-19",
+      "supplier": "Acme Lemon Tree Inn, Ixia",
+      "text": "Double room: 98.00 per room per night, 1 June 2027 to 15 September 2027. Release: 21 days before arrival."
+    },
+    {
+      "id": "acme-sc-20",
+      "supplier": "Acme Cliffside Apartments, Kallithea",
+      "text": "One-bedroom apartment: EUR 194.00 per apartment per night, 15 April 2027 to 31 October 2027. Release period 14 days. Cancellation: free until 30 days before arrival, then 100% of the stay. Allocation: 2 units a night."
+    },
+    {
+      "id": "acme-sc-21",
+      "supplier": "Acme Pine Bay Apartments, Pefkos",
+      "text": "One-bedroom apartment: 101.00 per apartment per night, 1 May 2027 to 30 September 2027. Release period 21 days. Cancellation: free until 7 days before arrival, then 25% of the stay."
+    },
+    {
+      "id": "acme-sc-22",
+      "supplier": "Acme Fig Garden Villas, Gennadi",
+      "text": "Two-bedroom villa: GBP 124.00 per villa per night, 1 May 2027 to 30 September 2027. Release: 7 days before arrival. Cancellation: free until 7 days before arrival, then 100% of the stay."
+    },
+    {
+      "id": "acme-sc-23",
+      "supplier": "Acme White Steps Studios, Lindos",
+      "text": "Studio for two: 241.00 per studio per night, 1 June 2027 to 15 September 2027. Cancellation: free until 42 days before arrival, then 100% of the stay."
+    },
+    {
+      "id": "acme-sc-24",
+      "supplier": "Acme Castle View Rooms, Rhodes Town",
+      "text": "Double room: €292.00 per room per night, 1 June 2027 to 15 September 2027. Release period 21 days. Cancellation: free until 30 days before arrival, then 50% of the stay."
+    },
+    {
+      "id": "acme-sc-25",
+      "supplier": "Acme Stone House Villas, Lindos",
+      "text": "Two-bedroom villa: GBP 75.00 per villa per night, 1 June 2027 to 15 September 2027. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 100% of the stay."
+    },
+    {
+      "id": "acme-sc-26",
+      "supplier": "Acme Hillside Studios, Faliraki",
+      "text": "Studio for two: EUR 108.00 per studio per night, 01/05/2027 to 30/09/2027. Release: 30 days before arrival. Cancellation: free until 30 days before arrival, then 100% of the stay. Allocation: 2 units a night."
+    },
+    {
+      "id": "acme-sc-27",
+      "supplier": "Acme Seafront Hotel, Faliraki",
+      "text": "Double room: 119.00 per person per night, based on two sharing, 15 April 2027 to 31 October 2027. Cancellation: free until 42 days before arrival, then 25% of the stay. Allocation: 4 units a night."
+    },
+    {
+      "id": "acme-sc-28",
+      "supplier": "Acme Blue Door Rooms, Lindos",
+      "text": "Double room: GBP 221.00 per person per night, based on two sharing, 15 April 2027 to 31 October 2027. Release period 14 days."
+    },
+    {
+      "id": "acme-sc-29",
+      "supplier": "Acme Sunset Studios, Kallithea",
+      "text": "Studio for two: EUR 228.00 per studio per night, 01/05/2027 to 30/09/2027. Cancellations received 14 days or more before arrival are free of charge; after that the supplier charges 100% of the stay. Allocation: 2 units a night."
+    },
+    {
+      "id": "acme-sc-30",
+      "supplier": "Acme Cypress Apartments, Gennadi",
+      "text": "One-bedroom apartment: £180.00 per apartment per night, 1/5/27 to 30/9/27. Cancellations received 14 days or more before arrival are free of charge; after that the supplier charges 100% of the stay."
+    },
+    {
+      "id": "acme-sc-31",
+      "supplier": "Acme White Steps Studios, Lindos",
+      "text": "Studio for two: GBP 94.00 per studio per night, 15 April 2027 to 31 October 2027. Release period 14 days. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 50% of the stay."
+    },
+    {
+      "id": "acme-sc-32",
+      "supplier": "Acme Cliffside Apartments, Kallithea",
+      "text": "One-bedroom apartment: EUR 298.00 per apartment per night, 15 April 2027 to 31 October 2027. Release: 30 days before arrival. Cancellation: free until 21 days before arrival, then 100% of the stay."
+    },
+    {
+      "id": "acme-sc-33",
+      "supplier": "Acme Lighthouse Hotel, Kremasti",
+      "text": "Double room: GBP 269.00 per room per night, 15 April 2027 to 31 October 2027. Release: 7 days before arrival. Cancellation: free until 7 days before arrival, then 100% of the stay. Allocation: 2 units a night."
+    },
+    {
+      "id": "acme-sc-34",
+      "supplier": "Acme Valley Hotel, Afandou",
+      "text": "Double room: £150.00 per person per night, based on two sharing, 1 June 2027 to 15 September 2027. Release: 10 days before arrival. Cancellations received 30 days or more before arrival are free of charge; after that the supplier charges 50% of the stay."
+    },
+    {
+      "id": "acme-sc-35",
+      "supplier": "Acme Pine Bay Apartments, Pefkos",
+      "text": "One-bedroom apartment: €182.00 per apartment per night, 15 April 2027 to 31 October 2027. Release: 14 days before arrival. Cancellation: free until 42 days before arrival, then 25% of the stay. Allocation: 2 units a night."
+    },
+    {
+      "id": "acme-sc-36",
+      "supplier": "Acme Bay Villas, Pefkos",
+      "text": "Two-bedroom villa: 227.00 per villa per night, 1/6/27 to 15/9/27. Cancellation: free until 14 days before arrival, then 50% of the stay. Allocation: 6 units a night."
+    },
+    {
+      "id": "acme-sc-37",
+      "supplier": "Acme Windmill Suites, Kolymbia",
+      "text": "Junior suite: EUR 296.00 per suite per night, 1/6/27 to 15/9/27. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 100% of the stay."
+    },
+    {
+      "id": "acme-sc-38",
+      "supplier": "Acme Cypress Apartments, Gennadi",
+      "text": "One-bedroom apartment: EUR 249.00 per apartment per night, 15 April 2027 to 31 October 2027. Release period 14 days. Allocation: 6 units a night."
+    },
+    {
+      "id": "acme-sc-39",
+      "supplier": "Acme Harbour Hotel, Rhodes Town",
+      "text": "Double room: £313.00 per room per night, 1 May 2027 to 30 September 2027. Cancellations received 21 days or more before arrival are free of charge; after that the supplier charges 50% of the stay."
+    },
+    {
+      "id": "acme-sc-40",
+      "supplier": "Acme Fig Garden Villas, Gennadi",
+      "text": "Two-bedroom villa: £266.00 per villa per night, 1 June 2027 to 15 September 2027. Release period 21 days. Cancellation: free until 21 days before arrival, then 50% of the stay."
+    }
+  ]
+}
