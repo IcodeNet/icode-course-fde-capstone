@@ -22,11 +22,26 @@ HERE = Path(__file__).parent
 # by a critical criterion, so a single wrong value blocks a release.
 NEEDED_FIELDS = ("nightly_rate", "currency", "season_start", "season_end", "release_days", "cancellation")
 COSTLY_FIELDS = ("release_days", "cancellation")
-# Words that sound like a criterion and measure nothing. A criterion says how it is measured instead.
-VAGUE = ("accurate", "accuracy", "fast", "faster", "better", "good", "efficient", "reliable", "easy", "user-friendly")
+# Words that sound like a criterion and measure nothing, as patterns for each word and its usual forms. A criterion
+# says how it is measured instead. The list catches the common words, not every way of being vague.
+VAGUE = (
+    r"accura(?:te|tely|cy)",
+    r"fast(?:er|est)?",
+    r"quick(?:ly|er|est)?",
+    r"better",
+    r"improv(?:e|ed|es|ing|ement|ements)",
+    r"good",
+    r"efficien(?:t|tly|cy)",
+    r"reliab(?:le|ly|ility)",
+    r"robust(?:ly|ness)?",
+    r"eas(?:y|ier|ily)",
+    r"user-friendly",
+    r"high[ -]quality",
+    r"works well",
+    r"mostly correct",
+)
 # A criterion's statement needs this many words to say what is measured.
 MIN_WORDS = 6
-OTHER_EVIDENCE = ("workflow", "sample")
 Kind = Literal["exact_match", "flagged_not_guessed", "approval_required", "pass_rate"]
 
 
@@ -72,7 +87,11 @@ def read_notes(text: str) -> dict[str, Note]:
 
 
 def vague_words(statement: str) -> list[str]:
-    """The VAGUE words in a statement, as whole words in any case, in the order of VAGUE, each once."""
+    """The words a statement matches in VAGUE, in lower case, in the order of VAGUE, each pattern once.
+
+    A pattern matches only a whole word: no letter, digit or underscore just before or after it, so "breakfast" does
+    not contain "fast", and "fast-moving" and "good-quality" do contain "fast" and "good".
+    """
     raise NotImplementedError("Not implemented: vague_words")
 
 
@@ -84,7 +103,7 @@ def criteria_problems(criteria: list[Criterion], notes: dict[str, Note]) -> list
     - Fewer than MIN_WORDS words: "<C>: too short to stand on its own"
     - Each vague word (see `vague_words`): "<C>: '<word>' is not something a test can measure"
     - exact_match or flagged_not_guessed with no fields: "<C>: name the fields it measures"; each field not in
-      NEEDED_FIELDS: "<C>: <field> is not a catalogue field"
+      NEEDED_FIELDS: "<C>: <field> is not a catalogue field"; each field listed again: "<C>: <field> is listed twice"
     - approval_required or pass_rate with fields: "<C>: this kind of criterion measures no single field"
     - pass_rate without a threshold above 0.5 and at most 1: "<C>: a pass rate needs a threshold above 0.5 and at most
       1"; any other kind with a threshold: "<C>: only a pass rate has a threshold"

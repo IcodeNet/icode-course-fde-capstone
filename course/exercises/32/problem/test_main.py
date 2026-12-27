@@ -48,6 +48,7 @@ def spec(cases=None, **changes: object) -> Spec:
         version=1,
         criteria=("C1",),
         pass_mark=0.95,
+        prepared_on=date(2027, 1, 19),
         signed_off_by="contracts lead",
         signed_on=date(2027, 1, 20),
         cases=tuple(good_cases() if cases is None else cases),
@@ -81,12 +82,13 @@ def test_a_case_with_two_traps_counts_for_both():
 # spec_problems
 
 
-def test_the_given_specification_has_four_problems():
+def test_the_given_specification_has_five_problems():
     assert spec_problems(GIVEN) == [
         "acme-gs-03: a critical case holds a trap for a costly field",
         "acme-gs-08: no_release, so the agreed release_days is empty",
         "acme-gs-29: the id is used twice",
         "no_cancellation: needs at least 2 cases, has 1",
+        "the specification is signed off by the contracts lead, on a date",
     ]
 
 
@@ -138,6 +140,48 @@ def test_a_critical_case_holds_a_costly_trap():
     assert spec_problems(spec(cases=[*good_cases(), case("acme-gs-80", ("per_person",), critical=True)])) == [
         "acme-gs-80: a critical case holds a trap for a costly field"
     ]
+
+
+def test_a_trap_listed_twice_is_named_and_counts_once():
+    twice = case("acme-gs-80", ("per_person", "per_person"))
+    assert trap_coverage(spec(cases=[twice]))["per_person"] == 1
+    assert spec_problems(spec(cases=[*good_cases(), twice])) == ["acme-gs-80: per_person is listed twice"]
+
+
+def test_both_cancellation_traps_cannot_hold():
+    both = case("acme-gs-80", ("no_cancellation", "cancellation_in_prose"), critical=True)
+    assert spec_problems(spec(cases=[*good_cases(), both])) == [
+        "acme-gs-80: no_cancellation and cancellation_in_prose cannot both hold",
+        "acme-gs-80: cancellation_in_prose, so the agreed cancellation is stated",
+    ]
+
+
+def test_cancellation_terms_in_a_sentence_are_stated():
+    prose = case("acme-gs-80", ("cancellation_in_prose",), critical=True, cancellation=None)
+    assert spec_problems(spec(cases=[*good_cases(), prose])) == [
+        "acme-gs-80: the agreed cancellation is empty, so mark the trap no_cancellation",
+        "acme-gs-80: cancellation_in_prose, so the agreed cancellation is stated",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("changes", "problem"),
+    [
+        (
+            {"prepared_on": date(2027, 1, 23), "signed_on": date(2027, 1, 23)},
+            "the specification is prepared after today, 2027-01-22",
+        ),
+        ({"signed_on": date(2027, 2, 1)}, "the specification is signed after today, 2027-01-22"),
+        ({"signed_on": date(2027, 1, 18)}, "the specification is signed before it was prepared"),
+    ],
+)
+def test_the_dates_are_in_order_and_not_in_the_future(changes, problem):
+    problems = spec_problems(spec(**changes))
+    assert problem in problems and len(problems) == (2 if "prepared after" in problem else 1)
+
+
+def test_a_specification_signed_on_the_day_it_is_prepared_and_today_is_fine():
+    assert spec_problems(spec(prepared_on=date(2027, 1, 22), signed_on=date(2027, 1, 22))) == []
 
 
 def test_two_cases_per_trap_are_enough():

@@ -51,6 +51,32 @@ def test_a_hyphenated_vague_word_is_found():
     assert vague_words("A user-friendly screen") == ["user-friendly"]
 
 
+@pytest.mark.parametrize(
+    ("statement", "found"),
+    [
+        ("Rates are read accurately", ["accurately"]),
+        ("An improved reading of the rates", ["improved"]),
+        ("Faster than the team today", ["faster"]),
+        ("Good-quality readings for every contract", ["good"]),
+        ("A fast-moving season", ["fast"]),
+        ("Robustness on long contracts", ["robustness"]),
+        ("It works well and is high quality", ["high quality", "works well"]),
+        ("Mostly correct readings", ["mostly correct"]),
+        ("Quickly, reliably and easily", ["quickly", "reliably", "easily"]),
+    ],
+)
+def test_the_usual_forms_of_a_vague_word_are_found(statement, found):
+    assert vague_words(statement) == found
+
+
+def test_words_are_listed_in_the_order_of_vague_not_of_the_statement():
+    assert vague_words("Easy, then quick, then accurate") == ["accurate", "quick", "easy"]
+
+
+def test_a_vague_word_glued_to_a_letter_or_digit_is_not_a_word():
+    assert vague_words("fast2 and xfast and goods") == []
+
+
 # criteria_problems
 
 
@@ -85,6 +111,18 @@ def test_junk_criteria_fail():
 
 def test_an_id_used_twice_is_named():
     assert criteria_problems(complete(criterion("C1")), NOTES) == ["C1: the id is used twice"]
+
+
+def test_five_words_are_too_short():
+    assert criteria_problems(complete(criterion("C3", statement="Release periods match agreed readings")), NOTES) == [
+        "C3: too short to stand on its own"
+    ]
+
+
+def test_a_field_listed_twice_is_named():
+    assert criteria_problems(complete(criterion("C3", fields=("currency", "currency"))), NOTES) == [
+        "C3: currency is listed twice"
+    ]
 
 
 def test_six_words_are_enough():

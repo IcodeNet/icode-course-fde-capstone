@@ -1,7 +1,7 @@
 {
- "_about": "Invented signed evaluation specification for acme-travel's supplier contract and rate extractor: ten cases of the golden set of step 3.2, its pass mark and the contracts lead's sign-off.",
+ "_about": "Invented extract of acme-travel's signed evaluation specification, version 2: ten cases of the golden set of step 3.2, its pass mark and the contracts lead's sign-off. The extract holds no case with no currency, no cancellation terms or cancellation terms in a sentence; the full golden set does.",
  "customer": "acme-travel",
- "version": 1,
+ "version": 2,
  "criteria": [
   "C1",
   "C2",
@@ -11,8 +11,9 @@
   "C6"
  ],
  "pass_mark": 0.9,
+ "prepared_on": "2027-01-19",
  "signed_off_by": "contracts lead",
- "signed_on": "2027-01-20",
+ "signed_on": "2027-01-21",
  "cases": [
   {
    "id": "acme-gs-01",

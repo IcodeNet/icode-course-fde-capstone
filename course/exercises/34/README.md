@@ -6,18 +6,20 @@ Step 3.2 leaves a signed specification: a golden set, critical cases, a pass mar
 
 ## Theory
 
-**A case passes field by field.** This step's `eval-spec.json` is a signed ten-case version of the golden set, with a pass mark of 90%. For each of its cases, the build's output (`outputs.json`) is compared with the agreed reading using [step 0.2's rule](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/02/README.md): a stated field has its agreed value and is not flagged; a field the contract does not state is empty and flagged. A case passes when no field fails. A case with no output fails as "no output".
+**A case passes field by field.** This step's `eval-spec.json` is an extract of version 2 of the specification, signed by the contracts lead: ten cases of the golden set, with a pass mark of 90%. The extract has no case with no currency, no cancellation terms or cancellation terms in a sentence; the full golden set has them. For each of its cases, the build's output (`outputs.json`) is compared with the agreed reading using [step 0.2's rule](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/02/README.md): a stated field has its agreed value and is not flagged; a field the contract does not state is empty and flagged. A case passes when no field fails. A case with no output fails as "no output", as in [course 5, step 1.1](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/10/README.md): a missing answer is a wrong answer.
 
 **The gate.** A build passes only when all four hold:
 
-1. The specification is signed off. An unsigned specification judges nothing.
-2. The run was scored against the specification's current version. A build tested against version 1 says nothing about version 2.
-3. The share of cases passed meets the pass mark. Shares are compared as exact fractions, so 9 of 10 meets a pass mark of 0.9 exactly, never by a rounding accident.
+1. The specification is signed by the contracts lead on a date, its pass mark is above a half and at most 1, it has at least one critical case, and it lists each case once. A specification that breaks step 3.2's rules judges nothing.
+2. The run is for this customer, gives each case once (if twice, the first counts), and was scored against the specification's current version. A build tested against version 1 says nothing about version 2.
+3. The share of cases passed meets the pass mark. Shares are compared as exact fractions (Python's `Fraction`). Dividing 9 by 10 as floats would agree here; the trouble comes from arithmetic on floats, such as `10 * (1 - 0.9)`, which is 0.9999999999999998, as [course 5, step 0.1](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/01/README.md) shows. Fractions keep every comparison exact, whatever arithmetic comes before it.
 4. Every critical case passes.
 
-Each failure is a reason, in that order, and the gate passes only when there are none. This is a **regression gate**: run on every change, it stops a new prompt or model quietly breaking what used to work. Running it in CI is the work of [course 5, Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), coming soon; here it is the customer's specification, wired to a decision.
+Each failure is a reason, in that order, and the gate passes only when there are none. Run after every change to a prompt, a model or the code, this is a **regression gate**: anything that used to pass and now fails shows up before the customer sees it. Running it in CI is the work of [course 5, Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), whose Module 3 is coming soon; here it is the customer's specification, wired to a decision.
 
 **Build v0.3.** The build passes 9 of 10 cases: 90%, which meets this specification's pass mark of 90%. It is still BLOCKED, because the one case it fails, acme-gs-07, is critical: the contract has no release period, and the build guessed 7 days. That is the room sold after its release date of N4, caught before any customer saw it. An average alone would have shipped it.
+
+**Ten cases are a teaching set.** 9 of 10 meets a pass mark of 90% by the rule, and it does not show that the build passes 90% of real contracts: with ten cases, the range the true rate plausibly lies in runs from about 60% to 98%. [Course 5, step 1.5](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/18/README.md) works this out with Wilson's interval and shows how many cases a claim needs. The full golden set is larger for that reason, and a real one keeps growing.
 
 **A report for the contracts lead.** The first line says PASSED or BLOCKED, with the cases passed; each reason follows on its own line. The contracts lead does not read code, and does not need to: "critical case acme-gs-07 fails: release_days" is enough to open the contract and see why.
 

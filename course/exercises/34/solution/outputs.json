@@ -1,8 +1,8 @@
 {
- "_about": "Invented output of build v0.3 of acme-travel's supplier contract and rate extractor on the ten cases of eval-spec.json, scored against version 1 of the specification.",
+ "_about": "Invented output of build v0.3 of acme-travel's supplier contract and rate extractor on the ten cases of eval-spec.json, scored against version 2 of the specification.",
  "customer": "acme-travel",
  "build": "v0.3",
- "spec_version": 1,
+ "spec_version": 2,
  "outputs": [
   {
    "case_id": "acme-gs-01",

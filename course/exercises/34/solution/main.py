@@ -13,11 +13,13 @@ from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, StrictInt
 
 HERE = Path(__file__).parent
 
 FIELDS = ("nightly_rate", "currency", "season_start", "season_end", "release_days", "cancellation")
+# Step 3.2's rule: the contracts lead signs the specification, on a date.
+SIGNER = "contracts lead"
 
 
 class Cancellation(BaseModel):
@@ -60,6 +62,7 @@ class Spec(BaseModel):
     version: int
     criteria: tuple[str, ...]
     pass_mark: float
+    prepared_on: date
     signed_off_by: str | None
     signed_on: date | None
     cases: tuple[Case, ...]
@@ -82,7 +85,7 @@ class Run(BaseModel):
 
     customer: str
     build: str
-    spec_version: int
+    spec_version: StrictInt  # a whole number: "2" or 1.5 is refused
     outputs: tuple[Output, ...]
 
 
@@ -124,19 +127,37 @@ def percent(part: int, whole: int) -> int:
 def gate(spec: Spec, run: Run) -> Gate:
     """Score a run against a specification and apply the gate. The reasons, in this order:
 
-    - No sign-off: "the specification is not signed off"
+    - Not signed off by SIGNER on a date: "the specification is not signed off by the contracts lead on a date"
+    - A pass mark not above 0.5 and at most 1: "the pass mark must be above 0.5 and at most 1"
+    - No critical case: "the specification has no critical case"
+    - Each case id listed again, in case order: "the specification lists <id> twice"
+    - A run for another customer: "the run is for <run customer>; the specification is for <customer>"
     - A run scored against another version: "the run used version <n> of the specification; it is version <m>"
+    - Each output id given again, in run order: "the run gives <id> twice"
     - Fewer cases passed than the pass mark asks (compared exactly, as fractions): "<passed> of <cases> cases pass
       (<percent>%), below the pass mark of <mark percent>%"
     - Each critical case that fails, in case order: "critical case <id> fails: <fields, joined with ", ">"
-    Outputs are matched to cases by id; an output for no case is ignored. `percent` writes the percentages.
+    Outputs are matched to cases by id, the first output for an id counting; an output for no case is ignored.
+    `percent` writes the percentages, and the pass mark's percentage is rounded to a whole number.
     """
-    by_id = {output.case_id: output for output in run.outputs}
     reasons: list[str] = []
-    if spec.signed_off_by is None:
-        reasons.append("the specification is not signed off")
+    if spec.signed_off_by != SIGNER or spec.signed_on is None:
+        reasons.append("the specification is not signed off by the contracts lead on a date")
+    if not 0.5 < spec.pass_mark <= 1:
+        reasons.append("the pass mark must be above 0.5 and at most 1")
+    if not any(case.critical for case in spec.cases):
+        reasons.append("the specification has no critical case")
+    ids = [case.id for case in spec.cases]
+    reasons += [f"the specification lists {cid} twice" for i, cid in enumerate(ids) if cid in ids[:i]]
+    if run.customer != spec.customer:
+        reasons.append(f"the run is for {run.customer}; the specification is for {spec.customer}")
     if run.spec_version != spec.version:
         reasons.append(f"the run used version {run.spec_version} of the specification; it is version {spec.version}")
+    given = [output.case_id for output in run.outputs]
+    reasons += [f"the run gives {cid} twice" for i, cid in enumerate(given) if cid in given[:i]]
+    by_id: dict[str, Output] = {}
+    for output in run.outputs:
+        by_id.setdefault(output.case_id, output)
     failures = {case.id: failed_fields(case, by_id.get(case.id)) for case in spec.cases}
     passed = sum(not fields for fields in failures.values())
     total = len(spec.cases)

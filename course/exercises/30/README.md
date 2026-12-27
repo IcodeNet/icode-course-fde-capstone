@@ -12,16 +12,18 @@ Module 2 ends with a signed scope and milestones accepted by draft criteria, suc
 |---|---|---|
 | `exact_match` | Each listed field equals the agreed reading of the contract | C1: every proposed release period matches the agreed reading |
 | `flagged_not_guessed` | Each listed field, when the contract does not state it, is empty and flagged for a person | C2: a field the contract does not state is flagged, never guessed |
-| `approval_required` | No proposed row reaches the catalogue without a person's approval; it measures no single field | C6 |
+| `approval_required` | No proposed row reaches the catalogue without a person's approval; it measures no single field | C6: no proposed row reaches the catalogue without a person's approval |
 | `pass_rate` | The share of golden-set cases that pass is at least a **threshold**, above a half and at most 1 | the pass mark of step 3.2 |
 
-**Vague words measure nothing.** "Accurate", "fast", "better", "good", "efficient", "reliable", "easy" and "user-friendly" describe a feeling about the result. A criterion that uses one is rewritten to say how it is measured: "accurate" becomes "every release period matches the agreed reading"; "fast" becomes a time limit, if speed matters to anyone in the notes. The code finds the words; you write what replaces them.
+**Vague words measure nothing.** "Accurate", "fast", "better", "good", "efficient", "reliable", "easy" and "user-friendly" describe a feeling about the result, and so do their usual forms, such as "accurately", "faster", "improved" and "good-quality". A criterion that uses one is rewritten to say how it is measured: "accurate" becomes "every release period matches the agreed reading"; "fast" becomes a time limit, if speed matters to anyone in the notes. The code finds the words; you write what replaces them. The list catches the common words, not every way of being vague: "mostly right" or "as good as a person" still pass, so the contracts lead's review is the real check.
 
 **Each criterion answers an observed event.** As in [step 1.4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/16/README.md), opinions start a conversation and events settle it. C4, "cancellation terms are better than the team's typing today", cites only N5, the contracts lead's opinion that cancellation terms cost money. The criterion may well be right; it needs an observed event behind it, such as N8 (a contract whose cancellation terms in a paragraph took 25 minutes to type).
 
 **The costly fields are critical.** The release period and the cancellation terms are where mistakes cost money (N4, the room sold after its release date; N5). Each is measured by a critical `exact_match` criterion, so a build that gets one release period wrong does not ship, however good its average. And every catalogue field is measured by some `exact_match` criterion: a field nobody measures is a field nobody will notice going wrong. The given draft leaves the currency and the season dates unmeasured.
 
-**Where this comes from.** Golden sets, metrics and their pitfalls are taught in [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals); regression gates in CI are the work of [course 5, Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), coming soon. This module adds the part neither covers: the criteria as the contract with this customer, traced to their own evidence.
+**What the code cannot check.** The code checks the form of each criterion: its kind, its fields, its words and its evidence. It cannot tell whether the statement means anything: "the fields are fine on Tuesdays", marked `exact_match` on the release period and citing N4, passes every check. Reading each statement aloud with the contracts lead is how that is caught.
+
+**Where this comes from.** Golden sets, metrics and their pitfalls are taught in [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals); regression gates in CI are the work of [course 5, Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), whose Modules 0 to 2 are written and whose Module 3, on the gates, is coming soon. This module adds the part neither covers: the criteria as the contract with this customer, traced to their own evidence.
 
 ## Check questions
 
@@ -46,7 +48,8 @@ options:
   - Because one wrong release period can cost money on its own (N4), so one failure must block a release whatever the average
 answer: Because one wrong release period can cost money on its own (N4), so one failure must block a release whatever the average
 explanation: >-
-  A pass rate of 95% can hide the one case that loses £380. A critical criterion makes that case count on its own.
+  A pass rate of 95% can hide the one case that loses £380 (N4: moving the guests to another hotel cost £380 more).
+  A critical criterion makes that case count on its own.
 ```
 
 ```question

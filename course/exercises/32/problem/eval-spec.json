@@ -1,5 +1,5 @@
 {
- "_about": "Invented golden set and evaluation specification for acme-travel's supplier contract and rate extractor: 30 contracts with the readings the contracts team agreed, the traps each holds, and which cases are critical. It has gaps on purpose, for the step's code to find. test_main.py pins the counts, so edit by hand and update the lesson's figures.",
+ "_about": "Invented golden set and evaluation specification for acme-travel's supplier contract and rate extractor: 30 contracts with the readings the contracts team agreed, the traps each holds, and which cases are critical. It is not signed yet, and has gaps on purpose, for the step's code to find. test_main.py pins the counts, so edit by hand and update the lesson's figures.",
  "customer": "acme-travel",
  "version": 1,
  "criteria": [
@@ -11,8 +11,9 @@
   "C6"
  ],
  "pass_mark": 0.95,
- "signed_off_by": "contracts lead",
- "signed_on": "2027-01-20",
+ "prepared_on": "2027-01-19",
+ "signed_off_by": null,
+ "signed_on": null,
  "cases": [
   {
    "id": "acme-gs-01",

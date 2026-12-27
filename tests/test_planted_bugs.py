@@ -506,8 +506,8 @@ PLANTED = [
     (
         "30",
         "a vague word inside another word counts",
-        're.search(rf"(?<![\\w-]){re.escape(word)}(?![\\w-])", text)',
-        "re.search(re.escape(word), text)",
+        'match = re.search(rf"(?<!\\w){pattern}(?!\\w)", text)',
+        "match = re.search(pattern, text)",
     ),
     (
         "30",
@@ -589,15 +589,105 @@ PLANTED = [
     ),
     (
         "34",
-        "an unsigned specification is accepted",
+        "any signer is accepted",
+        "    if spec.signed_off_by != SIGNER or spec.signed_on is None:",
         "    if spec.signed_off_by is None:",
-        "    if False:",
     ),
     (
         "34",
         "a case with no output passes",
         '        return ["no output"]',
         "        return []",
+    ),
+    (
+        "30",
+        "a field listed twice passes",
+        "if field in criterion.fields[:i]",
+        "if False",
+    ),
+    (
+        "32",
+        "a trap listed twice passes",
+        "if trap in case.traps[:i]",
+        "if False",
+    ),
+    (
+        "32",
+        "a trap listed twice counts twice",
+        "        for trap in set(case.traps):",
+        "        for trap in case.traps:",
+    ),
+    (
+        "32",
+        "both cancellation traps may hold",
+        "        if set(EXCLUSIVE) <= set(case.traps):",
+        "        if False:",
+    ),
+    (
+        "32",
+        "cancellation terms in a sentence may have no agreed reading",
+        "            if trap in case.traps and getattr(case.agreed, field) is None:",
+        "            if False:",
+    ),
+    (
+        "32",
+        "a specification prepared in the future passes",
+        "    if spec.prepared_on > TODAY:",
+        "    if False:",
+    ),
+    (
+        "32",
+        "a specification signed in the future passes",
+        "    if spec.signed_on is not None and spec.signed_on > TODAY:",
+        "    if False:",
+    ),
+    (
+        "32",
+        "a specification signed before it was prepared passes",
+        "    if spec.signed_on is not None and spec.signed_on < spec.prepared_on:",
+        "    if False:",
+    ),
+    (
+        "34",
+        "an unsigned specification is accepted",
+        "    if spec.signed_off_by != SIGNER or spec.signed_on is None:",
+        "    if spec.signed_off_by:",
+    ),
+    (
+        "34",
+        "any pass mark is accepted",
+        "    if not 0.5 < spec.pass_mark <= 1:",
+        "    if False:",
+    ),
+    (
+        "34",
+        "a specification with no critical case is accepted",
+        "    if not any(case.critical for case in spec.cases):",
+        "    if False:",
+    ),
+    (
+        "34",
+        "a run for another customer is accepted",
+        "    if run.customer != spec.customer:",
+        "    if False:",
+    ),
+    (
+        "34",
+        "an output given twice is accepted",
+        'reasons += [f"the run gives {cid} twice" for i, cid in enumerate(given) if cid in given[:i]]',
+        "reasons += []",
+    ),
+    (
+        "34",
+        "the last output for a case counts",
+        "by_id.setdefault(output.case_id, output)",
+        "by_id[output.case_id] = output",
+    ),
+    (
+        "34",
+        "the pass mark's percentage is cut off, not rounded",
+        "mark = round(spec.pass_mark * 100)",
+        "mark = int(spec.pass_mark * 100)",
     ),
 ]
 
