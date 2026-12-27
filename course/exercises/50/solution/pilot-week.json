@@ -1,0 +1,58 @@
+{
+  "_about": "Invented: week 3 of acme-travel's pilot. The gate report of step 4.5, accepted, and this week's contracts as build v0.4 read them.",
+  "customer": "acme-travel",
+  "build": "v0.4",
+  "cases_passed": 10,
+  "cases": 10,
+  "pass_mark_percent": 90,
+  "accepted_by": "contracts lead",
+  "golden_set": [
+    "acme-gs-01",
+    "acme-gs-02",
+    "acme-gs-03",
+    "acme-gs-04",
+    "acme-gs-05",
+    "acme-gs-06",
+    "acme-gs-07",
+    "acme-gs-08",
+    "acme-gs-09",
+    "acme-gs-10"
+  ],
+  "contracts": [
+    {
+      "id": "acme-ct-112",
+      "supplier": "Acme Lindos Studios",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-113",
+      "supplier": "Acme Faliraki Suites",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-117",
+      "supplier": "Acme Kallithea Villas",
+      "flagged": [
+        "release_days"
+      ],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-119",
+      "supplier": "Acme Pefkos Apartments",
+      "flagged": [
+        "season_start",
+        "season_end"
+      ],
+      "for_person": null
+    },
+    {
+      "id": "acme-ct-121",
+      "supplier": "Acme Old Town Rooms",
+      "flagged": [],
+      "for_person": "the reply was cut off at the token limit"
+    }
+  ]
+}
