@@ -10,7 +10,7 @@ Step 6.1 checks that the handover pack holds a runbook. A runbook that exists ca
 
 **Read from the code.** Python's `ast` module reads a source file as a tree of statements without running it. `alerts_in` walks that tree, finds every call to a function named `alert`, and takes its first argument, the name. The name has to be written out as text: `alert(f"gate-{build}", ...)` makes a name nobody can list in advance, so it has no entry anyone can find, and `alerts_in` refuses it with the line it is on.
 
-**Both ways.** Each alert in the code needs an entry, and each entry needs an alert in the code. The first finds the new alert that pages someone with no instructions. The second finds the stale entry, which is worse than none, because the person on call follows steps for a problem that no longer exists.
+**Both ways.** Each alert in the code needs an entry, and each entry needs an alert in the code. The first finds the new alert that pages someone with no instructions. The second finds the stale entry, which is worse than none, because the person on call follows steps for a problem that no longer exists. An alert with two entries is refused too: the person on call could not tell which one to follow, and step 6.3 reads the runbook the same way.
 
 **Steps and an owner.** Each entry has numbered steps and an owner, a role at acme-travel. Owners differ by alert: the IT lead answers `model-unreachable`, because it is acme-travel's network first; the contracts lead answers `load-refused` and `review-queue-old`, because the fix is in the contracts team's work; the service owner answers the rest. Step 6.3's shadow week checks that each owner has answered one.
 

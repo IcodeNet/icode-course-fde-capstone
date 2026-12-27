@@ -306,3 +306,10 @@ def test_text_between_the_title_and_the_first_section_is_checked_too():
 def test_the_title_cites_nothing_and_is_checked_against_the_week():
     assert page().splitlines()[0].endswith("week 3 of the pilot")
     assert summary_problems(page(), EVIDENCE) == []
+
+
+def test_blank_lines_before_the_title_are_skipped():
+    assert summary_problems("\n  \n" + page(), EVIDENCE) == []
+    assert summary_problems("\n" + page().replace("week 3 of the pilot", "week 4 of the pilot"), EVIDENCE)[0] == (
+        "the title's 4 is not the week of the pilot, 3"
+    )
