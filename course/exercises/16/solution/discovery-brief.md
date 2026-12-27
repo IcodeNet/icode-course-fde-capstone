@@ -20,7 +20,7 @@
 - The catalogue spreadsheet goes to the booking system each night at 02:00, and the IT lead wants nothing else to write to the booking system [N14, N16].
 
 ## Constraints
-- Each contract names the supplier's contact person and their mobile number, which is personal data [N17].
+- The three inspected contracts each name the supplier's contact person and their mobile number, which is personal data [N17].
 - Contract text goes to no service outside the UK or the EU without a data processing agreement [N18].
 
 ## Owner

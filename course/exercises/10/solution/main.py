@@ -17,8 +17,9 @@ HERE = Path(__file__).parent
 STAKEHOLDERS = ("sponsor", "contracts lead", "contracts assistant", "IT lead", "data protection officer")
 # An event older than this, counted back from the interview, is not "the last time it happened": memory fills the gaps.
 RECENT_DAYS = 30
-# Contact details have no place in notes: an email address, or a phone number of nine digits or more.
-CONTACT = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\+?\d(?:[ -]?\d){8,}")
+# Contact details have no place in notes: an email address, or a phone number of nine digits or more, which may be
+# split by spaces, hyphens or brackets, as in "(0000) 111 2222".
+CONTACT = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\+?\(?\d(?:[ ()-]*\d){8,}")
 
 
 @dataclass(frozen=True)

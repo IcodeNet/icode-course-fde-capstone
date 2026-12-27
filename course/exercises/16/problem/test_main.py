@@ -22,7 +22,7 @@ GOOD = """# Discovery brief
 - About 28% of the sampled contracts state no release period [sample].
 
 ## Constraints
-- Every contract names the supplier's contact person, which is personal data [N17].
+- The three inspected contracts each name the supplier's contact, which is personal data [N17].
 
 ## Owner
 contracts lead
@@ -163,6 +163,14 @@ def test_a_real_problem_that_repeats_the_request_is_named():
     text = brief(
         Stated_problem="- Release periods are typed by hand, with mistakes [N1].",
         Real_problem="- release periods are  typed by hand, with mistakes [N4].",
+    )
+    assert brief_problems(text, NOTES) == ["Real problem: the same as the stated problem"]
+
+
+def test_a_bullet_and_a_plain_line_with_the_same_words_are_the_same():
+    text = brief(
+        Stated_problem="Release periods are typed by hand, with mistakes [N1].",
+        Real_problem="- Release periods are typed by hand, with mistakes [N4].",
     )
     assert brief_problems(text, NOTES) == ["Real problem: the same as the stated problem"]
 

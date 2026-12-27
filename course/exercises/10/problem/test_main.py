@@ -91,6 +91,8 @@ def test_an_old_event_says_how_old_and_what_to_ask():
         "Ring the desk on 0000 111 2222.",
         "Ring the desk on +440001112222.",
         "Ring the desk on 000-111-2222.",
+        "Ring the desk on (0000) 111 2222.",
+        "Ring the desk on +44 (0) 000 111 2222.",
     ],
 )
 def test_contact_details_in_a_quote_are_named(quote):
@@ -99,7 +101,16 @@ def test_contact_details_in_a_quote_are_named(quote):
     ]
 
 
-@pytest.mark.parametrize("quote", ["It cost us £380.", "142 contracts so far.", "The export runs at 02:00.", "1/6/27"])
+@pytest.mark.parametrize(
+    "quote",
+    [
+        "It cost us £380.",
+        "142 contracts so far.",
+        "The export runs at 02:00.",
+        "1/6/27",
+        "Two (2) contracts, 12 rooms.",
+    ],
+)
 def test_money_counts_times_and_dates_are_not_contact_details(quote):
     assert note_problems([interview("I1", "IT lead", opinion("N1", quote))]) == []
 

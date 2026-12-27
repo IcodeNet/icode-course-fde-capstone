@@ -104,8 +104,8 @@ def cited_ids(line: str) -> list[str]:
 
 
 def words(line: str) -> str:
-    """A line without its citations, in lower case, with single spaces. Given: nothing to write."""
-    return " ".join(CITATION.sub(" ", line).lower().split())
+    """A line without a leading "- " and its citations, in lower case, with single spaces. Given: nothing to write."""
+    return " ".join(CITATION.sub(" ", line.removeprefix("- ")).lower().split())
 
 
 def brief_problems(text: str, interviews: list[Interview]) -> list[str]:
