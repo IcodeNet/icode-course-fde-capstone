@@ -713,6 +713,240 @@ PLANTED = [
         "failures = [(case, failed_fields(case, by_id.get(case.id))) for case in spec.cases]",
         "failures = list({c.id: (c, failed_fields(c, by_id.get(c.id))) for c in spec.cases}.values())",
     ),
+    (
+        "40",
+        "money read from a float",
+        'text = value.strip() if isinstance(value, str) else ""\n    if not MONEY',
+        'text = str(value).strip() if isinstance(value, (str, float)) else ""\n    if not MONEY',
+    ),
+    (
+        "40",
+        "a zero price is read",
+        "return amount if amount > 0 else None",
+        "return amount if amount >= 0 else None",
+    ),
+    (
+        "40",
+        "day-first dates are read",
+        "    if not ISO_DATE.fullmatch(text):\n        return None\n    try:",
+        '    if "/" in text:\n        d, m, y = text.split("/")\n        return date(2000 + int(y), int(m), int(d))\n'
+        "    if not ISO_DATE.fullmatch(text):\n        return None\n    try:",
+    ),
+    (
+        "40",
+        "a currency symbol is read as a currency",
+        "currency=currency if currency in CURRENCIES else None,",
+        'currency=currency if currency in CURRENCIES else ("GBP" if currency == "£" else None),',
+    ),
+    (
+        "40",
+        "cancellation with extra keys is read",
+        'set(given) == {"free_until_days", "charge_percent"}',
+        '{"free_until_days", "charge_percent"} <= set(given)',
+    ),
+    (
+        "40",
+        "the rate basis is not kept",
+        'rate_basis=basis if basis in ("per_unit", "per_person") else None,',
+        "rate_basis=None,",
+    ),
+    (
+        "40",
+        "an occupancy of zero is read",
+        'occupancy=whole(data.get("occupancy"), 1, 20),',
+        'occupancy=whole(data.get("occupancy"), 0, 20),',
+    ),
+    (
+        "40",
+        "flags only missing keys, not unreadable values",
+        "flagged=tuple(field for field in FIELDS if getattr(reading, field) is None),",
+        "flagged=tuple(field for field in FIELDS if data.get(field) is None),",
+    ),
+    (
+        "42",
+        "a refusal is repaired",
+        '        if message.stop_reason == "refusal":\n            return person("the model refused")\n',
+        '        if message.stop_reason == "refusal" and previous i'
+        's not None:\n            return person("the model refused")\n',
+    ),
+    (
+        "42",
+        "a cut-off reply is read",
+        '        if message.stop_reason == "max_tokens":\n           '
+        ' return person("the reply was cut off at the token limit")\n',
+        "",
+    ),
+    (
+        "42",
+        "the text is not checked to be an object",
+        "        if isinstance(raw, dict):\n            return Extraction(",
+        "        if raw is not None:\n            return Extraction(",
+    ),
+    (
+        "42",
+        "the repair is retried more than once",
+        '        if previous is not None:\n            return person("the reply was not a JSON object, twice")\n',
+        '        if calls >= 3:\n            return person("the reply was not a JSON object, twice")\n',
+    ),
+    (
+        "42",
+        "the service's status code is not named",
+        'return person(f"the model service answered {error.status_code}")',
+        'return person("the model service answered")',
+    ),
+    (
+        "42",
+        "only the first text block is read",
+        'return "".join(block.text for block in message.content if block.type == "text").strip()',
+        'return next((block.text for block in message.content if block.type == "text"), "").strip()',
+    ),
+    (
+        "44",
+        "a per-person rate is taken as the unit rate",
+        '    if basis == "per_unit":\n        return rate\n',
+        '    if basis in ("per_unit", "per_person") and occupancy is None:\n        return rate\n',
+    ),
+    (
+        "44",
+        "a rate with no basis is taken as per unit",
+        "    if rate is None or basis is None:\n        return None",
+        "    if rate is None:\n        return None\n    if basis is None:\n        return rate",
+    ),
+    (
+        "44",
+        "a season ending on its start day passes",
+        "if end <= start:",
+        "if end < start:",
+    ),
+    (
+        "44",
+        "a release period exactly the season's length passes",
+        "reading.release_days >= (end - start).days",
+        "reading.release_days > (end - start).days",
+    ),
+    (
+        "44",
+        "an unlisted supplier passes any currency",
+        "    if reading.currency is not None and not paid_in:\n        found.app"
+        'end(("currency", "the supplier is not on the supplier list"))\n    elif',
+        "    if",
+    ),
+    (
+        "44",
+        "costly checks are not put first",
+        "priority = 1 if fields & set(COSTLY_FIELDS) else 2 if fields else 3",
+        "priority = 2 if fields else 3",
+    ),
+    (
+        "44",
+        "the queue is not sorted",
+        "return sorted(items, key=lambda item: (item.priority, item.case_id))",
+        "return items",
+    ),
+    (
+        "44",
+        "checks not in FIELDS order",
+        "        found.sort(key=lambda check: FIELDS.index(check[0]))\n",
+        "",
+    ),
+    (
+        "46",
+        "a row given twice is loaded",
+        '            problems.append(f"{item.case_id}: given twice")\n',
+        "            pass\n",
+    ),
+    (
+        "46",
+        "a row approved by any role is loaded",
+        "        elif item.approved_by not in APPROVERS:",
+        '        elif item.approved_by == "":',
+    ),
+    (
+        "46",
+        "an empty field is loaded",
+        '        problems += [f"{item.case_id}: {field} is empty" '
+        "for field in FIELDS if getattr(item.row, field) is None]\n",
+        "",
+    ),
+    (
+        "46",
+        "the good rows are loaded when one is not ready",
+        "    problems = not_ready(items)\n    if problems:\n        raise ValueError",
+        "    items = [item for item in items if not not_ready([item])]\n    problems = not_ready(items)\n"
+        "    if problems:\n        raise ValueError",
+    ),
+    (
+        "46",
+        "an unchanged row counts as changed",
+        "            elif before == item.row:\n                unchanged += 1\n            else:",
+        "            elif before is None:\n                unchanged += 1\n            else:",
+    ),
+    (
+        "46",
+        "the diff leaves out the old value",
+        'lines.append(f"{item.case_id} {field}: {show(old)} -> {show(new)}")',
+        'lines.append(f"{item.case_id} {field}: {show(new)}")',
+    ),
+    (
+        "46",
+        "the diff lists unchanged fields",
+        "            if old != new:\n",
+        "            if True:\n",
+    ),
+    (
+        "48",
+        "a contract for a person is left out of the run",
+        "            outputs.append(Output(case_id=case.id, terms=empty, flagged=FIELDS))\n",
+        "",
+    ),
+    (
+        "48",
+        "a contract for a person is not flagged",
+        "Output(case_id=case.id, terms=empty, flagged=FIELDS)",
+        "Output(case_id=case.id, terms=empty, flagged=())",
+    ),
+    (
+        "48",
+        "the rules are not applied",
+        "        broken = {field for field, _ in rule_flags(terms, PAID_IN.get(case.supplier, ()))}\n",
+        "        broken: set[str] = set()\n",
+    ),
+    (
+        "48",
+        "the nightly rate is not turned into the unit rate",
+        'update={"nightly_rate": rate}',
+        "update={}",
+    ),
+    (
+        "48",
+        "anyone may accept a build",
+        '    if role != ACCEPTOR:\n        raise ValueError("only the contracts lead accepts a build")\n',
+        "",
+    ),
+    (
+        "48",
+        "a blocked build can be accepted",
+        '    if report.get("passed") is not True:',
+        '    if report.get("passed") is None:',
+    ),
+    (
+        "48",
+        "the report passed in is changed",
+        '    return {**report, "accepted_by": role}',
+        '    report["accepted_by"] = role\n    return report',
+    ),
+    (
+        "48",
+        "a build is accepted twice",
+        '    if report.get("accepted_by") is not None:\n        raise ValueError("the build is accepted already")\n',
+        "",
+    ),
+    (
+        "48",
+        "the report says it is accepted already",
+        '        "accepted_by": None,\n    }',
+        '        "accepted_by": ACCEPTOR,\n    }',
+    ),
 ]
 
 

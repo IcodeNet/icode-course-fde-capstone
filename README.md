@@ -36,7 +36,12 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 3.2 | The golden set and the specification the customer signs | Agreed readings of 30 contracts, every trap covered, critical cases, a pass mark and a signature | The checks on the evaluation specification | Written |
 | 3.3 | The scorer the build is judged by | A gate that blocks on any critical case, whatever the average | The gate and its report, run on build v0.3 | Written |
 | 3.4 | Recap | What Module 3 solved | | Written |
-| 4 | The thin build | The extractor on the earlier courses' parts: structured output on recorded replies, rules in code, a person for the rest | The supplier contract and rate extractor, gated by the signed specification | Coming soon |
+| 4.1 | The extractor's contract | A model's reply is data from outside: money as text into `Decimal`, ISO dates only, values in range, the rate basis kept; what does not fit is empty and flagged | The strict reading of a reply into contract terms | Written |
+| 4.2 | Extraction on recorded replies | One call per contract, the stop reason read first, one repair at most, a person for the rest; free and offline on recorded replies | The extraction, tested on refusals, cut-off and chatty replies and an overloaded service | Written |
+| 4.3 | Rules in code, and a person for the rest | Checks no reading can make: season order, a rate per person with no occupancy, the supplier's currency; every row waits for a person | The rules, the unit rate and the review queue, riskiest first | Written |
+| 4.4 | Into the catalogue | Approved rows loaded all or none, safe to repeat, after a diff the contracts lead reads | The catalogue load into SQLite and its diff | Written |
+| 4.5 | The gate on every change | The whole build scored by the signed specification; only the contracts lead accepts it, on its gate report | Build v0.4, its gate report and its acceptance | Written |
+| 4.6 | Recap | What Module 4 solved | | Written |
 | 5 | The executive demo and the adoption number | Outcome first, a live case, one failure on purpose, and people using it | A demo script, an adoption funnel from the usage log, and a one-page executive summary | Coming soon |
 | 6 | Handover | Everything the customer's team needs to run it without you | A handover pack checked like code, a runbook entry for every alert, decision records | Coming soon |
 | 7 | The reusable pattern | One engagement's lesson, written for the next team | A pattern, a starter kit for the next engagement, and a report of needs that keep coming back | Coming soon |

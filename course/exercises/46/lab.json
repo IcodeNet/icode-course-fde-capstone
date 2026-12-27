@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Into the catalogue",
+  "description": "Load the rows the contracts team approved into acme-travel's catalogue (SQLite): all or none, refused when a row is not approved, approved by the wrong role or has an empty field; safe to repeat, so loading twice changes nothing; and with a diff the team sees before anything changes.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement not_ready, diff and load in main.py, then run the tests."
+}

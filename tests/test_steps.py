@@ -39,6 +39,11 @@ LEARNER_FUNCTIONS = {
     "30": {"vague_words", "criteria_problems"},
     "32": {"trap_coverage", "spec_problems"},
     "34": {"failed_fields", "gate", "report"},
+    "40": {"read_money", "read_date", "read_terms"},
+    "42": {"reply_text", "extract"},
+    "44": {"unit_rate", "rule_flags", "review_queue"},
+    "46": {"not_ready", "diff", "load"},
+    "48": {"run_build", "gate_report", "accept"},
 }
 
 

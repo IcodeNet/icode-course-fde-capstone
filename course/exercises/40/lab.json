@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The extractor's contract",
+  "description": "Fix what acme-travel's supplier contract and rate extractor hands on: money read from text into Decimal, dates only in ISO form, numbers in range, the rate basis and occupancy kept as read, and every value that does not fit left empty and flagged for a person, never guessed or repaired.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement read_money, read_date and read_terms in main.py, then run the tests."
+}

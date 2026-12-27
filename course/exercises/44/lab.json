@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Rules in code, and a person for the rest",
+  "description": "Apply the rules no reading can see (a season that ends before it starts, a release period as long as the season, a rate per person with no occupancy, a currency the supplier is not paid in), turn a rate per person into the unit rate only when the occupancy is stated, and build the review queue of rows the contracts team approves, riskiest first.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement unit_rate, rule_flags and review_queue in main.py, then run the tests."
+}

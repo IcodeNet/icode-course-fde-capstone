@@ -23,6 +23,9 @@ export const TOOLS = ["uv", "ruff", "mypy"];
 export const LIBRARIES = {
   pydantic: "pydantic",
   packaging: "packaging",
+  // Module 4's model client and the HTTP library under it, whose MockTransport plays the model in every test.
+  anthropic: "anthropic",
+  httpx2: "httpx2",
 };
 // Ollama is optional: no test needs it. It runs a free model on this computer for a learner who wants to try the
 // thin build's extraction on a real model, and `npm run local-model` prepares it. 11434 is Ollama's own default port.
