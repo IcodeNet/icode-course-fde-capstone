@@ -6,7 +6,7 @@ Module 1 ends with a discovery brief that the sponsor signs: the request, the re
 
 ## Theory
 
-**Four sections.** acme-travel's scope has a goal and three lists, and every item in the lists has an id that later documents cite: the milestones of step 2.3, and the success criteria of [Module 3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/30/README.md).
+**Four sections.** acme-travel's scope has a goal and three lists, and every item in the lists has an id that later documents cite: the milestones of step 2.3, and the success criteria of Module 3 (step 3.1, "From 'accurate' to criteria you can measure", in [the course's repository](https://github.com/IcodeNet/icode-course-fde-capstone)).
 
 | Section | What it says | At acme-travel |
 |---|---|---|
