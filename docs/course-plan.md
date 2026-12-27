@@ -1,0 +1,215 @@
+# Course plan: The field engagement (capstone)
+
+Course 8, the last, of the forward deployed AI engineer track, in [Icode Workshop](https://github.com/IcodeNet/Icode-workshop). It follows the shape of the worked examples in [AGENTS.md](../AGENTS.md#plan-a-course-from-these-examples) and the plans of [course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/docs/course-plan.md) and [course 2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md). Module 0 is written; Modules 1 to 8 follow this plan, one reviewed pull request per module.
+
+Every example follows acme-travel, an invented tour operator that sells holidays on Rhodes, and its invented suppliers (Acme Harbour Hotel, Acme Olive Grove Suites and others). Every person, contract, price, note and message is made up. The roles at acme-travel are the sponsor (the head of operations, who pays and decides), the contracts lead (who leads the contracts team, the system's users), the contracts team, the IT lead (the service owner after handover) and the data protection officer. The practice lead works at the engineer's own firm.
+
+## Problem
+
+A forward deployed engineer is handed a request, and the request is rarely the real problem. Built straight from the request, a system can do exactly what was asked and still fail the people who have to use it: acme-travel's sponsor asks for "the rates loaded from our supplier contracts", and a two-day prototype scores 100% on that and one contract in six on what the contracts team needs (step 0.2). Nobody wrote down which number counts, the scope was never agreed by the person who pays, the demo shows features instead of an outcome, nobody measures whether the team uses it, and the lesson leaves with the engineer. Courses 1 to 7 teach the engineering; none of them teaches this.
+
+## Goal
+
+Run a whole forward deployed engagement for a customer, with every document checked by tests: a discovery brief that separates the stated problem from the real one, a scope of work, success criteria written as evals the customer signs, a thin build of the supplier contract and rate extractor made from the earlier courses' parts and gated by the signed evals, an executive demo with an adoption number, a handover pack the customer's team runs without you, and a reusable pattern. The capstone module runs the engagement again for a second customer with that pattern.
+
+## Main terms
+
+| Term | The question it answers |
+|---|---|
+| Engagement, sponsor and stakeholders | Whose work is it, who pays and decides, and who else does it affect? |
+| Discovery | How do we find the real problem before building anything: real recent events, the workflow, the data on a bad day, the people? |
+| Stated problem and real problem | What were we asked for, and what is actually costing the customer time or money? |
+| Scope of work | What is built and what is not, what is assumed, what could go wrong, and how is the result accepted? |
+| Success criteria, eval, golden set, pass mark, critical case | How will everyone know it works, scored by a computer, with the cases that must always pass? |
+| Thin build | What is the narrowest version that works from start to end on the customer's kind of data? |
+| Executive demo | How do the people who decide see the agreed outcome, live, with one failure shown on purpose? |
+| Adoption and the adoption funnel | Do the people it is for use it, come back and rely on it, measured from the system's own log? |
+| Handover, runbook, decision record | Can the customer's team run, change and fix it without us? |
+| Reusable pattern | Can the next team, at the next customer, start from what we learned? |
+| Sign-off | Who has agreed each document, and does their role own it? |
+
+How they differ: the stated problem is what we are asked to build, the real problem what we find we should build; the scope says what is built, the success criteria how everyone will know it works, and the evals are those criteria in a form a computer checks; going live says when people could use it, adoption whether they do; the handover is for this customer's team, the pattern for the next team; a document is written when it exists and signed off when the role that owns it agrees it.
+
+## Before
+
+Courses 1 to 7 of the track are prerequisites, and this course teaches none of them again:
+
+- [Production Python for AI engineers](https://github.com/IcodeNet/icode-course-fde-python) (written): uv, typed Pydantic v2 (Module 2), tests with fakes (Module 3), calls to other systems with timeouts and retries (Module 4), a FastAPI service (Module 5), a SQLite store and a written handover (Module 6).
+- [Calling frontier models in production](https://github.com/IcodeNet/icode-course-fde-models) (written): `Decimal` money (step 6.2), structured output with both SDKs and one repair at most (Module 2), recorded replies (step 1.3), tools in a bounded loop (Module 3), failures inside one deadline (Module 5), cost limits (Module 6) and a provider-neutral interface with a free local model (Module 7).
+- Courses 3 to 7 (planned): MCP servers and agent skills with human approval; enterprise retrieval; eval gates in CI and production monitoring; data pipelines; shipping, securing and handing over in the customer's environment. This plan names the part of each course a module uses, not its lesson titles, which do not exist yet. Where a planned course is not live when a module of this course is written, the module states the one fact it needs in a sentence and links the course once it exists; it does not teach the course's subject.
+- [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals): golden sets and metrics, the ideas behind Module 3.
+
+## How it runs: £0, offline by default
+
+- No step needs an account, an API key or a paid service, and CI never calls a provider.
+- Modules 0 to 3 and 5 to 7 need no model at all: they read and check documents, logs and data.
+- Module 4 calls a model to extract contract terms. Its tests play the model with recorded replies through `httpx2.MockTransport`, exactly as course 2 does. Ollama (`npm run local-model`) is the free way to try a real model; a paid key is optional, read from the environment, in a step marked **paid-optional** whose tests pass without it.
+- Every customer is `acme-…`, every supplier `Acme …`, and interview notes name roles, never people. `tests/test_steps.py` checks the names in every given data file and that each says it is invented.
+
+## Lessons
+
+Folder IDs follow the template's rule: Module M owns `M0`–`M9`, its recap is `M9`, and gaps are left for later steps. Learner numbers are given first.
+
+### Module 0 · Start here (written)
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 0.1 | `01` | Start here: the goal, the terms and the path | **The goal.**, **The main terms.** and **Where this course fits.**; the seven stages, each with one artefact and the role that signs it off; `done_stages`, `next_action` and `out_of_order` over acme-travel's engagement record |
+| 0.2 | `02` | Two scores for one prototype | `asked_score` (100%: every contract has a rate), `needed_score` (17%: one contract in six right on all six fields) and `findings` in plain words, on six invented contracts with five traps: a rate per person, a missing release period filled with a default, a date written day first, a missing currency filled with a default, cancellation terms ignored |
+| 0.3 | `09` | Recap: what we learned | |
+
+Planted bugs: 7 for step 0.1 (any role's sign-off counts, counting past a gap, an existing artefact counts as done, the wrong signer not named, other roles not sorted, the open stage warned about, one warning per artefact) and 10 for step 0.2 (a wrong rate fails the request, an output for another contract counts, a guess passes, an unflagged gap passes, a flagged empty stated field passes, a flagged right value passes, money compared as text, a missing output skipped, findings sorted by id, the needed score counting any output).
+
+### Module 1 · Discovery: the stated problem and the real one
+
+Module 0 leaves open where the six fields and the real problem come from. Module 1 finds them, the way edition 2 of the Forward Deployed newsletter describes, hands-on.
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 1.1 | `10` | Interview notes as evidence | A reader for invented interview notes (`notes/*.md`: role, date, observations with ids such as `N3`), and checks: each observation is about a dated real event, in the person's words; an opinion with no event behind it is marked as such; a note that names a person instead of a role is refused |
+| 1.2 | `12` | The workflow as it really happens | The contracts team's workflow from the notes: each step with who, which tool, minutes and waits; hours per week, the hand-offs, and every point where a value is retyped; the gap between the process document and the observed steps |
+| 1.3 | `14` | The data on a bad day | A profile of 40 invented contracts: how often each needed field is missing, ambiguous (rate per person, day-first dates, no currency) or in a sentence instead of a table; who owns the contracts and how they can be read. Data handling at scale belongs to course 6 (planned); this step profiles only what discovery needs |
+| 1.4 | `16` | The discovery brief | The learner writes `discovery-brief.md` for acme-travel: stated problem, real problem, workflow, data, constraints and owner, with every claim citing a note id and the baseline numbers from 1.2 and 1.3. The tests check that every section is filled, every citation exists, and the real problem is not the stated one; the lesson says which judgement is for the reader |
+| 1.5 | `19` | Recap: what we learned | |
+
+### Module 2 · Scope of work
+
+Module 1 ends with a brief the sponsor signs. Module 2 turns it into an agreement on what is built.
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 2.1 | `20` | In scope, out of scope, assumptions | `scope-of-work.md` with fixed sections; each in-scope item traces to the brief's real problem; explicit exclusions (the extractor proposes catalogue rows and never writes to the booking system by itself); assumptions each with an owner who confirms it |
+| 2.2 | `22` | Risks, data protection and who approves | A risk register (likelihood, impact, owner, mitigation; every high risk owned and mitigated) and a data map: what personal data the contracts hold (supplier contacts), where each copy goes (a model provider among them), and the screening questions the data protection officer answers. Keeping data in a region is course 7's (planned) |
+| 2.3 | `24` | Milestones, acceptance and change control | Milestones as thin slices, each accepted by draft criteria named here, which step 3.2 turns into the signed specification; estimates as ranges; `apply_change`, which turns a change request into a new version of the scope with a reason and a fresh sign-off |
+| 2.4 | `29` | Recap: what we learned | |
+
+### Module 3 · Success criteria written as evals
+
+Module 2 agrees what is built. Module 3 agrees, before any code, how everyone will know it works: the step 0.2 question of which score counts, settled in writing. Reuses edition 3's ideas.
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 3.1 | `30` | From "accurate" to criteria you can measure | Criteria from the discovery notes, each citing the note it answers: field-level exact match, a gap flagged and never guessed, the rate per room, and critical fields (release period, cancellation terms) |
+| 3.2 | `32` | The golden set and the specification the customer signs | `eval-spec.json`: 30 invented contracts with agreed readings, every trap from the bad-day profile covered, critical cases marked, a pass mark, and the contracts lead's sign-off with date and version. A validator checks coverage of every criterion and trap, unique ids, and the sign-off role. Golden sets and metrics are taught in AI Agents and Evals; this step is the specification as a contract |
+| 3.3 | `34` | The scorer the build is judged by | A scorer that reads the signed specification: field scores, critical cases that block whatever the average, a report the contracts lead can read, and a rule that a changed specification needs a new sign-off. Regression gates in CI are course 5's (planned); this step wires the customer's specification to one |
+| 3.4 | `39` | Recap: what we learned | |
+
+### Module 4 · The thin build: the supplier contract and rate extractor
+
+Module 3 leaves a signed specification and nothing that passes it. Module 4 builds the thinnest system that does, from the earlier courses' parts. This is the first version of holiday and travel portfolio project 4.
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 4.1 | `40` | The extractor's contract | `ContractTerms` with every value optional and flagged when unknown, `Decimal` money, the rate basis (per person or per room) kept as read; the shape the catalogue takes. Uses course 1 Module 2 and course 2 Module 2 as they are |
+| 4.2 | `42` | Extraction on recorded replies | Structured output through course 2's provider-neutral interface, tested on recorded replies; one repair at most; a refusal or a cut-off reply goes to a person. Ollama to try it for free; a paid key optional (**paid-optional**) |
+| 4.3 | `44` | Rules in code, and a person for the rest | Checks the model may not decide: season order, a rate per person converted to per room only when the occupancy is stated, a release period shorter than the season, a currency on the supplier's list; a review queue, so nothing enters the catalogue without a person's approval. Human approval for agents is course 3's (planned) |
+| 4.4 | `46` | Into the catalogue | Catalogue rows for the itinerary builder, loaded idempotently (a contract loaded twice changes nothing), with a diff the contracts team reviews. Uses course 1 Module 6's store; pipelines at scale are course 6's (planned) |
+| 4.5 | `48` | The gate on every change | The signed specification scores the build; `gate-report.json` records the score, the critical cases and the specification's version, and the contracts lead accepts the build on it |
+| 4.6 | `49` | Recap: what we learned | |
+
+### Module 5 · The executive demo and the adoption number
+
+Module 4 leaves a build that passes. Module 5 wins the decision to roll it out, and measures whether anyone uses it. Reuses edition 9's ideas.
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 5.1 | `50` | The demo script | `demo-script.md`, checked: it opens with the agreed outcome and the gate score, runs a live case the customer chooses, shows one failure on purpose and what the system does with it, and ends with the adoption measure and one decision asked for |
+| 5.2 | `52` | The adoption funnel from the usage log | From an invented usage log: intended users, tried, came back in a second week, relied on it (rows accepted unchanged); the biggest drop named; time saved against the discovery baseline. Production monitoring is course 5's (planned); this step reads the log the build writes |
+| 5.3 | `54` | The one-page executive summary | A summary built from the gate report and the funnel: the outcome, today's score, the failure and how it is handled, the funnel, and the decision needed; every number with its source, and nothing longer than a page |
+| 5.4 | `59` | Recap: what we learned | |
+
+### Module 6 · Handover
+
+Module 5 wins the roll-out. Module 6 makes the engagement end well: the customer's team runs the system without the engineer. Reuses edition 10's ideas. Course 1's capstone writes a handover note, and course 7 (planned) hands over a deployed service; this module hands over the engagement: owners, acceptance and the shadow week.
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 6.1 | `60` | The handover pack, checked like code | `handover/` with what it does and who owns it, the runbook, the evals and how to run them, decision records, and who may change prompts, models and permissions; checks that every part exists, names an owner and links the signed specification |
+| 6.2 | `62` | A runbook entry for every alert | The alerts the build can raise, read from its code; a test that every alert has a runbook entry with steps and an owner, and every entry an alert |
+| 6.3 | `64` | Decision records and the shadow week | Decision records (what was chosen, why, what was given up) for the build's main choices; a shadow log in which the service owner handles alerts while the engineer watches; the service owner's acceptance, which closes the stage |
+| 6.4 | `69` | Recap: what we learned | |
+
+### Module 7 · The reusable pattern
+
+Module 6 frees this customer. Module 7 makes the next engagement cheaper. Reuses edition 10's ideas.
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 7.1 | `70` | From one engagement to a pattern | `pattern.md`: problem, context, design, traps, evidence and a template, each trap tied to a finding from this engagement; the practice lead's review |
+| 7.2 | `72` | A starter kit for the next engagement | Code that makes a new engagement folder from the pattern: every document's starter, the checks, and an eval specification template, with the new customer's names filled in |
+| 7.3 | `74` | Needs that keep coming back | Needs counted across three invented engagements' discovery notes, and a one-page report for the product team of the needs that recur |
+| 7.4 | `79` | Recap: what we learned | |
+
+### Module 8 · Capstone (advanced): a second engagement
+
+The pattern is only reusable if it is reused. The learner runs the engagement again with Module 7's starter kit, with less guidance, for acme-excursions, an invented activity provider whose supplier contracts price per person by age band and state terms differently.
+
+| Step | Folder | Title | The learner builds |
+|---|---|---|---|
+| 8.1 | `80` | Discovery with the starter kit | The discovery brief from given notes and data |
+| 8.2 | `82` | Scope and success criteria | The scope of work and a signed eval specification for the new contracts |
+| 8.3 | `84` | The build, adapted | The extractor adapted to age bands; the gate passes |
+| 8.4 | `86` | Demo, handover and the pattern updated | The demo script, the handover pack, and the pattern changed by what the second engagement taught |
+| 8.5 | `89` | Recap: what we learned | An optional, untested stretch: run the starter kit on any portfolio project you pick |
+
+## Ends with
+
+Two engagements' full sets of documents, each checked by tests, and the supplier contract and rate extractor that passes both customers' signed specifications: the first version of holiday and travel portfolio project 4, which feeds the itinerary builder's catalogue (project 1). When HQ builds the portfolio project's repository, it starts from the reviewed capstone solution.
+
+## Next
+
+It is the last course on the track, so it points back: to the portfolio, where the extractor becomes a public demo; to the job, where the engagement documents are the evidence a hiring manager for a forward deployed role asks for; and to courses 3 to 7, whose parts the thin build uses.
+
+## What's new here
+
+Each lesson builds on an existing lesson or course, or is new. Planned courses are named by the part they cover.
+
+| Lesson | Builds on | New here |
+|---|---|---|
+| 0.1 Start here | Course 2 step 0.1 (the opening's shape) | The engagement's stages, artefacts and sign-off roles as code |
+| 0.2 Two scores for one prototype | Course 1 Module 2 (Pydantic); course 2 step 6.2 (`Decimal`) | The stated and the real problem measured on the same output |
+| 1.1 Interview notes as evidence | Edition 2 (the five questions) | New |
+| 1.2 The workflow as it really happens | Edition 2 (the workflow layer) | New |
+| 1.3 The data on a bad day | [Classic ML and text analysis](https://github.com/IcodeNet/icode-course-ml-text) (data handling); course 6, data handling (planned) | Profiling for discovery only |
+| 1.4 The discovery brief | Edition 2 (the brief's fields) | The brief checked against its evidence |
+| 2.1 In scope, out of scope, assumptions | none | New |
+| 2.2 Risks, data protection and who approves | Course 7, data residency and security (planned) | The engagement's risk register and data map |
+| 2.3 Milestones, acceptance and change control | none | New |
+| 3.1 Criteria you can measure | Edition 3; AI Agents and Evals (metrics) | Criteria traced to discovery notes |
+| 3.2 The golden set and the signed specification | AI Agents and Evals (golden sets) | The specification as the contract: coverage, critical cases, sign-off |
+| 3.3 The scorer the build is judged by | Course 5, regression gates (planned) | A changed specification needs a new sign-off |
+| 4.1 The extractor's contract | Course 1 Module 2; course 2 Module 2 | The contract terms model |
+| 4.2 Extraction on recorded replies | Course 2 Modules 1, 2 and 7 | Applied to supplier contracts |
+| 4.3 Rules in code, a person for the rest | Course 2 step 2.4; [LangChain and LangGraph](https://github.com/IcodeNet/langchain-langgraph-course) (human approval lesson); course 3, human approval (planned) | The travel rules and the review queue |
+| 4.4 Into the catalogue | Course 1 Module 6; course 6, pipelines (planned) | Idempotent load and the review diff |
+| 4.5 The gate on every change | Course 5, regression gates (planned); step 3.3 | The gate report as the build's acceptance |
+| 5.1 The demo script | Edition 9 | The script checked |
+| 5.2 The adoption funnel | Edition 9; LangChain and LangGraph lesson 14 (observability); [Langfuse 101](https://github.com/IcodeNet/langfuse-101); course 5, monitoring (planned) | The funnel and time saved against the baseline |
+| 5.3 The executive summary | Edition 9 | Generated from the evidence |
+| 6.1 The handover pack | Edition 10; course 1 Module 6 (handover note); course 7, handover (planned) | The engagement's handover and its acceptance |
+| 6.2 A runbook entry for every alert | LangChain and LangGraph lesson 14 (observability); Langfuse 101; course 5, monitoring (planned) | Alerts read from code |
+| 6.3 Decision records and the shadow week | Edition 10 | New |
+| 7.1 From one engagement to a pattern | Edition 10 | New |
+| 7.2 A starter kit | none | New |
+| 7.3 Needs that keep coming back | Edition 10 | New |
+| 8.1 to 8.4 The second engagement | Modules 1 to 7 of this course | Applied to a new customer |
+
+## Libraries
+
+| Module | Libraries | Why |
+|---|---|---|
+| 0 | pydantic, packaging, pytest, uv, ruff, mypy | Records and documents read with Pydantic; the tools of course 1 |
+| 1 to 3, 5 to 7 | the same | Documents, notes, logs and data, read and checked; no model |
+| 4 | anthropic, openai, httpx2, fastapi (each pinned when Module 4 is written, at course 2's versions where course 2 pins them) | Extraction on recorded replies through course 2's interface; a review endpoint |
+
+## The Forward Deployed newsletter
+
+The course is the hands-on companion of four editions (iCode HQ's track plan holds the joining rule): edition 2 (discovery, Tue 5 Jan) pairs with Module 1, edition 3 (success criteria as evals, Sat 9 Jan) with Module 3 and course 5, edition 9 (the executive demo, Sat 30 Jan) with Module 5, and edition 10 (handover and the pattern, Tue 2 Feb) with Modules 6 and 7. An edition links a module only once the module is live and reviewed by its "needed by" date, and the module's README then adds a "Read alongside" line. The course reuses the editions' ideas, never their text.
+
+## Check the plan
+
+- **Can a newcomer say what they will be able to do, from the goal alone?** Yes: run an engagement from discovery to a reusable pattern, with each document tested.
+- **Does each module need the one before it?** Yes: the brief (1) is what the scope (2) is agreed against; the scope bounds the criteria (3); the signed criteria judge the build (4); the gate report and the log feed the demo (5); the accepted build is handed over (6); the whole engagement becomes the pattern (7); the pattern is tested on a second customer (8).
+- **Does another course already teach a lesson?** Each lesson names it in "What's new here" and links it, and teaches only the engagement's part.
+- **Does the next course use what this one ends with?** It is the last course; the portfolio project and the job use it.
+- **Is every example our own?** Yes: acme-travel, acme-excursions and their Acme suppliers are invented.

@@ -1,0 +1,8 @@
+{
+  "customer": "acme-travel",
+  "artefacts": [
+    {"stage": "discovery", "signed_off_by": "sponsor"},
+    {"stage": "scope", "signed_off_by": "contracts lead"},
+    {"stage": "build"}
+  ]
+}
