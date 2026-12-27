@@ -171,7 +171,8 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
     - More than PAGE_WORDS words in the whole text: "the summary is <count> words; one page is 300".
     - Each number of the text (`numbers_in`) that no source holds (`numbers_by_source`), each once, in the order of
       first use: "<number> is not in the evidence".
-    - Each line of a section that holds a number: citing none of SOURCES: "a number with no source: <line>";
+    - Each line that holds a number, in a section or between the title and the first section (the title itself is
+      checked against the week, above, and cites nothing): citing none of SOURCES: "a number with no source: <line>";
       otherwise each number of the evidence on it that none of the sources it cites holds, in order: "<number> does
       not come from <the sources it cites, joined with " ">: <line>".
     - Today's score without "<passed> of <cases>" (`holds`): "Today's score: does not give <passed> of <cases>".
@@ -199,19 +200,21 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
     allowed = set().union(*by_source.values())
     unknown = [number for number in numbers_in(text) if number not in allowed]
     problems += [f"{number} is not in the evidence" for number in dict.fromkeys(unknown)]
-    for name in SECTIONS:
-        for line in found[name]:
-            numbers = numbers_in(line)
-            if not numbers:
-                continue
-            cited = [source for source in SOURCES if source in line]
-            if not cited:
-                problems.append(f"a number with no source: {line}")
-                continue
-            held = set().union(*(by_source[source] for source in cited))
-            for number in numbers:
-                if number in allowed and number not in held:
-                    problems.append(f"{number} does not come from {' '.join(cited)}: {line}")
+    lines = text.splitlines()
+    start = next(index for index, line in enumerate(lines) if line.startswith("## "))
+    before = [line.strip() for line in lines[1 if first.startswith("# ") else 0 : start]]
+    for line in [*filter(None, before), *(line for name in SECTIONS for line in found[name])]:
+        numbers = numbers_in(line)
+        if not numbers:
+            continue
+        cited = [source for source in SOURCES if source in line]
+        if not cited:
+            problems.append(f"a number with no source: {line}")
+            continue
+        held = set().union(*(by_source[source] for source in cited))
+        for number in numbers:
+            if number in allowed and number not in held:
+                problems.append(f"{number} does not come from {' '.join(cited)}: {line}")
     gate = evidence.gate
     if not holds(" ".join(found["Today's score"]), f"{gate.cases_passed} of {gate.cases}"):
         problems.append(f"Today's score: does not give {gate.cases_passed} of {gate.cases}")

@@ -292,3 +292,17 @@ def test_a_longer_id_is_not_the_failures():
 def test_the_decider_is_a_word_of_its_own():
     text = edited(f"- {EVIDENCE.decision}", "- Will the sponsorship committee roll it out to everyone?")
     assert summary_problems(text, EVIDENCE) == ["Decision needed: does not say who decides: the sponsor"]
+
+
+def test_text_between_the_title_and_the_first_section_is_checked_too():
+    text = edited("\n\n## Outcome", "\n\n   It saves 6 hours a week, and 4.1 of them are real.  \n\n## Outcome")
+    assert summary_problems(text, EVIDENCE) == [
+        "a number with no source: It saves 6 hours a week, and 4.1 of them are real."
+    ]
+    sourced = edited("\n\n## Outcome", "\n\nWeek 3 of 3 so far. [usage log]\n\n## Outcome")
+    assert summary_problems(sourced, EVIDENCE) == []
+
+
+def test_the_title_cites_nothing_and_is_checked_against_the_week():
+    assert page().splitlines()[0].endswith("week 3 of the pilot")
+    assert summary_problems(page(), EVIDENCE) == []

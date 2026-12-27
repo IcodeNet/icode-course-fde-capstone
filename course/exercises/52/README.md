@@ -2,7 +2,7 @@
 
 ## Concept
 
-Step 5.1's demo promises an adoption measure, and the gate cannot give it: a build can pass every case and sit unused. After three weeks of a pilot with the contracts team, the sponsor's real question is whether the people it was built for use it, come back to it, and trust it. The answer is already written down, one event at a time, in the usage log the build keeps. This step reads it.
+[Step 5.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/50/README.md)'s demo promises an adoption measure, and the gate cannot give it: a build can pass every case and sit unused. After three weeks of a pilot with the contracts team, the sponsor's real question is whether the people it was built for use it, come back to it, and trust it. The answer is already written down, one event at a time, in the usage log the build keeps. This step reads it.
 
 ## Theory
 
@@ -95,4 +95,4 @@ It prints the funnel at week 3, the biggest drop, and 4.1 of 11.7 hours a week s
 
 ## Recap and next
 
-The usage log gives the adoption funnel, the drop worth fixing first, and the hours saved against the baseline, with no survey and no extra service. **Next:** step 5.3 puts the gate score, the failure and the funnel on one page for the sponsor.
+The usage log gives the adoption funnel, the drop worth fixing first, and the hours saved against the baseline, with no survey and no extra service. **Next:** [step 5.3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/54/README.md) puts the gate score, the failure and the funnel on one page for the sponsor.
