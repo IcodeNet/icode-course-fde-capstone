@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "In scope, out of scope, assumptions",
+  "description": "Turn acme-travel's signed discovery brief into a scope of work: what is built, each item traced to the brief's real problem, what is not built, and each assumption with the role that confirms it, with code that checks it and your own scope-of-work.md.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement confirmer and scope_problems in main.py, then write scope-of-work.md and run the tests."
+}

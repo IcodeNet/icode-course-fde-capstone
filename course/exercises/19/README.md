@@ -74,4 +74,4 @@ explanation: >-
 - [Python: re](https://docs.python.org/3/library/re.html), the regular expressions behind the data profile
 - [Python: decimal](https://docs.python.org/3/library/decimal.html), `quantize` and rounding modes, as used for the baseline
 
-**Next:** Module 2, the scope of work, coming soon: what is built, what is not, what could go wrong, and how the result is accepted.
+**Next:** Module 2, the scope of work: what is built, what is not, what could go wrong, and how each part is accepted and changed.

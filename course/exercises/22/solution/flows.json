@@ -1,0 +1,11 @@
+{
+  "_about": "Invented data map for acme-travel's supplier contract and rate extractor: each place the data goes, who runs it, where it is held, and whether it carries supplier contacts' details. The operators are made up.",
+  "customer": "acme-travel",
+  "flows": [
+    {"id": "F1", "data": "contract PDFs", "to": "the extractor", "operator": "acme-travel", "region": "UK", "contact_details": true, "agreement": false},
+    {"id": "F2", "data": "contract text", "to": "the model API", "operator": "Acme Model Cloud", "region": "EU", "contact_details": true, "agreement": true},
+    {"id": "F3", "data": "contract text", "to": "the fallback model API", "operator": "Acme Fallback AI", "region": "US", "contact_details": true, "agreement": false},
+    {"id": "F4", "data": "proposed rows", "to": "the catalogue spreadsheet", "operator": "acme-travel", "region": "UK", "contact_details": false, "agreement": false},
+    {"id": "F5", "data": "the usage log", "to": "the log store", "operator": "Acme Logs", "region": "UK", "contact_details": false, "agreement": false}
+  ]
+}

@@ -87,6 +87,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "module-02-scope",
+      "title": "Module 2 · Scope of work",
+      "exercises": [
+        {
+          "id": "in-and-out-of-scope",
+          "title": "In scope, out of scope, assumptions",
+          "steps": [
+            "20"
+          ]
+        },
+        {
+          "id": "risks-and-data",
+          "title": "Risks, data protection and who approves",
+          "steps": [
+            "22"
+          ]
+        },
+        {
+          "id": "milestones-and-change",
+          "title": "Milestones, acceptance and change control",
+          "steps": [
+            "24"
+          ]
+        },
+        {
+          "id": "module-02-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "29"
+          ]
+        }
+      ]
     }
   ]
 }

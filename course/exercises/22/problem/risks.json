@@ -1,0 +1,11 @@
+{
+  "_about": "Invented first draft of the risk register for acme-travel's supplier contract and rate extractor, written in week two from the discovery brief. It has three gaps on purpose, for the step's code to find.",
+  "customer": "acme-travel",
+  "risks": [
+    {"id": "R1", "risk": "A rate per person is proposed as a room rate, at half the price", "likelihood": 3, "impact": 4, "owner": "contracts lead", "mitigation": "Read a rate per person as a room rate only when the occupancy is stated, and show it to a person", "cites": ["N6", "sample"]},
+    {"id": "R2", "risk": "The model provider keeps contract text that names supplier contacts", "likelihood": 2, "impact": 5, "owner": "data protection officer", "mitigation": "Use a provider with a data processing agreement and no retention of inputs", "cites": ["N17", "N18"]},
+    {"id": "R3", "risk": "A proposed release period is wrong, and a room is sold after its release date", "likelihood": 3, "impact": 5, "owner": "contracts lead", "mitigation": "", "cites": ["N4"]},
+    {"id": "R4", "risk": "The contracts team stops checking proposed rows once the tool seems right", "likelihood": 4, "impact": 4, "owner": "", "mitigation": "The gate report shows the share of rows a person changed, every week", "cites": ["N3"]},
+    {"id": "R5", "risk": "Suppliers change the layout of their contracts during the season", "likelihood": 2, "impact": 2, "owner": "IT lead", "mitigation": "Watch the share of flagged fields", "cites": []}
+  ]
+}
