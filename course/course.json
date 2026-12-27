@@ -203,6 +203,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "module-05-executive-demo",
+      "title": "Module 5 · The executive demo and the adoption number",
+      "exercises": [
+        {
+          "id": "demo-script",
+          "title": "The demo script",
+          "steps": [
+            "50"
+          ]
+        },
+        {
+          "id": "adoption-funnel",
+          "title": "The adoption funnel from the usage log",
+          "steps": [
+            "52"
+          ]
+        },
+        {
+          "id": "executive-summary",
+          "title": "The one-page executive summary",
+          "steps": [
+            "54"
+          ]
+        },
+        {
+          "id": "module-05-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "59"
+          ]
+        }
+      ]
     }
   ]
 }

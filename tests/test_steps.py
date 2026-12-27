@@ -23,7 +23,11 @@ CREDENTIAL_NAMES = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY
 RECORDS = {"engagement.json"}
 # Engagement documents that the learner writes in a step, by step: the starter holds the headings and the solution a
 # finished example, so they differ, like main.py. Every other file is the same in both.
-LEARNER_DOCUMENTS: dict[str, set[str]] = {"16": {"discovery-brief.md"}, "20": {"scope-of-work.md"}}
+LEARNER_DOCUMENTS: dict[str, set[str]] = {
+    "16": {"discovery-brief.md"},
+    "20": {"scope-of-work.md"},
+    "50": {"demo-script.md"},
+}
 # The functions the learner writes in each hands-on step. Each one's body in the starter is its docstring and one
 # `raise NotImplementedError("Not implemented: <name>")`, and no other function in the starter raises it.
 LEARNER_FUNCTIONS = {
@@ -44,6 +48,9 @@ LEARNER_FUNCTIONS = {
     "44": {"unit_rate", "rule_flags", "review_queue"},
     "46": {"not_ready", "diff", "load"},
     "48": {"run_build", "gate_report", "accept"},
+    "50": {"timings", "script_problems"},
+    "52": {"funnel", "biggest_drop", "hours_saved"},
+    "54": {"numbers_in", "summary", "summary_problems"},
 }
 
 
@@ -213,7 +220,7 @@ def test_a_learner_documents_starter_holds_only_its_title_and_the_solutions_head
 
 
 def test_learner_documents_are_the_narrow_exception():
-    assert LEARNER_DOCUMENTS == {"16": {"discovery-brief.md"}, "20": {"scope-of-work.md"}}
+    assert LEARNER_DOCUMENTS == {"16": {"discovery-brief.md"}, "20": {"scope-of-work.md"}, "50": {"demo-script.md"}}
 
 
 def given_json(step):
@@ -266,3 +273,25 @@ def test_one_supplier_list_agrees_with_the_signed_golden_set():
     for case in spec["cases"]:
         currency = case["agreed"].get("currency")
         assert currency is None or currency in paid_in[case["supplier"]], case["id"]
+
+
+def test_the_pilot_week_the_usage_log_and_the_golden_set_tell_one_story():
+    """Step 5.1's week, step 5.2's log and step 3.2's golden set agree: the same week-3 contracts, none that the
+    build flagged or sent to a person accepted unchanged, and the full golden set listed."""
+    week = json.loads((EXERCISES / "50" / "solution" / "pilot-week.json").read_text(encoding="utf-8"))
+    log = json.loads((EXERCISES / "52" / "solution" / "usage-log.json").read_text(encoding="utf-8"))
+    spec = json.loads((EXERCISES / "32" / "solution" / "eval-spec.json").read_text(encoding="utf-8"))
+    intended = {user["id"] for user in log["intended"]}
+    rows = {e["case_id"]: e["kind"] for e in log["events"] if e["week"] == 3 and e["case_id"] and e["user"] in intended}
+    contracts = {c["id"]: c for c in week["contracts"]}
+    assert set(contracts) == set(rows)
+    for case_id, contract in contracts.items():
+        if contract["flagged"] or contract["for_person"]:
+            assert rows[case_id] != "row_accepted_unchanged", case_id
+        if contract["for_person"]:
+            assert rows[case_id] == "row_rejected", case_id
+    # Step 3.2's draft uses acme-gs-29 twice on purpose; the signed set numbers the second one acme-gs-30.
+    signed = list(dict.fromkeys(case["id"] for case in spec["cases"])) + ["acme-gs-30"]
+    assert len(signed) == len(spec["cases"])
+    assert week["golden_set"] == signed
+    assert log["events"] and all(e["kind"] == "opened" for e in log["events"] if e["user"] not in intended)

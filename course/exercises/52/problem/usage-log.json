@@ -1,0 +1,305 @@
+{
+  "_about": "Invented: the usage log of the extractor's first three weeks at acme-travel. Users are ids, each with a role; no names. acme-u-90 is the sponsor, who looks at the screen and is not an intended user. A row event's minutes are all the team's time on that contract, from opening its email to its row in the catalogue: a chase with the supplier and the contracts lead's check included, as step 1.2's baseline counts them. For a rejected row, the minutes are only the time spent on it in the tool before rejecting it; the hand typing that follows is the baseline's own, so it is neither saved nor counted twice.",
+  "customer": "acme-travel",
+  "intended": [
+    {
+      "id": "acme-u-01",
+      "role": "contracts assistant"
+    },
+    {
+      "id": "acme-u-02",
+      "role": "contracts assistant"
+    },
+    {
+      "id": "acme-u-03",
+      "role": "contracts assistant"
+    },
+    {
+      "id": "acme-u-04",
+      "role": "contracts assistant"
+    },
+    {
+      "id": "acme-u-05",
+      "role": "contracts assistant"
+    },
+    {
+      "id": "acme-u-06",
+      "role": "contracts lead"
+    }
+  ],
+  "events": [
+    {
+      "user": "acme-u-01",
+      "week": 1,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-02",
+      "week": 1,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-03",
+      "week": 1,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-04",
+      "week": 1,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-06",
+      "week": 1,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-01",
+      "week": 1,
+      "kind": "row_edited",
+      "case_id": "acme-ct-101",
+      "minutes": "12.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 1,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-102",
+      "minutes": "6.5"
+    },
+    {
+      "user": "acme-u-03",
+      "week": 1,
+      "kind": "row_rejected",
+      "case_id": "acme-ct-103",
+      "minutes": "3.0"
+    },
+    {
+      "user": "acme-u-04",
+      "week": 1,
+      "kind": "row_edited",
+      "case_id": "acme-ct-104",
+      "minutes": "15.0"
+    },
+    {
+      "user": "acme-u-06",
+      "week": 1,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-105",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-90",
+      "week": 1,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-01",
+      "week": 2,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-01",
+      "week": 2,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-106",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 2,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-107",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 2,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-108",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 2,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-109",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 2,
+      "kind": "row_edited",
+      "case_id": "acme-ct-110",
+      "minutes": "9.5"
+    },
+    {
+      "user": "acme-u-02",
+      "week": 2,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-02",
+      "week": 2,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-111",
+      "minutes": "4.5"
+    },
+    {
+      "user": "acme-u-02",
+      "week": 2,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-112",
+      "minutes": "4.5"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-113",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-114",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-115",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-116",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_edited",
+      "case_id": "acme-ct-117",
+      "minutes": "14.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-118",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_edited",
+      "case_id": "acme-ct-119",
+      "minutes": "12.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-120",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_rejected",
+      "case_id": "acme-ct-121",
+      "minutes": "2.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-122",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-01",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-123",
+      "minutes": "5.0"
+    },
+    {
+      "user": "acme-u-02",
+      "week": 3,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    },
+    {
+      "user": "acme-u-02",
+      "week": 3,
+      "kind": "row_edited",
+      "case_id": "acme-ct-124",
+      "minutes": "11.0"
+    },
+    {
+      "user": "acme-u-02",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-125",
+      "minutes": "5.5"
+    },
+    {
+      "user": "acme-u-02",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-126",
+      "minutes": "5.5"
+    },
+    {
+      "user": "acme-u-02",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-127",
+      "minutes": "5.5"
+    },
+    {
+      "user": "acme-u-02",
+      "week": 3,
+      "kind": "row_accepted_unchanged",
+      "case_id": "acme-ct-128",
+      "minutes": "5.5"
+    },
+    {
+      "user": "acme-u-90",
+      "week": 3,
+      "kind": "opened",
+      "case_id": null,
+      "minutes": null
+    }
+  ]
+}

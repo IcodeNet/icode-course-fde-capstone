@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The adoption funnel from the usage log",
+  "description": "Read the pilot's usage log into the adoption funnel (intended, tried, came back, relied on it), name the biggest drop, and work out the hours a week saved against the hand-typing baseline of step 1.2.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement funnel, biggest_drop and hours_saved in main.py, then run the tests."
+}

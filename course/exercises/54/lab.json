@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The one-page executive summary",
+  "description": "Write the sponsor's one-page summary from the evidence (the outcome, today's gate score, the failure shown on purpose, the adoption funnel and the hours saved, and one decision) and check any version of it: one page, every number from the evidence with its source.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement numbers_in, summary and summary_problems in main.py, then run the tests."
+}

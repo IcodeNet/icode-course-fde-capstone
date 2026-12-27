@@ -67,4 +67,4 @@ explanation: >-
 - [Langfuse 101](https://github.com/IcodeNet/langfuse-101): recording and scoring a system's runs
 - [Python: fractions](https://docs.python.org/3/library/fractions.html), the exact comparison of a share with the pass mark
 
-**Next:** Module 4, the thin build, in [this course's repository](https://github.com/IcodeNet/icode-course-fde-capstone): the supplier contract and rate extractor, judged by this gate.
+**Next:** [Module 4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/40/README.md), the thin build: the supplier contract and rate extractor, judged by this gate.

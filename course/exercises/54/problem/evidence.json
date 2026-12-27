@@ -1,0 +1,30 @@
+{
+  "_about": "Invented: the evidence for acme-travel's executive summary at the end of week 3 of the pilot: step 4.5's gate report, step 5.1's failure on purpose, and step 5.2's funnel and hours.",
+  "customer": "acme-travel",
+  "system": "supplier contract and rate extractor",
+  "week": 3,
+  "outcome": "The contracts lead signed what correct means: the costly fields read right on the signed golden set, and a block on any critical case the build gets wrong.",
+  "gate": {
+    "build": "v0.4",
+    "cases_passed": 10,
+    "cases": 10,
+    "pass_mark_percent": 90,
+    "accepted_by": "contracts lead"
+  },
+  "failure": {
+    "case_id": "acme-ct-117",
+    "what_happens": "the contract states no release period, so the build leaves it empty and flags it, and the row waits for a person at the top of the review queue."
+  },
+  "funnel": {
+    "intended": 6,
+    "tried": 5,
+    "came back": 2,
+    "relied on it": 2
+  },
+  "biggest_drop": "tried to came back: 3 of 5 people lost",
+  "hours_saved": "4.1",
+  "baseline_hours": "11.7",
+  "next_step": "Ask the people who tried it once and did not come back what stopped them, and fix that before changing the model.",
+  "decision": "Will the sponsor roll the extractor out to the whole contracts team for the summer season?",
+  "decider": "sponsor"
+}
