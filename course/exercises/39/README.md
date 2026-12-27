@@ -63,7 +63,7 @@ explanation: >-
 ## Further reading
 
 - [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals): golden sets, metrics and their pitfalls
-- [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), course 5 of the track (Modules 0 to 2 written, Module 3 coming soon): how many cases a claim needs, regression gates in CI and watching live traffic
+- [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), course 5 of the track (Modules 0 to 3 written, Module 4 coming soon): how many cases a claim needs, regression gates in CI ([Module 3](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/30/README.md)) and watching live traffic
 - [Langfuse 101](https://github.com/IcodeNet/langfuse-101): recording and scoring a system's runs
 - [Python: fractions](https://docs.python.org/3/library/fractions.html), the exact comparison of a share with the pass mark
 

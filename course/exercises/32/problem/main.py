@@ -98,8 +98,8 @@ def spec_problems(spec: Spec) -> list[str]:
       twice"
     - Both traps of EXCLUSIVE: "<case>: no_cancellation and cancellation_in_prose cannot both hold"
     - Each trap of EMPTY_WHEN whose field has an agreed reading: "<case>: <trap>, so the agreed <field> is empty"
-    - Each field of EMPTY_WHEN with no agreed reading and without its trap: "<case>: the agreed <field> is empty, so
-      mark the trap <trap>"
+    - Then each field of EMPTY_WHEN with no agreed reading and without its trap: "<case>: the agreed <field> is
+      empty, so mark the trap <trap>"
     - Each trap of STATED_WHEN whose field has no agreed reading: "<case>: <trap>, so the agreed <field> is stated"
     - Critical, with none of COSTLY_TRAPS: "<case>: a critical case holds a trap for a costly field"
     Then:

@@ -18,8 +18,10 @@ from pydantic import BaseModel, ConfigDict, StrictInt
 HERE = Path(__file__).parent
 
 FIELDS = ("nightly_rate", "currency", "season_start", "season_end", "release_days", "cancellation")
-# Step 3.2's rule: the contracts lead signs the specification, on a date.
+# Step 3.2's rules: the contracts lead signs the specification, on a date, not before it was prepared, and no date
+# is after the day of the engagement.
 SIGNER = "contracts lead"
+TODAY = date(2027, 1, 22)
 
 
 class Cancellation(BaseModel):
@@ -128,22 +130,31 @@ def gate(spec: Spec, run: Run) -> Gate:
     """Score a run against a specification and apply the gate. The reasons, in this order:
 
     - Not signed off by SIGNER on a date: "the specification is not signed off by the contracts lead on a date"
+    - Signed before it was prepared: "the specification is signed before it was prepared"
+    - Prepared or signed after TODAY: "the specification is dated after today, <TODAY>"
     - A pass mark not above 0.5 and at most 1: "the pass mark must be above 0.5 and at most 1"
     - No critical case: "the specification has no critical case"
     - Each case id listed again, in case order: "the specification lists <id> twice"
     - A run for another customer: "the run is for <run customer>; the specification is for <customer>"
     - A run scored against another version: "the run used version <n> of the specification; it is version <m>"
     - Each output id given again, in run order: "the run gives <id> twice"
-    - Fewer cases passed than the pass mark asks (compared exactly, as fractions): "<passed> of <cases> cases pass
-      (<percent>%), below the pass mark of <mark percent>%"
-    - Each critical case that fails, in case order: "critical case <id> fails: <fields, joined with ", ">"
+    - With a valid pass mark only, fewer cases passed than it asks (compared exactly, as fractions): "<passed> of
+      <cases> cases pass (<percent>%), below the pass mark of <mark percent>%". An invalid pass mark has its own
+      reason above, and is neither compared nor written.
+    - Each critical case that fails, in case order, a case listed twice included: "critical case <id> fails:
+      <fields, joined with ", ">"
     Outputs are matched to cases by id, the first output for an id counting; an output for no case is ignored.
     `percent` writes the percentages, and the pass mark's percentage is rounded to a whole number.
     """
     reasons: list[str] = []
     if spec.signed_off_by != SIGNER or spec.signed_on is None:
         reasons.append("the specification is not signed off by the contracts lead on a date")
-    if not 0.5 < spec.pass_mark <= 1:
+    if spec.signed_on is not None and spec.signed_on < spec.prepared_on:
+        reasons.append("the specification is signed before it was prepared")
+    if spec.prepared_on > TODAY or (spec.signed_on is not None and spec.signed_on > TODAY):
+        reasons.append(f"the specification is dated after today, {TODAY.isoformat()}")
+    valid_mark = 0.5 < spec.pass_mark <= 1
+    if not valid_mark:
         reasons.append("the pass mark must be above 0.5 and at most 1")
     if not any(case.critical for case in spec.cases):
         reasons.append("the specification has no critical case")
@@ -158,16 +169,14 @@ def gate(spec: Spec, run: Run) -> Gate:
     by_id: dict[str, Output] = {}
     for output in run.outputs:
         by_id.setdefault(output.case_id, output)
-    failures = {case.id: failed_fields(case, by_id.get(case.id)) for case in spec.cases}
-    passed = sum(not fields for fields in failures.values())
+    failures = [(case, failed_fields(case, by_id.get(case.id))) for case in spec.cases]
+    passed = sum(not fields for _, fields in failures)
     total = len(spec.cases)
-    if total == 0 or Fraction(passed, total) < Fraction(str(spec.pass_mark)):
+    if valid_mark and (total == 0 or Fraction(passed, total) < Fraction(str(spec.pass_mark))):
         mark = round(spec.pass_mark * 100)
         reasons.append(f"{passed} of {total} cases pass ({percent(passed, total)}%), below the pass mark of {mark}%")
     reasons += [
-        f"critical case {case.id} fails: {', '.join(failures[case.id])}"
-        for case in spec.cases
-        if case.critical and failures[case.id]
+        f"critical case {case.id} fails: {', '.join(fields)}" for case, fields in failures if case.critical and fields
     ]
     return Gate(passed=not reasons, cases_passed=passed, cases=total, reasons=tuple(reasons))
 

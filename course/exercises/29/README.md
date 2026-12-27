@@ -68,4 +68,4 @@ explanation: >-
 - [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship), course 7 of the track, coming soon: keeping data where the rules say it must stay
 - [Pydantic: models](https://docs.pydantic.dev/latest/concepts/models/), the models behind the register, the map and the plan
 
-**Next:** [Module 3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md), success criteria written as evals, coming soon: the draft criteria become a golden set and a pass mark that the contracts lead signs.
+**Next:** [Module 3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/30/README.md), success criteria written as evals: the draft criteria become a golden set and a pass mark that the contracts lead signs.

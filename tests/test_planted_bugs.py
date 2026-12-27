@@ -548,8 +548,8 @@ PLANTED = [
     (
         "32",
         "an empty reading without its trap passes",
-        "            elif trap not in case.traps and value is None:",
-        "            elif False:",
+        "            if trap not in case.traps and getattr(case.agreed, field) is None:",
+        "            if False:",
     ),
     (
         "32",
@@ -572,8 +572,8 @@ PLANTED = [
     (
         "34",
         "the average alone decides",
-        "        if case.critical and failures[case.id]",
-        "        if False",
+        "for case, fields in failures if case.critical and fields",
+        "for case, fields in failures if False",
     ),
     (
         "34",
@@ -656,8 +656,8 @@ PLANTED = [
     (
         "34",
         "any pass mark is accepted",
-        "    if not 0.5 < spec.pass_mark <= 1:",
-        "    if False:",
+        "    valid_mark = 0.5 < spec.pass_mark <= 1",
+        "    valid_mark = True",
     ),
     (
         "34",
@@ -688,6 +688,30 @@ PLANTED = [
         "the pass mark's percentage is cut off, not rounded",
         "mark = round(spec.pass_mark * 100)",
         "mark = int(spec.pass_mark * 100)",
+    ),
+    (
+        "34",
+        "the share is compared with the pass mark as floats",
+        "Fraction(passed, total) < Fraction(str(spec.pass_mark))",
+        "passed / total < spec.pass_mark",
+    ),
+    (
+        "34",
+        "a specification signed before it was prepared is accepted",
+        "    if spec.signed_on is not None and spec.signed_on < spec.prepared_on:",
+        "    if False:",
+    ),
+    (
+        "34",
+        "a specification dated after today is accepted",
+        "    if spec.prepared_on > TODAY or (spec.signed_on is not None and spec.signed_on > TODAY):",
+        "    if False:",
+    ),
+    (
+        "34",
+        "a case listed twice hides a critical failure",
+        "failures = [(case, failed_fields(case, by_id.get(case.id))) for case in spec.cases]",
+        "failures = list({c.id: (c, failed_fields(c, by_id.get(c.id))) for c in spec.cases}.values())",
     ),
 ]
 

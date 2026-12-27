@@ -1,5 +1,7 @@
 """Tests for step 3.3. They score the given run and runs made here against the given specification: no network."""
 
+from datetime import date
+
 import pytest
 
 from main import Gate, Output, Run, failed_fields, gate, load_run, load_spec, report
@@ -153,6 +155,59 @@ def test_a_specification_with_no_critical_case_blocks():
 def test_a_case_listed_twice_in_the_specification_blocks():
     spec = SPEC.model_copy(update={"cases": (*SPEC.cases, SPEC.cases[0])})
     assert gate(spec, run()).reasons == ("the specification lists acme-gs-01 twice",)
+
+
+def test_a_duplicate_case_cannot_hide_a_critical_failure():
+    critical = next(c for c in SPEC.cases if c.id == "acme-gs-07")
+    easy = critical.model_copy(
+        update={"critical": False, "agreed": critical.agreed.model_copy(update={"release_days": 7}), "traps": ()}
+    )
+    spec = SPEC.model_copy(update={"cases": (*SPEC.cases, easy)})
+    outputs = [o for o in RUN.outputs]
+    result = gate(spec, run(outputs))
+    assert "the specification lists acme-gs-07 twice" in result.reasons
+    assert "critical case acme-gs-07 fails: release_days" in result.reasons
+
+
+@pytest.mark.parametrize("mark", [float("inf"), 1e308, float("nan")])
+def test_a_pass_mark_that_is_not_a_number_to_compare_is_refused_not_raised(mark):
+    result = gate(SPEC.model_copy(update={"pass_mark": mark}), run(version=1))
+    assert result.passed is False
+    assert result.reasons == (
+        "the pass mark must be above 0.5 and at most 1",
+        "the run used version 1 of the specification; it is version 2",
+    )
+
+
+def test_a_specification_prepared_and_signed_today_passes():
+    assert gate(
+        SPEC.model_copy(update={"prepared_on": date(2027, 1, 22), "signed_on": date(2027, 1, 22)}), run()
+    ).passed
+
+
+def test_a_specification_signed_before_it_was_prepared_blocks():
+    spec = SPEC.model_copy(update={"signed_on": date(2027, 1, 18)})
+    assert gate(spec, run()).reasons == ("the specification is signed before it was prepared",)
+
+
+@pytest.mark.parametrize(
+    "changes", [{"signed_on": date(2027, 2, 1)}, {"prepared_on": date(2027, 1, 23), "signed_on": date(2027, 1, 23)}]
+)
+def test_a_specification_dated_after_today_blocks(changes):
+    assert gate(SPEC.model_copy(update=changes), run()).reasons == (
+        "the specification is dated after today, 2027-01-22",
+    )
+
+
+def test_the_share_and_the_pass_mark_are_compared_as_exact_fractions():
+    # 5 of 6 is 0.8333333333333334 as a float, the same float as this pass mark, so a float comparison would pass;
+    # as fractions 5/6 is below 0.8333333333333334, and the gate blocks.
+    six = tuple(c for c in SPEC.cases if c.critical) + tuple(c for c in SPEC.cases if not c.critical)[:3]
+    spec = SPEC.model_copy(update={"cases": six, "pass_mark": 0.8333333333333334})
+    outputs = [o for o in perfect() if o.case_id in {c.id for c in six}]
+    i = next(n for n, o in enumerate(outputs) if not CASES[o.case_id].critical)
+    outputs[i] = wrong(outputs[i], currency="USD")
+    assert gate(spec, run(outputs)).reasons == ("5 of 6 cases pass (83%), below the pass mark of 83%",)
 
 
 def test_a_run_for_another_customer_blocks():

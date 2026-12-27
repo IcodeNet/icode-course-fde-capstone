@@ -131,6 +131,14 @@ def test_a_trap_that_empties_a_field_and_its_reading_agree(trap, field):
     ]
 
 
+def test_filled_fields_against_their_traps_come_before_empty_fields_without_one():
+    mixed = case("acme-gs-80", ("no_release",), critical=True, currency=None, release_days=14)
+    assert spec_problems(spec(cases=[*good_cases(), mixed])) == [
+        "acme-gs-80: no_release, so the agreed release_days is empty",
+        "acme-gs-80: the agreed currency is empty, so mark the trap no_currency",
+    ]
+
+
 def test_a_critical_case_holds_a_costly_trap():
     ok = [
         case(f"acme-gs-8{n}", (trap,), critical=True)
