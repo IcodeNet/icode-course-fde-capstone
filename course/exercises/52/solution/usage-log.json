@@ -1,5 +1,5 @@
 {
-  "_about": "Invented: the usage log of the extractor's first three weeks at acme-travel. Users are ids, each with a role; no names. acme-u-90 is the sponsor, who looks at the screen and is not an intended user. A row event's minutes are all the team's time on that contract, from opening its email to its row in the catalogue: a chase with the supplier and the contracts lead's check included, as step 1.2's baseline counts them.",
+  "_about": "Invented: the usage log of the extractor's first three weeks at acme-travel. Users are ids, each with a role; no names. acme-u-90 is the sponsor, who looks at the screen and is not an intended user. A row event's minutes are all the team's time on that contract, from opening its email to its row in the catalogue: a chase with the supplier and the contracts lead's check included, as step 1.2's baseline counts them. For a rejected row, the minutes are only the time spent on it in the tool before rejecting it; the hand typing that follows is the baseline's own, so it is neither saved nor counted twice.",
   "customer": "acme-travel",
   "intended": [
     {

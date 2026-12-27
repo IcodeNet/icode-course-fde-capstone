@@ -23,7 +23,8 @@ SOURCES = ("[gate report]", "[usage log]", "[baseline]")
 PAGE_WORDS = 300
 # Ids and build labels hold digits that are not numbers a reader weighs, so they are left out of the numbers.
 IDS = re.compile(r"\bacme-[a-z]+-[0-9]+\b|\bv[0-9]+(?:\.[0-9]+)*\b")
-NUMBER = re.compile(r"[0-9]+(?:\.[0-9]+)?")
+# A number, with its minus sign when it has one: "-4.1" is -4.1, while "4.1-4.5" is two numbers.
+NUMBER = re.compile(r"(?:(?<![0-9A-Za-z])-)?[0-9]+(?:\.[0-9]+)?")
 
 
 class Gate(BaseModel):
@@ -68,6 +69,11 @@ def load_evidence(path: Path = HERE / "evidence.json") -> Evidence:
     return Evidence.model_validate(data)
 
 
+def headings(text: str) -> list[str]:
+    """Every "## " heading, in order, repeats included. Given: nothing to write."""
+    return [line[3:].strip() for line in text.splitlines() if line.startswith("## ")]
+
+
 def sections(text: str) -> dict[str, list[str]]:
     """Each "## " section, with its lines stripped and blank lines left out. Given: nothing to write."""
     found: dict[str, list[str]] = {}
@@ -87,8 +93,9 @@ def numbers_in(text: str) -> list[Decimal]:
 
 
 def holds(text: str, fact: str) -> bool:
-    """Whether a text holds a fact as a whole: "10 of 10" is not in "110 of 100". Given: nothing to write."""
-    return re.search(rf"(?<![0-9A-Za-z.]){re.escape(fact)}(?![0-9A-Za-z])", text) is not None
+    """Whether a text holds a fact as a whole: "10 of 10" is not in "110 of 100" or "10 of 10.5", and acme-ct-117 is
+    not in acme-ct-1170. Given: nothing to write."""
+    return re.search(rf"(?<![0-9A-Za-z.\-]){re.escape(fact)}(?![0-9A-Za-z]|\.[0-9])", text) is not None
 
 
 def numbers_by_source(evidence: Evidence) -> dict[str, set[Decimal]]:
@@ -157,8 +164,10 @@ def summary(evidence: Evidence) -> str:
 def summary_problems(text: str, evidence: Evidence) -> list[str]:
     """Every problem with a summary, in this order.
 
-    - The sections not exactly SECTIONS, in order: "the summary's sections are <SECTIONS joined with ", ">, in this
-      order", and nothing else is checked.
+    - The headings (`headings`, repeats included) not exactly SECTIONS, in order: "the summary's sections are
+      <SECTIONS joined with ", ">, in this order", and nothing else is checked.
+    - Each number in the title (the first line, when it starts with "# ") that is not the evidence's week: "the
+      title's <number> is not the week of the pilot, <week>"
     - More than PAGE_WORDS words in the whole text: "the summary is <count> words; one page is 300".
     - Each number of the text (`numbers_in`) that no source holds (`numbers_by_source`), each once, in the order of
       first use: "<number> is not in the evidence".
@@ -166,16 +175,23 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
       otherwise each number of the evidence on it that none of the sources it cites holds, in order: "<number> does
       not come from <the sources it cites, joined with " ">: <line>".
     - Today's score without "<passed> of <cases>" (`holds`): "Today's score: does not give <passed> of <cases>".
-    - The failure we showed without the failure's case id: "The failure we showed: does not name <case id>".
-    - Adoption without "<hours_saved> of <baseline_hours> hours": "Adoption: does not give the hours saved, <hours
-      saved> of <baseline_hours>".
-    - Decision needed: not exactly one "?": "Decision needed: ask for one decision"; without the decider: "Decision
-      needed: does not say who decides: the <decider>".
+    - The failure we showed without the failure's case id (`holds`): "The failure we showed: does not name <case id>".
+    - Adoption without "<a> of <b> hours" whose values are the hours saved and the baseline's (4.10 is 4.1):
+      "Adoption: does not give the hours saved, <hours saved> of <baseline_hours>".
+    - Decision needed: not exactly one "?": "Decision needed: ask for one decision"; without the decider as words of
+      their own (`holds`): "Decision needed: does not say who decides: the <decider>".
     """
     found = sections(text)
-    if list(found) != list(SECTIONS):
+    if headings(text) != list(SECTIONS):
         return [f"the summary's sections are {', '.join(SECTIONS)}, in this order"]
     problems: list[str] = []
+    first = text.splitlines()[0]
+    if first.startswith("# "):
+        problems += [
+            f"the title's {number} is not the week of the pilot, {evidence.week}"
+            for number in numbers_in(first)
+            if number != evidence.week
+        ]
     words = len(text.split())
     if words > PAGE_WORDS:
         problems.append(f"the summary is {words} words; one page is {PAGE_WORDS}")
@@ -199,14 +215,16 @@ def summary_problems(text: str, evidence: Evidence) -> list[str]:
     gate = evidence.gate
     if not holds(" ".join(found["Today's score"]), f"{gate.cases_passed} of {gate.cases}"):
         problems.append(f"Today's score: does not give {gate.cases_passed} of {gate.cases}")
-    if evidence.failure.case_id not in " ".join(found["The failure we showed"]):
+    if not holds(" ".join(found["The failure we showed"]), evidence.failure.case_id):
         problems.append(f"The failure we showed: does not name {evidence.failure.case_id}")
-    if f"{evidence.hours_saved} of {evidence.baseline_hours} hours" not in " ".join(found["Adoption"]):
+    pairs = re.findall(r"(-?[0-9]+(?:\.[0-9]+)?) of ([0-9]+(?:\.[0-9]+)?) hours", " ".join(found["Adoption"]))
+    saved, baseline = Decimal(evidence.hours_saved), Decimal(evidence.baseline_hours)
+    if not any(Decimal(a) == saved and Decimal(b) == baseline for a, b in pairs):
         problems.append(f"Adoption: does not give the hours saved, {evidence.hours_saved} of {evidence.baseline_hours}")
     decision = " ".join(found["Decision needed"])
     if decision.count("?") != 1:
         problems.append("Decision needed: ask for one decision")
-    if evidence.decider not in decision:
+    if not holds(decision, evidence.decider):
         problems.append(f"Decision needed: does not say who decides: the {evidence.decider}")
     return problems
 

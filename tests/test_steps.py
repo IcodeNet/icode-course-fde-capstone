@@ -305,6 +305,7 @@ def test_the_pilot_week_the_usage_log_and_the_golden_set_tell_one_story():
         if contract["for_person"]:
             assert rows[case_id] == "row_rejected", case_id
     # Step 3.2's draft uses acme-gs-29 twice on purpose; the signed set numbers the second one acme-gs-30.
-    assert len(week["golden_set"]) == len(set(week["golden_set"])) == len(spec["cases"])
-    assert {case["id"] for case in spec["cases"]} < set(week["golden_set"])
+    signed = list(dict.fromkeys(case["id"] for case in spec["cases"])) + ["acme-gs-30"]
+    assert len(signed) == len(spec["cases"])
+    assert week["golden_set"] == signed
     assert log["events"] and all(e["kind"] == "opened" for e in log["events"] if e["user"] not in intended)
