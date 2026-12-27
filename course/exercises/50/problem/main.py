@@ -73,6 +73,11 @@ def load_week(path: Path = HERE / "pilot-week.json") -> Week:
     return Week.model_validate(data)
 
 
+def headings(text: str) -> list[str]:
+    """Every "## " heading, in order, repeats included. Given: nothing to write."""
+    return [line[3:].strip() for line in text.splitlines() if line.startswith("## ")]
+
+
 def sections(text: str) -> dict[str, list[str]]:
     """Each "## " section, with its lines stripped and blank lines left out. Given: nothing to write."""
     found: dict[str, list[str]] = {}
@@ -86,15 +91,16 @@ def sections(text: str) -> dict[str, list[str]]:
 
 
 def says(line: str, *words: str) -> bool:
-    """Whether a line holds every one of the words, in lower case, and no negation. Given: nothing to write."""
+    """Whether a line holds every one of the words, in lower case, each starting a word ("flags" holds "flag",
+    "unflagged" does not), and no negation. Given: nothing to write."""
     lower = line.lower()
-    return all(word in lower for word in words) and not NEGATION.search(lower)
+    return all(re.search(rf"(?<![a-z]){re.escape(word)}", lower) for word in words) and not NEGATION.search(lower)
 
 
 def holds(text: str, fact: str) -> bool:
-    """Whether a text holds a fact as a whole: "v0.4" is not in "v0.41", and "90%" is not in "190%". Given: nothing to
-    write."""
-    return re.search(rf"(?<![0-9A-Za-z.]){re.escape(fact)}(?![0-9A-Za-z])", text) is not None
+    """Whether a text holds a fact as a whole: "v0.4" is not in "v0.41" or "v0.4.1", "90%" is not in "190%", and
+    "10 of 10" is not in "10 of 10.5". Given: nothing to write."""
+    return re.search(rf"(?<![0-9A-Za-z.]){re.escape(fact)}(?![0-9A-Za-z]|\.[0-9])", text) is not None
 
 
 def words_in(line: str) -> int:
@@ -111,8 +117,8 @@ def timings(found: dict[str, list[str]]) -> dict[str, int | None]:
 def script_problems(text: str, week: Week) -> list[str]:
     """Every problem with a demo script, in this order. Ids are contract ids (CONTRACT_ID).
 
-    - The sections not exactly SECTIONS, in order: "the script's sections are <SECTIONS joined with ", ">, in this
-      order", and nothing else is checked.
+    - The headings (`headings`, repeats included) not exactly SECTIONS, in order: "the script's sections are
+      <SECTIONS joined with ", ">, in this order", and nothing else is checked.
     - Each section in order: no time line (see `timings`): "<section>: no time line, such as Time: 3 min"; fewer than
       MIN_WORDS words in its other lines (`words_in`): "<section>: says too little to check".
     - The times that are given add up to more than SLOT_MINUTES: "the demo runs <total> minutes; the sponsor has 20".
@@ -135,7 +141,7 @@ def script_problems(text: str, week: Week) -> list[str]:
       "flag" and them: "Failure on purpose: does not say that the <words> is flagged".
     - Adoption: each of STAGES no line holds (in lower case): "Adoption: does not name the stage '<stage>'".
     - Decision: not exactly one "?" in it: "Decision: asks <count> questions; ask for one decision"; no "sponsor" in
-      it: "Decision: does not say who decides: the sponsor".
+      it as a word of its own: "Decision: does not say who decides: the sponsor".
     """
     raise NotImplementedError("Not implemented: script_problems")
 
