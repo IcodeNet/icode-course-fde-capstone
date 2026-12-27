@@ -18,13 +18,13 @@ Module 6 frees acme-travel: its own team runs the extractor and its service owne
 | Template | Where to start: the starter kit of step 7.2 and its documents | The next team |
 | Review | "Reviewed by: practice lead" | The practice |
 
-**Written for the next customer.** Problem, Context, Design, Traps and Template name no customer and no supplier: "a team types supplier contract terms by hand", not "acme-travel's contracts team". A pattern that names its first customer is a case study; one that does not can be picked up by someone who has never heard of them. Evidence is where the names belong, because that is where the reader checks the claim.
+**Written for the next customer.** Problem, Context, Design, Traps and Template name no customer and no supplier: "a team types supplier contract terms by hand", not "acme-travel's contracts team". The check looks for the shared name of every invented customer and supplier, "acme" in any case and form (acme-travel, Acme Harbour Hotel, ACME, Acme's); a name it cannot know, such as a real person's, is the practice lead's to catch. A pattern that names its first customer is a case study; one that does not can be picked up by someone who has never heard of them. Evidence is where the names belong, because that is where the reader checks the claim.
 
 **Every trap tied to a finding.** `findings.json` holds what this engagement found, from the interview notes of step 1.1 to the shadow week of step 6.3, each with its source. A trap cites the findings behind it, `[F1, F5]`, as the discovery brief cited its notes. A trap with no finding is an opinion, and the next team cannot tell it from a fact.
 
 **Reviewed by the practice lead.** The practice lead reads the pattern before other teams reuse it: someone who was not on the engagement, so that what is obvious to the people who were there gets written down.
 
-**What the code checks, and what it cannot.** `pattern_problems` checks the sections, their length, that the general sections name no customer or supplier, the traps' ids and findings, the evidence's citations, that the template names every document, and the reviewer. Whether the design is the right one to reuse, or a trap is worded so a stranger understands it, is the practice lead's review.
+**What the code checks, and what it cannot.** `pattern_problems` checks the sections, their length, that the general sections name no customer or supplier, the traps' ids and findings, the evidence's citations, that the template names every starter of the kit, and the reviewer. Whether the design is the right one to reuse, or a trap is worded so a stranger understands it, is the practice lead's review.
 
 ## Check questions
 
@@ -76,7 +76,7 @@ explanation: >-
 
 ## Hands-on
 
-`main.py` holds `SECTIONS`, `GENERAL`, `MIN_WORDS`, `TRAP_WORDS`, `MIN_TRAPS`, `TEMPLATE_FILES`, `REVIEWER`, the patterns, the `Finding` model, `load_findings`, `sections`, `cited_ids` and `words`. `findings.json` holds the engagement's findings. Write two functions, then the pattern, and read `test_main.py` first:
+`main.py` holds `SECTIONS`, `GENERAL`, `MIN_WORDS`, `TRAP_WORDS`, `MIN_TRAPS`, `TEMPLATE_FILES`, `REVIEWER`, the patterns, the `Finding` model, `load_findings`, `headings`, `sections`, `cited_ids` and `words`. `findings.json` holds the engagement's findings. Write two functions, then the pattern, and read `test_main.py` first:
 
 - `trap_problems(lines, findings)`: every problem with the traps.
 - `pattern_problems(text, findings)`: every problem with a pattern, in the docstring's order and wording.

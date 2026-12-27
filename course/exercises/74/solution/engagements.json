@@ -1,5 +1,5 @@
 {
-  "_about": "Invented: discovery notes of three engagements by the same practice, each note tagged with the needs it shows. Events are things that happened; opinions are what someone believes.",
+  "_about": "Invented: discovery notes of three engagements the practice has finished (acme-travel's, acme-cruises' and acme-ferries'), each note tagged with the needs it shows. Events are things that happened; opinions are what someone believes.",
   "engagements": [
     {
       "customer": "acme-travel",
@@ -55,27 +55,27 @@
       ]
     },
     {
-      "customer": "acme-excursions",
+      "customer": "acme-cruises",
       "notes": [
         {
-          "id": "E1",
+          "id": "C1",
           "kind": "event",
           "needs": [
             "release period"
           ],
-          "quote": "Seats on the boat trip were released back to the skipper the day before we sold them."
+          "quote": "Seats on the shore excursion were released back to the coach company the day before we sold them."
         },
         {
-          "id": "E2",
+          "id": "C2",
           "kind": "event",
           "needs": [
             "per-person rate",
             "child prices"
           ],
-          "quote": "A child price went in as the adult price for a whole season of jeep safaris."
+          "quote": "A child fare went in as the adult fare for a whole season of island cruises."
         },
         {
-          "id": "E3",
+          "id": "C3",
           "kind": "opinion",
           "needs": [
             "numeric dates"
@@ -83,15 +83,15 @@
           "quote": "Dates are a mess, I'm sure of it."
         },
         {
-          "id": "E4",
+          "id": "C4",
           "kind": "event",
           "needs": [
             "Chasing missing terms "
           ],
-          "quote": "I rang the diving school twice last week for its cancellation terms."
+          "quote": "I rang the catamaran company twice last week for its cancellation terms."
         },
         {
-          "id": "E5",
+          "id": "C5",
           "kind": "event",
           "needs": [
             "currency"

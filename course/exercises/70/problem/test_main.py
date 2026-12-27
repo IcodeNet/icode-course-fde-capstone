@@ -226,3 +226,20 @@ def test_a_section_heading_given_twice_is_named():
     assert pattern_problems(text, FINDINGS) == [
         "the pattern's sections are Problem, Context, Design, Traps, Evidence, Template, Review, in this order"
     ]
+
+
+@pytest.mark.parametrize("name", ["ACME Travel", "Acme's contracts team", "the acme-travel team", "Acme-travel"])
+def test_the_name_is_caught_in_any_case_and_form(name):
+    text = pattern(Context=f"At {name} contracts arrive in many shapes, a few hundred a season, and more.")
+    assert pattern_problems(text, FINDINGS) == [
+        "Context: names a customer or a supplier; write it for the next customer"
+    ]
+
+
+def test_a_word_that_only_contains_the_name_is_not_caught():
+    text = pattern(
+        Context="Contracts reach their acme of volume in spring, a few hundred a season, and more.".replace(
+            "acme ", "acmes "
+        )
+    )
+    assert pattern_problems(text, FINDINGS) == []

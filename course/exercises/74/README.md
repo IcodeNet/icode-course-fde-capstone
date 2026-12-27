@@ -2,7 +2,7 @@
 
 ## Concept
 
-Steps 7.1 and 7.2 make the next engagement cheaper for the next team. They do not tell anyone what to build once, for everyone. One engagement cannot say which customer needs are common; three can. The practice has run three engagements: acme-travel's, and two invented others, acme-excursions and acme-ferries. Each discovery left notes. This step counts the needs across them and writes one page for the product team: the needs that recur, with the notes behind each.
+Steps 7.1 and 7.2 make the next engagement cheaper for the next team. They do not tell anyone what to build once, for everyone. One engagement cannot say which customer needs are common; three can. The practice has run three engagements: acme-travel's, and two invented others, acme-cruises and acme-ferries. Each discovery left notes. This step counts the needs across them and writes one page for the product team: the needs that recur, with the notes behind each.
 
 ## Theory
 
