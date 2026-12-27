@@ -1,6 +1,6 @@
 # Course plan: The field engagement (capstone)
 
-Course 8, the last, of the forward deployed AI engineer track, in [Icode Workshop](https://github.com/IcodeNet/Icode-workshop). It follows the shape of the worked examples in [AGENTS.md](../AGENTS.md#plan-a-course-from-these-examples) and the plans of [course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/docs/course-plan.md) and [course 2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md). Modules 0 to 7 are written; Module 8 follows this plan, one reviewed pull request per module.
+Course 8, the last, of the forward deployed AI engineer track, in [Icode Workshop](https://github.com/IcodeNet/Icode-workshop). It follows the shape of the worked examples in [AGENTS.md](../AGENTS.md#plan-a-course-from-these-examples) and the plans of [course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/docs/course-plan.md) and [course 2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md). Modules 0 to 8 are written, one reviewed pull request per module.
 
 Every example follows acme-travel, an invented tour operator that sells holidays on Rhodes, and its invented suppliers (Acme Harbour Hotel, Acme Olive Grove Suites and others). Every person, contract, price, note and message is made up. The roles at acme-travel are the sponsor (the head of operations, who pays and decides), the contracts lead (who leads the contracts team, the system's users), the contracts team, the IT lead, and the service owner (in the IT team, who runs the system after handover) and the data protection officer. The practice lead works at the engineer's own firm.
 
@@ -156,15 +156,17 @@ Planted bugs: 13 for step 7.1 (a repeated heading merges into the first; a malfo
 
 ### Module 8 · Capstone (advanced): a second engagement
 
-The pattern is only reusable if it is reused. The learner runs the engagement again with Module 7's starter kit, with less guidance, for acme-excursions, an invented activity provider whose supplier contracts price per person by age band and state terms differently.
+The pattern is only reusable if it is reused. The learner runs the engagement again with Module 7's starter kit, with less guidance, for acme-excursions, an invented activity provider whose supplier contracts price per person by age band and state terms differently. Written.
 
 | Step | Folder | Title | The learner builds |
 |---|---|---|---|
-| 8.1 | `80` | Discovery with the starter kit | The discovery brief from given notes and data |
-| 8.2 | `82` | Scope and success criteria | The scope of work and a signed eval specification for the new contracts |
-| 8.3 | `84` | The build, adapted | The extractor adapted to age bands; the gate passes |
-| 8.4 | `86` | Demo, handover and the pattern updated | The demo script, the handover pack, and the pattern changed by what the second engagement taught |
+| 8.1 | `80` | Discovery with the starter kit | `trap_shares` (whole percentages, half up) and `brief_problems` over `discovery-brief.md`, which the learner writes from `interviews.md` (E1 to E12) and `profile.json`: the kit's six sections once each, every cited id a note or `[profile]`, the stated problem citing a note, every real-problem line resting on an event, every share given as a whole number, one owner at acme-excursions |
+| 8.2 | `82` | Scope and success criteria | `coverage` and `spec_problems` over the signed `eval-spec.json` (ten cases priced by age band): each trap covered twice and a clean case, readings agreeing with their traps both ways (bands, a free band, a cut-off), critical cases holding a costly trap and at least two, a pass mark above a half and at most 1, the contracts lead's signature on a sensible date; `scope-of-work.md`, which the learner writes, checked by step 2.1's rules (given) |
+| 8.3 | `84` | The build, adapted | `read_bands`, `read_output` and `party_price` on recorded replies: bands read strictly (exact keys, whole ages, money as text with 0 allowed, in age order and meeting exactly, only the last open-ended), the reply's other fields as in step 4.1, a party's price in code or None when an age is in no band; the given gate passes 10 of 10, and an overlapping reply blocks the critical acme-xs-02 at 9 of 10 |
+| 8.4 | `86` | Demo, handover and the pattern updated | `pattern_changes` (traps removed, changed and added between `pattern-v1.md` and `pattern.md`) and `update_problems` (step 7.1's check as it is, then a trap tied to acme-excursions and evidence from both engagements); the learner writes the updated `pattern.md`. The demo script and handover pack are written with the kit and checked with the learner's own code of steps 5.1 and 6.1, untested here |
 | 8.5 | `89` | Recap: what we learned | An optional, untested stretch: run the starter kit on any portfolio project you pick |
+
+Planted bugs: 7 for step 8.1 (shares are rounded down; an id that is not a note passes; the stated problem may cite nothing; an opinion carries the real problem; a share inside a longer number counts; the engineer may own the brief; sections in any order pass); 8 for step 8.2 (one case is enough for a trap; bands without the trap pass; a free band without the trap passes; a cut-off with the no cut-off trap passes; any case may be critical; a pass mark of a half passes; any role may sign; signed before it was prepared passes); 5 for step 8.3 (overlapping bands are read; extra keys in a band are read; a cut-off of any length is read; an age in no band is priced at nothing; the top of a band is left out); 5 for step 8.4 (a respaced trap counts as changed; a dropped trap is not named; the update need not cite the second engagement; the evidence may drop an engagement; step 7.1's problems are not checked first). The learner functions are mutated one change at a time, and the tests tell every mutant apart; junk answers fail the tests.
 
 ## Ends with
 

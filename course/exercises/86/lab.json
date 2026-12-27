@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Demo, handover and the pattern updated",
+  "description": "Put what the second engagement taught back into the pattern: list what changed between the two versions for the practice lead, and check that the update cites both engagements, with step 7.1's check as it is.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement pattern_changes and update_problems in main.py, write your updated pattern in pattern.md, then run the tests."
+}

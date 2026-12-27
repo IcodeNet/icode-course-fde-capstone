@@ -305,6 +305,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "module-08-second-engagement",
+      "title": "Module 8 · Capstone (advanced): a second engagement",
+      "exercises": [
+        {
+          "id": "discovery-with-the-kit",
+          "title": "Discovery with the starter kit",
+          "steps": [
+            "80"
+          ]
+        },
+        {
+          "id": "scope-and-criteria",
+          "title": "Scope and success criteria",
+          "steps": [
+            "82"
+          ]
+        },
+        {
+          "id": "build-adapted",
+          "title": "The build, adapted",
+          "steps": [
+            "84"
+          ]
+        },
+        {
+          "id": "pattern-updated",
+          "title": "Demo, handover and the pattern updated",
+          "steps": [
+            "86"
+          ]
+        },
+        {
+          "id": "module-08-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "89"
+          ]
+        }
+      ]
     }
   ]
 }

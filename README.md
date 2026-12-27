@@ -54,7 +54,11 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 7.2 | A starter kit for the next engagement | The next engagement's folder made in code: every starter, the new customer's names, nothing over anyone's work | The kit that makes acme-excursions' folder | Written |
 | 7.3 | Needs that keep coming back | Needs counted across three engagements, events only and once per customer | The counts and the one-page report for the product team | Written |
 | 7.4 | Recap | What Module 7 solved | | Written |
-| 8 | Capstone (advanced) | A second engagement, for a new customer, run with your pattern | Every document and the build again, for acme-excursions, whose contracts come in another shape; as an optional, untested stretch, the starter kit run on any portfolio project you pick | Coming soon |
+| 8.1 | Discovery with the starter kit | The engagement again, for acme-excursions, whose contracts price by age band; step 1.4's rules, less guidance | The traps' shares and the brief's checks, and acme-excursions' brief | Written |
+| 8.2 | Scope and success criteria | Steps 2.1 and 3.2 again: a scope and a signed specification whose readings hold age bands | The specification's checks, and acme-excursions' scope | Written |
+| 8.3 | The build, adapted | Bands read strictly, a party priced in code, the gate run on recorded replies | The adapted reading and a party's price | Written |
+| 8.4 | Demo, handover and the pattern updated | What the second engagement taught, put back into the pattern | The pattern's changes and their checks, and the updated pattern | Written |
+| 8.5 | Recap | What Module 8 solved, and an optional, untested stretch on any portfolio project | | Written |
 
 The # column is the step number that the workshop shows: the module, a dot, and the step's place in the module. A module that is coming soon has one row until it is written.
 

@@ -28,6 +28,9 @@ LEARNER_DOCUMENTS: dict[str, set[str]] = {
     "20": {"scope-of-work.md"},
     "50": {"demo-script.md"},
     "70": {"pattern.md"},
+    "80": {"discovery-brief.md"},
+    "82": {"scope-of-work.md"},
+    "86": {"pattern.md"},
 }
 # The functions the learner writes in each hands-on step. Each one's body in the starter is its docstring and one
 # `raise NotImplementedError("Not implemented: <name>")`, and no other function in the starter raises it.
@@ -58,6 +61,10 @@ LEARNER_FUNCTIONS = {
     "70": {"trap_problems", "pattern_problems"},
     "72": {"fill", "name_problems", "new_engagement"},
     "74": {"need_counts", "recurring", "report"},
+    "80": {"trap_shares", "brief_problems"},
+    "82": {"coverage", "spec_problems"},
+    "84": {"read_bands", "read_output", "party_price"},
+    "86": {"pattern_changes", "update_problems"},
 }
 
 
@@ -243,6 +250,9 @@ def test_learner_documents_are_the_narrow_exception():
         "20": {"scope-of-work.md"},
         "50": {"demo-script.md"},
         "70": {"pattern.md"},
+        "80": {"discovery-brief.md"},
+        "82": {"scope-of-work.md"},
+        "86": {"pattern.md"},
     }
 
 

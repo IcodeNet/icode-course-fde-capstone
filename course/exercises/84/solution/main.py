@@ -113,7 +113,7 @@ def read_bands(raw: object) -> tuple[Band, ...] | None:
     if not isinstance(raw, list) or not raw:
         return None
     bands: list[Band] = []
-    for index, item in enumerate(raw):
+    for item in raw:
         if not isinstance(item, dict) or set(item) != BAND_KEYS:
             return None
         start = whole(item["from_age"], 0, OLDEST)
@@ -121,8 +121,7 @@ def read_bands(raw: object) -> tuple[Band, ...] | None:
         if start is None or price is None:
             return None
         if item["to_age"] is None:
-            if index != len(raw) - 1:
-                return None
+            # Open-ended: any band after it cannot meet it, so it can only be the last.
             end = None
         else:
             end = whole(item["to_age"], start, OLDEST)

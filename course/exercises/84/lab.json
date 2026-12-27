@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The build, adapted",
+  "description": "Adapt the thin build to age bands: read a reply's bands strictly (in age order, meeting exactly), work out a party's price in code, and run the build over the golden set's recorded replies through the gate, which passes.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement read_bands, read_output and party_price in main.py, then run the tests."
+}
