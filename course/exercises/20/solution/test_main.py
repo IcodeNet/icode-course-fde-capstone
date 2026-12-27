@@ -252,6 +252,8 @@ PATTERNS = {name: pattern for _, name, pattern in REQUIRED}
         ("- S2: Flag every missing field, never use a default value [N4].", "flagged gaps", True),
         ("- S2: Flag for a person every missing field, and never guess one [N4].", "flagged gaps", True),
         ("- S2: Flag no missing fields; always guess their values [N4].", "flagged gaps", False),
+        ("- S2: Flag every missing field and use a default value [N4].", "flagged gaps", False),
+        ("- S2: Flag every missing field and guess the value a person would choose [N4].", "flagged gaps", False),
         ("- S2: Flag the supplier in the catalogue for a person [N4].", "flagged gaps", False),
         (
             "- S5: A person approves every proposed row before it enters the catalogue [N3].",

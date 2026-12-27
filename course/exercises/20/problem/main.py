@@ -89,13 +89,16 @@ NEGATION = re.compile(
     r"\b(not|no|never|without|nobody|no one|nothing|isn't|doesn't|don't|cannot|can't)\b|anything other than"
 )
 ALLOWED = re.compile(r"\bnever (guess|substitute a default|use a default)")
+# Outside the ALLOWED phrases, a line that mentions a default or a guess tells the system to make one up (against N4).
+MADE_UP = re.compile(r"\b(default|guess)")
 
 
 def states(line: str, pattern: str) -> bool:
-    """True when a line matches a REQUIRED pattern and carries no negation outside the ALLOWED phrases. Given: nothing
-    to write."""
+    """True when a line matches a REQUIRED pattern and, outside the ALLOWED phrases, carries no negation and no
+    mention of a default or a guess (MADE_UP). Given: nothing to write."""
     text = line.lower()
-    return bool(re.search(pattern, text)) and not NEGATION.search(ALLOWED.sub(" ", text))
+    rest = ALLOWED.sub(" ", text)
+    return bool(re.search(pattern, text)) and not NEGATION.search(rest) and not MADE_UP.search(rest)
 
 
 def missing_facts(text: str) -> list[str]:

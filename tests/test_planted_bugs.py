@@ -464,14 +464,14 @@ PLANTED = [
     (
         "20",
         "a negation anywhere in the line is not checked",
-        '    return bool(re.search(pattern, text)) and not NEGATION.search(ALLOWED.sub(" ", text))',
-        "    return bool(re.search(pattern, text))",
+        "and not NEGATION.search(rest) and not MADE_UP.search(rest)",
+        "and not MADE_UP.search(rest)",
     ),
     (
         "20",
         "an allowed phrase such as never guess counts as a negation",
-        'not NEGATION.search(ALLOWED.sub(" ", text))',
-        "not NEGATION.search(text)",
+        '    rest = ALLOWED.sub(" ", text)',
+        "    rest = text",
     ),
     (
         "20",
@@ -496,6 +496,12 @@ PLANTED = [
         "an Anything other than line counts",
         '\\b|anything other than"',
         '\\b"',
+    ),
+    (
+        "20",
+        "a line that says to use a default counts",
+        "and not MADE_UP.search(rest)",
+        "",
     ),
 ]
 
