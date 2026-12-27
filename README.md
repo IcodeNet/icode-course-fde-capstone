@@ -1,10 +1,14 @@
 # The field engagement (capstone)
 
+- **Goal:** run a whole forward deployed engagement for a customer, from the first interview to handover, with every document checked by tests.
+- **What we build:** the [supplier contract and rate extractor](https://github.com/IcodeNet/icode-travel-supplier-extractor) for acme-travel, an invented tour operator, with the discovery brief, scope, evals, demo, handover and pattern around it.
+- **Why:** tour operators lose money on contract terms typed by hand, and at the end you can show an employer or a customer a working extractor and the evidence of how it was found, agreed, built and handed over.
+
 A forward deployed engineer is handed a request: "an AI that loads the rates from our supplier contracts". The request is rarely the real problem. A prototype built straight from it can do exactly what was asked, score 100% in the demo, and get one contract in six right for the people who have to use it. This course teaches the field work around the engineering: finding the real problem, agreeing what is built and how everyone will know it works, building a thin first version, winning the decision to roll it out, handing it over, and leaving a pattern for the next team.
 
 **The goal:** run a whole forward deployed engagement for a customer, with every document in it checked by tests. You write a discovery brief that separates the stated problem from the real one, a scope of work, success criteria written as evals that the customer signs, a thin build of a supplier contract and rate extractor made from the earlier courses' parts, an executive demo script with an adoption number, a handover pack the customer's team runs without you, and a reusable pattern. The capstone runs the engagement again, for a second customer, with your pattern.
 
-**What you build:** the first version of the supplier contract and rate extractor, project 4 in iCode's holiday and travel portfolio: it reads invented supplier contracts, proposes catalogue rows with every rate, season, release period and cancellation term checked by rules in code, sends anything doubtful to a person, and is scored on every change by a golden set the customer signed. Around it, the full set of engagement documents for two invented customers, each with a fixed structure that a test checks, as a hiring manager would want to see them.
+**What you build:** the first version of the [supplier contract and rate extractor](https://github.com/IcodeNet/icode-travel-supplier-extractor), project 4 in iCode's holiday and travel portfolio: it reads invented supplier contracts, proposes catalogue rows with every rate, season, release period and cancellation term checked by rules in code, sends anything doubtful to a person, and is scored on every change by a golden set the customer signed. Around it, the full set of engagement documents for two invented customers, each with a fixed structure that a test checks, as a hiring manager would want to see them.
 
 **Who it is for:** people who have finished courses 1 to 7 of the forward deployed AI engineer track, or who have the same skills. Courses 1 and 2 are written: [Production Python for AI engineers](https://github.com/IcodeNet/icode-course-fde-python) and [Calling frontier models in production](https://github.com/IcodeNet/icode-course-fde-models). Courses 3 to 7 are [MCP servers and agent skills for customer systems](https://github.com/IcodeNet/icode-course-fde-agents), [Retrieval in the enterprise](https://github.com/IcodeNet/icode-course-fde-retrieval), [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), [Data pipelines for AI](https://github.com/IcodeNet/icode-course-fde-data) and [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship). Each module names the course it builds on and links back to it rather than teaching it again.
 
@@ -45,7 +49,7 @@ It is course 8, the last, of the **forward deployed AI engineer** track. A forwa
 5. [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals).
 6. [Data pipelines for AI](https://github.com/IcodeNet/icode-course-fde-data).
 7. [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship).
-8. **This course:** the engagement that the engineering serves. Its result is a portfolio piece: the extractor and the documents that show how it was found, agreed, built, accepted and handed over.
+8. **This course:** the engagement that the engineering serves. Its result is a portfolio piece: [the extractor](https://github.com/IcodeNet/icode-travel-supplier-extractor) and the documents that show how it was found, agreed, built, accepted and handed over.
 
 [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals) teaches golden sets and metrics; this course uses them as the contract with the customer.
 

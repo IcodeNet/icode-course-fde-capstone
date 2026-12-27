@@ -156,7 +156,7 @@ The pattern is only reusable if it is reused. The learner runs the engagement ag
 
 ## Ends with
 
-Two engagements' full sets of documents, each checked by tests, and the supplier contract and rate extractor that passes both customers' signed specifications: the first version of holiday and travel portfolio project 4, which feeds the itinerary builder's catalogue (project 1). When HQ builds the portfolio project's repository, it starts from the reviewed capstone solution.
+Two engagements' full sets of documents, each checked by tests, and the [supplier contract and rate extractor](https://github.com/IcodeNet/icode-travel-supplier-extractor) that passes both customers' signed specifications: the first version of holiday and travel portfolio project 4, which feeds the itinerary builder's catalogue (project 1). When HQ builds the portfolio project's repository, it starts from the reviewed capstone solution.
 
 ## Next
 

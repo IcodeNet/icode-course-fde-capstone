@@ -230,14 +230,14 @@ PLANTED = [
     (
         "16",
         "a repeat of the request is compared as written",
-        'if " ".join(words(line) for line in lines) == stated:',
-        'if lines == found.get("Stated problem"):',
+        'if " ".join(words(line) for line in lines) == " ".join(words(line) for line in stated_lines):',
+        "if lines == stated_lines:",
     ),
     (
         "16",
         "the owner is matched in any case",
-        'if len(lines) != 1 or lines[0].removeprefix("- ").strip() not in STAKEHOLDERS:',
-        'if len(lines) != 1 or lines[0].removeprefix("- ").strip().lower() not in STAKEHOLDERS:',
+        'role = lines[0].removeprefix("- ").strip()',
+        'role = lines[0].removeprefix("- ").strip().lower()',
     ),
     (
         "16",
@@ -262,6 +262,24 @@ PLANTED = [
         "a citation that is not evidence passes",
         "                if name not in evidence:",
         "                if False:",
+    ),
+    (
+        "16",
+        "a line of one or two words passes",
+        "< MIN_WORDS:",
+        "< 1:",
+    ),
+    (
+        "16",
+        "any role on the map may own the brief",
+        "            elif role not in RESULT_OWNERS:",
+        "            elif False:",
+    ),
+    (
+        "16",
+        "a real problem citing only the stated problem's notes passes",
+        "if cited <= {name for line in stated_lines for name in cited_ids(line)}:",
+        "if not cited:",
     ),
     (
         "16",
