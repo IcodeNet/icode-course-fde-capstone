@@ -864,9 +864,8 @@ PLANTED = [
     (
         "46",
         "an empty field is loaded",
-        '        problems += [f"{item.case_id}: {field} is empty" '
-        "for field in FIELDS if getattr(item.row, field) is None]\n",
-        "",
+        '                problems.append(f"{item.case_id}: {field} is empty")',
+        "                pass",
     ),
     (
         "46",
@@ -1169,6 +1168,21 @@ PLANTED = [
         "the summary leaves out the source of the hours",
         '"[usage log] [baseline]",',
         '"[usage log]",',
+    ),
+    (
+        "46",
+        "the diff writes the rows it compares",
+        "    current = stored(db)\n    lines: list[str] = []\n",
+        "    current = stored(db)\n    for item in items:\n        if item.case_id in current:\n"
+        '            db.execute(f"INSERT OR REPLACE INTO catalogue ({COLUMNS}) '
+        'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", values(item))\n'
+        "    lines: list[str] = []\n",
+    ),
+    (
+        "46",
+        "blank text counts as a value",
+        "            if value is None or (isinstance(value, str) and not value.strip()):",
+        "            if value is None:",
     ),
 ]
 

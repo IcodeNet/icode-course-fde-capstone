@@ -80,11 +80,12 @@ def open_catalogue(items: list[Item] | None = None) -> sqlite3.Connection:
 
 
 def values(item: Item) -> tuple[object, ...]:
-    """An item as the catalogue's columns, money as text so nothing is rounded. Given: nothing to write."""
+    """An item as the catalogue's columns, money as text so nothing is rounded, and a missing value as SQL NULL, which
+    the schema refuses. Given: nothing to write."""
     row, cancel = item.row, item.row.cancellation
     return (
         item.case_id,
-        str(row.nightly_rate),
+        str(row.nightly_rate) if row.nightly_rate is not None else None,
         row.currency,
         row.season_start.isoformat() if row.season_start else None,
         row.season_end.isoformat() if row.season_end else None,
@@ -130,7 +131,8 @@ def not_ready(items: list[Item]) -> list[str]:
     - A case id given before in the list: "<id>: given twice"
     - Not approved: "<id>: not approved"; approved by a role not in APPROVERS: "<id>: approved by the <role>, who may
       not approve catalogue rows"
-    - Each field in FIELDS order with no value: "<id>: <field> is empty"
+    - Each field in FIELDS order with no value (None, or text that is blank or only spaces; 0 is a value): "<id>:
+      <field> is empty"
     """
     problems: list[str] = []
     seen: set[str] = set()
@@ -142,7 +144,10 @@ def not_ready(items: list[Item]) -> list[str]:
             problems.append(f"{item.case_id}: not approved")
         elif item.approved_by not in APPROVERS:
             problems.append(f"{item.case_id}: approved by the {item.approved_by}, who may not approve catalogue rows")
-        problems += [f"{item.case_id}: {field} is empty" for field in FIELDS if getattr(item.row, field) is None]
+        for field in FIELDS:
+            value = getattr(item.row, field)
+            if value is None or (isinstance(value, str) and not value.strip()):
+                problems.append(f"{item.case_id}: {field} is empty")
     return problems
 
 
