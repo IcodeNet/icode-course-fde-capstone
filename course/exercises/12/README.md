@@ -6,22 +6,22 @@ Step 1.1 leaves a set of checked notes: events and opinions, each with its id. N
 
 ## Theory
 
-**A step, observed.** `workflow.json` holds eight steps, built from the notes of step 1.1, and each one cites the notes it comes from. A step says who does it, with which tool, how many minutes it takes each time, its **share** (the fraction of contracts it happens for), which fields are typed by hand, and which step of the process document it matches, or `null` when the document does not have it.
+**A step, observed.** `workflow.json` holds eight steps, built from the notes of step 1.1, and each one cites the notes it comes from. A step names the person's role, the tool used, the minutes it takes each time, its **share** (the fraction of contracts it happens for), which fields are typed by hand, and which step of the process document it matches, or `null` when the document does not have it.
 
 | Step | What happens | Share | From |
 |---|---|---|---|
 | S2 | Type the six fields into the catalogue spreadsheet | every contract | N7, N8 |
 | S4 | Ask the supplier for a missing release period, and wait | a quarter of contracts | N9 |
-| S5 | Type the release period again, into the allocation tracker | every contract | N7, N12 |
+| S5 | Type the release period again, into the allocation tracker (the list of rooms each supplier holds for acme-travel, with their release dates) | every contract | N7, N12 |
 
-The minutes are estimates from what people described and what you watched. A share matters as much: chasing a supplier takes 4 minutes, but only for a quarter of the contracts, so it adds 1 minute per contract on average. Waiting does not cost anyone's minutes; it costs days, and the brief says so separately.
+The minutes are estimates from what people described and what you watched. A share matters as much: chasing a supplier takes 4 minutes, but only for a quarter of the contracts, so it adds 1 minute per contract on average. Waiting does not cost anyone's minutes; it costs days. The map still records where the work waits, here for a supplier's answer in step S4, two days in one case (N9), and the brief says so separately.
 
 **Three numbers and two lists.**
 
 - **Minutes per contract**: each step's minutes times its share, added up. At acme-travel it is 23.3 minutes. Times are `Decimal` values, so 0.1 plus 0.2 is exactly 0.3.
 - **Hours per week**: minutes per contract, times the contracts that arrive each week (30 in January, from the IT lead's count, N15), divided by 60, to one decimal place. At acme-travel it is 11.7 hours a week. This is the **baseline**: the cost today, which the success criteria in Module 3 and the adoption number in Module 5 compare against.
-- **Typed by hand**: every field a person types, and in which steps. The release period is typed twice, once into the catalogue and once into the allocation tracker. Every manual typing is a chance for a mistake, and a field typed twice can disagree with itself.
-- **Against the process document**: the observed steps the document does not have, and the documented steps nobody was seen doing. At acme-travel four steps are missing from the document: they are the workarounds people invented to catch the expensive mistakes. One documented check, a second person reading every cancellation term, is not done at all.
+- **Typed by hand**: every field a person types, and in which steps. The release period is typed twice, once into the catalogue and once into the allocation tracker (the list of rooms each supplier holds for acme-travel, with their release dates). Every manual typing is a chance for a mistake, and a field typed twice can disagree with itself.
+- **Against the process document**: the observed steps the document does not have, and the documented steps nobody was seen doing. At acme-travel four steps are missing from the document: they are the workarounds people invented to catch the expensive mistakes. One documented check, a second person reading every cancellation term, was not seen done in week one.
 
 **Why the gaps matter.** The workarounds are where the real problem shows: people check dates on a supplier's website and read per-person rates twice because those are the mistakes that cost money. A system built from the process document would automate the typing and keep all four workarounds. The step that is documented and not done is a risk the sponsor probably believes is covered.
 

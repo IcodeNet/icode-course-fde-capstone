@@ -36,7 +36,7 @@ Courses 1 to 7 of the track are prerequisites, and this course teaches none of t
 
 - [Production Python for AI engineers](https://github.com/IcodeNet/icode-course-fde-python) (written): uv, typed Pydantic v2 (Module 2), tests with fakes (Module 3), calls to other systems with timeouts and retries (Module 4), a FastAPI service (Module 5), a SQLite store and a written handover (Module 6).
 - [Calling frontier models in production](https://github.com/IcodeNet/icode-course-fde-models) (written): `Decimal` money (step 6.2), structured output with both SDKs and one repair at most (Module 2), recorded replies (step 1.3), tools in a bounded loop (Module 3), failures inside one deadline (Module 5), cost limits (Module 6) and a provider-neutral interface with a free local model (Module 7).
-- Courses 3 to 7 (planned): MCP servers and agent skills with human approval; enterprise retrieval; eval gates in CI and production monitoring; data pipelines; shipping, securing and handing over in the customer's environment. This plan names the part of each course a module uses, not its lesson titles, which do not exist yet. Where a planned course is not live when a module of this course is written, the module states the one fact it needs in a sentence and links the course once it exists; it does not teach the course's subject.
+- Courses 3 to 7, [MCP servers and agent skills for customer systems](https://github.com/IcodeNet/icode-course-fde-agents), [Retrieval in the enterprise](https://github.com/IcodeNet/icode-course-fde-retrieval), [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), [Data pipelines for AI](https://github.com/IcodeNet/icode-course-fde-data) and [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship): MCP servers and agent skills with human approval; enterprise retrieval; eval gates in CI and production monitoring; data pipelines; shipping, securing and handing over in the customer's environment. This plan names the part of each course a module uses, not its lesson titles, which do not exist yet. Where one of those courses is not live when a module of this course is written, the module states the one fact it needs in a sentence and links the course once it exists; it does not teach the course's subject.
 - [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals): golden sets and metrics, the ideas behind Module 3.
 
 ## How it runs: £0, offline by default
@@ -68,11 +68,11 @@ Module 0 leaves open where the six fields and the real problem come from. Module
 |---|---|---|---|
 | 1.1 | `10` | Interview notes as evidence | `note_problems` over six invented interviews in `interviews.md` (one line per note: an id, a dated event or an opinion, the speaker's words): roles on the stakeholder map, ids used once, events within 30 days before the interview and not after it, no email addresses or phone numbers; `evidence_by_role` and `opinion_only`, which show the sponsor's request rests on opinion |
 | 1.2 | `12` | The workflow as it really happens | From eight observed steps in `workflow.json`, each citing its notes: `minutes_per_contract` (23.3), `hours_per_week` (11.7 at 30 contracts a week, `Decimal`, halves rounded up), `typed_by_hand` (the release period typed twice) and `against_process` (four workarounds missing from the process document, one documented check nobody does) |
-| 1.3 | `14` | The data on a bad day | `traps_in`, `trap_counts` and `report` over a sample of 40 invented contracts: six traps found with simple patterns (no currency, per person, numeric dates, no release period, no cancellation terms, cancellation in a sentence), reported in whole percentages; only 38% have no trap. Data handling at scale is course 6's (planned) |
+| 1.3 | `14` | The data on a bad day | `traps_in`, `trap_counts` and `report` over a sample of 40 invented contracts: six traps found with simple patterns (no currency, per person, numeric dates, no release period, no cancellation terms, cancellation in a sentence), reported in whole percentages; only 38% have no trap. Data handling at scale is [course 6](https://github.com/IcodeNet/icode-course-fde-data)'s |
 | 1.4 | `16` | The discovery brief | `cited_ids` and `brief_problems`, and the learner's own `discovery-brief.md`: six sections, every line citing a note id, `workflow` or `sample`; a real problem that cites an observed event and differs from the request; one owner from the stakeholder map. The lesson says which judgement is for the reader |
 | 1.5 | `19` | Recap: what we learned | |
 
-Planted bugs: 6 for step 1.1, 5 for step 1.2, 4 for step 1.3 and 5 for step 1.4.
+Planted bugs: 6 for step 1.1 (an event exactly thirty days old counts as old, an event after the interview is not flagged, ids are checked within one interview only, only email addresses count as contact details, a role's interviews are not added together, a role with no notes counts as opinion only); 5 for step 1.2 (the share is ignored, hours are rounded down, hours are rounded with round(), which rounds a half to even, fields are in the order first typed, documented steps nobody does are missed); 4 for step 1.3 (a currency code inside a word counts, missing cancellation terms are also prose, ties are sorted by name, the clean count is worked out from the trap counts); 9 for step 1.4 (a citation repeated in a line is kept twice, a real problem resting on opinions passes, a repeat of the request is compared as written, the owner is matched in any case, one observed event anywhere covers every real problem line, the workflow need not cite the workflow map, the data need not cite the sample, a citation that is not evidence passes, lines are numbered from zero).
 
 ### Module 2 · Scope of work
 
@@ -81,7 +81,7 @@ Module 1 ends with a brief the sponsor signs. Module 2 turns it into an agreemen
 | Step | Folder | Title | The learner builds |
 |---|---|---|---|
 | 2.1 | `20` | In scope, out of scope, assumptions | `scope-of-work.md` with fixed sections; each in-scope item traces to the brief's real problem; explicit exclusions (the extractor proposes catalogue rows and never writes to the booking system by itself); assumptions each with an owner who confirms it |
-| 2.2 | `22` | Risks, data protection and who approves | A risk register (likelihood, impact, owner, mitigation; every high risk owned and mitigated) and a data map: what personal data the contracts hold (supplier contacts), where each copy goes (a model provider among them), and the screening questions the data protection officer answers. Keeping data in a region is course 7's (planned) |
+| 2.2 | `22` | Risks, data protection and who approves | A risk register (likelihood, impact, owner, mitigation; every high risk owned and mitigated) and a data map: what personal data the contracts hold (supplier contacts), where each copy goes (a model provider among them), and the screening questions the data protection officer answers. Keeping data in a region is [course 7](https://github.com/IcodeNet/icode-course-fde-ship)'s |
 | 2.3 | `24` | Milestones, acceptance and change control | Milestones as thin slices, each accepted by draft criteria named here, which step 3.2 turns into the signed specification; estimates as ranges; `apply_change`, which turns a change request into a new version of the scope with a reason and a fresh sign-off |
 | 2.4 | `29` | Recap: what we learned | |
 
@@ -93,7 +93,7 @@ Module 2 agrees what is built. Module 3 agrees, before any code, how everyone wi
 |---|---|---|---|
 | 3.1 | `30` | From "accurate" to criteria you can measure | Criteria from the discovery notes, each citing the note it answers: field-level exact match, a gap flagged and never guessed, the rate per room, and critical fields (release period, cancellation terms) |
 | 3.2 | `32` | The golden set and the specification the customer signs | `eval-spec.json`: 30 invented contracts with agreed readings, every trap from the bad-day profile covered, critical cases marked, a pass mark, and the contracts lead's sign-off with date and version. A validator checks coverage of every criterion and trap, unique ids, and the sign-off role. Golden sets and metrics are taught in AI Agents and Evals; this step is the specification as a contract |
-| 3.3 | `34` | The scorer the build is judged by | A scorer that reads the signed specification: field scores, critical cases that block whatever the average, a report the contracts lead can read, and a rule that a changed specification needs a new sign-off. Regression gates in CI are course 5's (planned); this step wires the customer's specification to one |
+| 3.3 | `34` | The scorer the build is judged by | A scorer that reads the signed specification: field scores, critical cases that block whatever the average, a report the contracts lead can read, and a rule that a changed specification needs a new sign-off. Regression gates in CI are [course 5](https://github.com/IcodeNet/icode-course-fde-evals)'s; this step wires the customer's specification to one |
 | 3.4 | `39` | Recap: what we learned | |
 
 ### Module 4 · The thin build: the supplier contract and rate extractor
@@ -104,8 +104,8 @@ Module 3 leaves a signed specification and nothing that passes it. Module 4 buil
 |---|---|---|---|
 | 4.1 | `40` | The extractor's contract | `ContractTerms` with every value optional and flagged when unknown, `Decimal` money, the rate basis (per person or per room) kept as read; the shape the catalogue takes. Uses course 1 Module 2 and course 2 Module 2 as they are |
 | 4.2 | `42` | Extraction on recorded replies | Structured output through course 2's provider-neutral interface, tested on recorded replies; one repair at most; a refusal or a cut-off reply goes to a person. Ollama to try it for free; a paid key optional (**paid-optional**) |
-| 4.3 | `44` | Rules in code, and a person for the rest | Checks the model may not decide: season order, a rate per person converted to per room only when the occupancy is stated, a release period shorter than the season, a currency on the supplier's list; a review queue, so nothing enters the catalogue without a person's approval. Human approval for agents is course 3's (planned) |
-| 4.4 | `46` | Into the catalogue | Catalogue rows for the itinerary builder, loaded idempotently (a contract loaded twice changes nothing), with a diff the contracts team reviews. Uses course 1 Module 6's store; pipelines at scale are course 6's (planned) |
+| 4.3 | `44` | Rules in code, and a person for the rest | Checks the model may not decide: season order, a rate per person converted to per room only when the occupancy is stated, a release period shorter than the season, a currency on the supplier's list; a review queue, so nothing enters the catalogue without a person's approval. Human approval for agents is [course 3](https://github.com/IcodeNet/icode-course-fde-agents)'s |
+| 4.4 | `46` | Into the catalogue | Catalogue rows for the itinerary builder, loaded idempotently (a contract loaded twice changes nothing), with a diff the contracts team reviews. Uses course 1 Module 6's store; pipelines at scale are [course 6](https://github.com/IcodeNet/icode-course-fde-data)'s |
 | 4.5 | `48` | The gate on every change | The signed specification scores the build; `gate-report.json` records the score, the critical cases and the specification's version, and the contracts lead accepts the build on it |
 | 4.6 | `49` | Recap: what we learned | |
 
@@ -116,13 +116,13 @@ Module 4 leaves a build that passes. Module 5 wins the decision to roll it out, 
 | Step | Folder | Title | The learner builds |
 |---|---|---|---|
 | 5.1 | `50` | The demo script | `demo-script.md`, checked: it opens with the agreed outcome and the gate score, runs a live case the customer chooses, shows one failure on purpose and what the system does with it, and ends with the adoption measure and one decision asked for |
-| 5.2 | `52` | The adoption funnel from the usage log | From an invented usage log: intended users, tried, came back in a second week, relied on it (rows accepted unchanged); the biggest drop named; time saved against the discovery baseline. Production monitoring is course 5's (planned); this step reads the log the build writes |
+| 5.2 | `52` | The adoption funnel from the usage log | From an invented usage log: intended users, tried, came back in a second week, relied on it (rows accepted unchanged); the biggest drop named; time saved against the discovery baseline. Production monitoring is [course 5](https://github.com/IcodeNet/icode-course-fde-evals)'s; this step reads the log the build writes |
 | 5.3 | `54` | The one-page executive summary | A summary built from the gate report and the funnel: the outcome, today's score, the failure and how it is handled, the funnel, and the decision needed; every number with its source, and nothing longer than a page |
 | 5.4 | `59` | Recap: what we learned | |
 
 ### Module 6 · Handover
 
-Module 5 wins the roll-out. Module 6 makes the engagement end well: the customer's team runs the system without the engineer. Reuses edition 10's ideas. Course 1's capstone writes a handover note, and course 7 (planned) hands over a deployed service; this module hands over the engagement: owners, acceptance and the shadow week.
+Module 5 wins the roll-out. Module 6 makes the engagement end well: the customer's team runs the system without the engineer. Reuses edition 10's ideas. Course 1's capstone writes a handover note, and [course 7](https://github.com/IcodeNet/icode-course-fde-ship) hands over a deployed service; this module hands over the engagement: owners, acceptance and the shadow week.
 
 | Step | Folder | Title | The learner builds |
 |---|---|---|---|
@@ -164,7 +164,7 @@ It is the last course on the track, so it points back: to the portfolio, where t
 
 ## What's new here
 
-Each lesson builds on an existing lesson or course, or is new. Planned courses are named by the part they cover.
+Each lesson builds on an existing lesson or course, or is new. Courses 3 to 7 are named by the part they cover.
 
 | Lesson | Builds on | New here |
 |---|---|---|
@@ -172,24 +172,24 @@ Each lesson builds on an existing lesson or course, or is new. Planned courses a
 | 0.2 Two scores for one prototype | Course 1 Module 2 (Pydantic); course 2 step 6.2 (`Decimal`) | The stated and the real problem measured on the same output |
 | 1.1 Interview notes as evidence | Edition 2 (the five questions) | New |
 | 1.2 The workflow as it really happens | Edition 2 (the workflow layer) | New |
-| 1.3 The data on a bad day | [Classic ML and text analysis](https://github.com/IcodeNet/icode-course-ml-text) (data handling); course 6, data handling (planned) | Profiling for discovery only |
+| 1.3 The data on a bad day | [Classic ML and text analysis](https://github.com/IcodeNet/icode-course-ml-text) (data handling); [course 6](https://github.com/IcodeNet/icode-course-fde-data), data handling | Profiling for discovery only |
 | 1.4 The discovery brief | Edition 2 (the brief's fields) | The brief checked against its evidence |
 | 2.1 In scope, out of scope, assumptions | none | New |
-| 2.2 Risks, data protection and who approves | Course 7, data residency and security (planned) | The engagement's risk register and data map |
+| 2.2 Risks, data protection and who approves | [Course 7](https://github.com/IcodeNet/icode-course-fde-ship), data residency and security | The engagement's risk register and data map |
 | 2.3 Milestones, acceptance and change control | none | New |
 | 3.1 Criteria you can measure | Edition 3; AI Agents and Evals (metrics) | Criteria traced to discovery notes |
 | 3.2 The golden set and the signed specification | AI Agents and Evals (golden sets) | The specification as the contract: coverage, critical cases, sign-off |
-| 3.3 The scorer the build is judged by | Course 5, regression gates (planned) | A changed specification needs a new sign-off |
+| 3.3 The scorer the build is judged by | [Course 5](https://github.com/IcodeNet/icode-course-fde-evals), regression gates | A changed specification needs a new sign-off |
 | 4.1 The extractor's contract | Course 1 Module 2; course 2 Module 2 | The contract terms model |
 | 4.2 Extraction on recorded replies | Course 2 Modules 1, 2 and 7 | Applied to supplier contracts |
-| 4.3 Rules in code, a person for the rest | Course 2 step 2.4; [LangChain and LangGraph](https://github.com/IcodeNet/langchain-langgraph-course) (human approval lesson); course 3, human approval (planned) | The travel rules and the review queue |
-| 4.4 Into the catalogue | Course 1 Module 6; course 6, pipelines (planned) | Idempotent load and the review diff |
-| 4.5 The gate on every change | Course 5, regression gates (planned); step 3.3 | The gate report as the build's acceptance |
+| 4.3 Rules in code, a person for the rest | Course 2 step 2.4; [LangChain and LangGraph](https://github.com/IcodeNet/langchain-langgraph-course) (human approval lesson); [course 3](https://github.com/IcodeNet/icode-course-fde-agents), human approval | The travel rules and the review queue |
+| 4.4 Into the catalogue | Course 1 Module 6; [course 6](https://github.com/IcodeNet/icode-course-fde-data), pipelines | Idempotent load and the review diff |
+| 4.5 The gate on every change | [Course 5](https://github.com/IcodeNet/icode-course-fde-evals), regression gates; step 3.3 | The gate report as the build's acceptance |
 | 5.1 The demo script | Edition 9 | The script checked |
-| 5.2 The adoption funnel | Edition 9; LangChain and LangGraph lesson 14 (observability); [Langfuse 101](https://github.com/IcodeNet/langfuse-101); course 5, monitoring (planned) | The funnel and time saved against the baseline |
+| 5.2 The adoption funnel | Edition 9; LangChain and LangGraph lesson 14 (observability); [Langfuse 101](https://github.com/IcodeNet/langfuse-101); [course 5](https://github.com/IcodeNet/icode-course-fde-evals), monitoring | The funnel and time saved against the baseline |
 | 5.3 The executive summary | Edition 9 | Generated from the evidence |
-| 6.1 The handover pack | Edition 10; course 1 Module 6 (handover note); course 7, handover (planned) | The engagement's handover and its acceptance |
-| 6.2 A runbook entry for every alert | LangChain and LangGraph lesson 14 (observability); Langfuse 101; course 5, monitoring (planned) | Alerts read from code |
+| 6.1 The handover pack | Edition 10; course 1 Module 6 (handover note); [course 7](https://github.com/IcodeNet/icode-course-fde-ship), handover | The engagement's handover and its acceptance |
+| 6.2 A runbook entry for every alert | LangChain and LangGraph lesson 14 (observability); Langfuse 101; [course 5](https://github.com/IcodeNet/icode-course-fde-evals), monitoring | Alerts read from code |
 | 6.3 Decision records and the shadow week | Edition 10 | New |
 | 7.1 From one engagement to a pattern | Edition 10 | New |
 | 7.2 A starter kit | none | New |

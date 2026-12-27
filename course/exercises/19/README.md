@@ -22,7 +22,7 @@ There is no hands-on in this step. `notes.md` is yours to fill in.
 
 - **The problem.** Six contracts show that traps exist; they do not show how common each is.
 - **Our approach.** A sample of 40 contracts, six traps found with simple patterns, and a report in whole percentages: 28% with no release period, and only 38% with no trap at all.
-- **On a real engagement?** Yes, with access agreed first: the data protection officer and the data's owner say what may be read, and where. Larger datasets need real data tooling, which course 6 (planned) covers. The profile's job stays the same: to size the problem before anyone promises a system.
+- **On a real engagement?** Yes, with access agreed first: the data protection officer and the data's owner say what may be read, and where. Larger datasets need real data tooling, which [course 6](https://github.com/IcodeNet/icode-course-fde-data) covers. The profile's job stays the same: to size the problem before anyone promises a system.
 
 ### 1.4 · The discovery brief
 
@@ -74,4 +74,4 @@ explanation: >-
 - [Python: re](https://docs.python.org/3/library/re.html), the regular expressions behind the data profile
 - [Python: decimal](https://docs.python.org/3/library/decimal.html), `quantize` and rounding modes, as used for the baseline
 
-**Next:** Module 2, the scope of work (planned; see `docs/course-plan.md`): what is built, what is not, what could go wrong, and how the result is accepted.
+**Next:** Module 2, the scope of work, coming soon: what is built, what is not, what could go wrong, and how the result is accepted.

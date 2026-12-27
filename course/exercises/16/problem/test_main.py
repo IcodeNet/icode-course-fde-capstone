@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from main import SECTIONS, brief_problems, cited_ids, load_interviews
+from main import SECTIONS, brief_problems, cited_ids, load_interviews, sections
 
 NOTES = load_interviews()
 GOOD = """# Discovery brief
@@ -99,19 +99,36 @@ def test_the_stated_problem_cites_its_evidence_too():
 def test_a_real_problem_resting_on_opinions_is_named():
     # N5 is the contracts lead's opinion, N1 the sponsor's: neither is an observed event.
     assert brief_problems(brief(Real_problem="- Release periods cost money [N5, N1]."), NOTES) == [
-        "Real problem: cites no observed event"
+        "Real problem, line 1: cites no observed event"
     ]
 
 
 def test_a_real_problem_resting_on_data_alone_is_named():
     assert brief_problems(brief(Real_problem="- Release periods are missing [sample]."), NOTES) == [
-        "Real problem: cites no observed event"
+        "Real problem, line 1: cites no observed event"
     ]
+
+
+def test_every_real_problem_line_cites_an_observed_event():
+    text = brief(Real_problem="- Release periods are typed by hand [N4].\n- Cancellation terms cost money [N5].")
+    assert brief_problems(text, NOTES) == ["Real problem, line 2: cites no observed event"]
+
+
+def test_the_workflow_cites_the_workflow_map():
+    assert brief_problems(brief(Workflow="- 11.7 hours a week [N15]."), NOTES) == ["Workflow: cites no workflow map"]
+
+
+def test_the_data_cites_the_sample():
+    assert brief_problems(brief(Data="- Contracts arrive as PDFs [N14]."), NOTES) == ["Data: cites no sample"]
 
 
 def test_a_real_problem_that_repeats_the_request_is_named():
     text = brief(Real_problem="- load the  rates from the contracts [N4].")
     assert brief_problems(text, NOTES) == ["Real problem: the same as the stated problem"]
+
+
+def test_the_owner_may_be_a_bullet():
+    assert brief_problems(brief(Owner="- contracts lead"), NOTES) == []
 
 
 @pytest.mark.parametrize("owner", ["the contracts lead", "contracts lead\nIT lead", "Contracts Lead", "finance"])
@@ -123,8 +140,9 @@ def test_problems_follow_the_sections_then_the_lines():
     text = brief(Real_problem="- Costly [N5].\n- Slow.", Stated_problem="- Rates.", Owner="nobody")
     assert brief_problems(text, NOTES) == [
         "Stated problem, line 1: cites no evidence",
+        "Real problem, line 1: cites no observed event",
         "Real problem, line 2: cites no evidence",
-        "Real problem: cites no observed event",
+        "Real problem, line 2: cites no observed event",
         "Owner: name one role from the stakeholder map",
     ]
 
@@ -137,9 +155,18 @@ def test_your_brief_has_no_problems():
     assert brief_problems(yours, NOTES) == []
 
 
+def yours() -> dict[str, list[str]]:
+    return sections((Path(__file__).parent / "discovery-brief.md").read_text(encoding="utf-8"))
+
+
 def test_your_brief_names_the_real_problem_in_more_than_one_line_of_evidence():
-    yours = (Path(__file__).parent / "discovery-brief.md").read_text(encoding="utf-8")
-    real = [line for line in yours.split("## Real problem", 1)[-1].split("\n## ", 1)[0].splitlines() if line.strip()]
+    real = yours().get("Real problem", [])
     events = {note.id for interview in NOTES for note in interview.notes if note.kind == "event"}
     cited = {name for line in real for name in cited_ids(line)}
     assert len(cited & events) >= 2, "cite at least two observed events in the real problem"
+
+
+def test_your_brief_gives_the_baseline_and_the_clean_share():
+    found = yours()
+    assert "11.7" in " ".join(found.get("Workflow", [])), "give step 1.2's baseline of 11.7 hours a week in Workflow"
+    assert "38%" in " ".join(found.get("Data", [])), "give step 1.3's share of contracts with no trap, 38%, in Data"

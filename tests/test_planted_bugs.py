@@ -224,8 +224,8 @@ PLANTED = [
     (
         "16",
         "a real problem resting on opinions passes",
-        'notes[name].kind == "event" for name in cited',
-        'notes[name].kind in ("event", "opinion") for name in cited',
+        'notes[name].kind == "event" for name in ids)',
+        'notes[name].kind in ("event", "opinion") for name in ids)',
     ),
     (
         "16",
@@ -236,8 +236,32 @@ PLANTED = [
     (
         "16",
         "the owner is matched in any case",
-        "if len(lines) != 1 or lines[0] not in STAKEHOLDERS:",
-        "if len(lines) != 1 or lines[0].lower() not in STAKEHOLDERS:",
+        'if len(lines) != 1 or lines[0].removeprefix("- ").strip() not in STAKEHOLDERS:',
+        'if len(lines) != 1 or lines[0].removeprefix("- ").strip().lower() not in STAKEHOLDERS:',
+    ),
+    (
+        "16",
+        "one observed event anywhere covers every real problem line",
+        'not any(name in notes and notes[name].kind == "event" for name in ids)',
+        'not any(n in notes and notes[n].kind == "event" for x in lines for n in cited_ids(x))',
+    ),
+    (
+        "16",
+        "the workflow need not cite the workflow map",
+        'if section == "Workflow" and "workflow" not in cited:',
+        "if False:",
+    ),
+    (
+        "16",
+        "the data need not cite the sample",
+        'if section == "Data" and "sample" not in cited:',
+        "if False:",
+    ),
+    (
+        "16",
+        "a citation that is not evidence passes",
+        "                if name not in evidence:",
+        "                if False:",
     ),
     (
         "16",

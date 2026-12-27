@@ -1,7 +1,7 @@
 """Step 1.2: the workflow as it really happens.
 
 `workflow.json` holds the contracts team's work on one supplier contract, step by step, as observed in week one: who
-does it, with which tool, how long it takes, how often it happens, which fields are typed by hand, and the step of the
+does it, in which tool, the minutes each time, how often it happens, which fields are typed by hand, and the step of the
 process document it matches, if any. This step turns it into the numbers and gaps a discovery brief needs. Run it with
 `python main.py`.
 """
@@ -85,7 +85,7 @@ def load(path: Path = HERE / "workflow.json") -> Workflow:
 
 if __name__ == "__main__":
     workflow = load()
-    print(f"{minutes_per_contract(workflow.steps)} minutes per contract")
+    print(f"{minutes_per_contract(workflow.steps).quantize(Decimal('0.1'))} minutes per contract")
     print(f"{hours_per_week(workflow.steps, workflow.contracts_per_week)} hours a week")
     for field, ids in typed_by_hand(workflow.steps).items():
         print(f"{field}: typed by hand in {', '.join(ids)}")

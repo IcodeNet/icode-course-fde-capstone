@@ -10,20 +10,20 @@ Steps 1.1 to 1.3 each leave a piece of the map: checked notes, a workflow with a
 
 | Section | What it says | At acme-travel |
 |---|---|---|
-| Stated problem | The request, in the customer's words | "Load the rates from the supplier contracts" (N1) |
+| Stated problem | The request, in the customer's words | "An AI could load the rates from the supplier contracts" (N1) |
 | Real problem | What discovery found is costing time or money | Release periods and cancellation terms typed by hand, where the costly mistakes are; per-person rates typed as room rates (N3 to N6) |
 | Workflow | The work as observed, with the baseline | 23.3 minutes a contract, 11.7 hours a week, the release period typed twice, four workarounds (step 1.2) |
 | Data | Where the data is, who owns it, and its bad day | PDFs in the contracts mailbox, about 30 a week; the sample's shares (step 1.3) |
-| Constraints | What limits any solution | Supplier contacts' personal data in every contract; no contract text outside the UK or the EU without an agreement (N17, N18) |
-| Owner | The one role at the customer who owns the result after the engagement | the contracts lead |
+| Constraints | What limits any solution | Supplier contacts' personal data in every contract; no contract text outside the UK or the EU without a data processing agreement (the contract a data protection law requires before another company handles personal data for you) (N17, N18) |
+| Owner | The role that owns the business result and accepts it; the service owner who runs the system after handover is a separate role (step 0.1) | the contracts lead |
 
-**Every line cites its evidence.** A line ends with the ids it rests on in square brackets: note ids from step 1.1, `workflow` for step 1.2's map, or `sample` for step 1.3's profile. The sponsor can then ask "where does 11.7 hours come from?" and get an answer in seconds. A line with no evidence is an opinion of the engineer's, and the brief holds none.
+**Every line cites its evidence.** A line ends with the ids it rests on in square brackets: note ids from step 1.1, `workflow` for step 1.2's map, or `sample` for step 1.3's profile. The sponsor can then ask "where does 11.7 hours come from?" and get an answer in seconds. A line with no evidence is an opinion of the engineer's, and the brief holds none. The workflow section cites the workflow map at least once, and the data section the sample, so the numbers of steps 1.2 and 1.3 are on the page.
 
-**The real problem rests on events.** The stated problem may rest on an opinion: it usually does, and that is fine, because it is the request. The real problem must cite at least one observed event, or it is only the engineer's opinion set against the sponsor's. It must also differ from the stated problem. Sometimes discovery confirms the request, and then the brief says so in its own words with the events behind it. A real problem that repeats the request word for word has not been looked for.
+**The real problem rests on events.** The stated problem may rest on an opinion: it usually does, and that is fine, because it is the request. Every line of the real problem must cite at least one observed event, or that line is only the engineer's opinion set against the sponsor's. It must also differ from the stated problem. Sometimes discovery confirms the request, and then the brief says so in its own words with the events behind it. A real problem that repeats the request word for word has not been looked for.
 
-**One owner.** The owner is a single role from the stakeholder map: the person the customer holds responsible for the result, who the engineer's work is handed to in Module 6. A brief with two owners, or "the team", has none.
+**One owner.** The owner is a single role from the stakeholder map: the role that owns the business result and accepts it. A brief with two owners, or "the team", has none.
 
-**What the code checks, and what it cannot.** `brief_problems` checks the form: six sections, all filled, every line citing evidence that exists, the real problem resting on an event and differing from the request, one owner from the map. It cannot tell whether the real problem is the *right* one, or whether the sponsor will accept it. That judgement is yours, and the conversation in which the sponsor signs the brief is where it is tested. A useful habit: read your real problem aloud to someone who was not in the interviews, and ask whether the evidence lines convince them.
+**What the code checks, and what it cannot.** `brief_problems` checks the form: six sections, all filled, every line citing evidence that exists, the workflow map and the sample cited, every line of the real problem resting on an event, the real problem differing from the request, one owner from the map. It cannot tell whether the real problem is the *right* one, or whether the sponsor will accept it. That judgement is yours, and the conversation in which the sponsor signs the brief is where it is tested. A useful habit: read your real problem aloud to someone who was not in the interviews, and ask whether the evidence lines convince them.
 
 ## Check questions
 
@@ -58,10 +58,10 @@ id: one-owner
 prompt: Why must the brief name exactly one owner, as a role?
 options:
   - Because the template has one line for it
-  - Because a result owned by two people, or by "the team", is owned by nobody, and the handover in Module 6 needs one person to hand to
-answer: Because a result owned by two people, or by "the team", is owned by nobody, and the handover in Module 6 needs one person to hand to
+  - Because a result owned by two people, or by "the team", is owned by nobody, and Module 2's acceptance needs one role to agree the result
+answer: Because a result owned by two people, or by "the team", is owned by nobody, and Module 2's acceptance needs one role to agree the result
 explanation: >-
-  The owner accepts the result and runs it after the engagement. Several people can help; one role is answerable.
+  The owner accepts the business result. Running the system after handover is the service owner's job, a separate role. Several people can help; one role is answerable.
 ```
 
 ```question
@@ -81,7 +81,7 @@ explanation: >-
 `main.py` holds `STAKEHOLDERS`, `SECTIONS`, `OTHER_EVIDENCE`, the notes' reader from step 1.1, `sections` (which splits a brief at its `## ` headings), `words` and `load_interviews`. `interviews.md` is the notes after step 1.1's checks. This step has two parts, and the tests check both:
 
 1. **The code.** Write `cited_ids(line)`, the ids a line cites, and `brief_problems(text, interviews)`, every problem with a brief, in the order and wording of the docstring.
-2. **The brief.** Write `discovery-brief.md` for acme-travel. The starter has the six headings and nothing under them. Write each line as a bullet that ends with its evidence, such as `[N4, N5]` or `[workflow]`, and the owner as one role on a line of its own. Use step 1.2's and step 1.3's numbers. The last two tests check your brief: no problems, and a real problem citing at least two observed events.
+2. **The brief.** Write `discovery-brief.md` for acme-travel. The starter has the six headings and nothing under them. Write each line as a bullet that ends with its evidence, such as `[N4, N5]` or `[workflow]`, and the owner as one role on a line of its own. Use step 1.2's and step 1.3's numbers. The last three tests check your brief: no problems, a real problem citing at least two observed events, and step 1.2's baseline (11.7) in Workflow and step 1.3's share of contracts with no trap (38%) in Data.
 
 Press **Run tests**. Then run it, in a second terminal in the `course` folder:
 

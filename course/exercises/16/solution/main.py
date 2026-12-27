@@ -112,12 +112,15 @@ def brief_problems(text: str, interviews: list[Interview]) -> list[str]:
     - No citation: "<section>, line <n>: cites no evidence"
     - Each cited id that is neither a note id nor in OTHER_EVIDENCE: "<section>, line <n>: cites <id>, which is not in
       the evidence"
-    Then, for Real problem (when it has lines):
-    - No line cites an event note: "Real problem: cites no observed event"
-    - Its words (see `words`, lines joined with a space) are the stated problem's: "Real problem: the same as the stated
-      problem"
-    For Owner (when it has lines):
-    - Anything but one line that is a role from STAKEHOLDERS: "Owner: name one role from the stakeholder map"
+    - In Real problem only, after those: a line that cites no event note: "Real problem, line <n>: cites no observed
+      event"
+    Then, for the section as a whole (when it has lines):
+    - Real problem whose words (see `words`, lines joined with a space) are the stated problem's: "Real problem: the
+      same as the stated problem"
+    - Workflow that cites `workflow` on no line: "Workflow: cites no workflow map"
+    - Data that cites `sample` on no line: "Data: cites no sample"
+    - Owner that is anything but one line holding a role from STAKEHOLDERS, with or without a leading "- ": "Owner:
+      name one role from the stakeholder map"
     """
     notes = {note.id: note for interview in interviews for note in interview.notes}
     evidence = set(notes) | set(OTHER_EVIDENCE)
@@ -132,7 +135,7 @@ def brief_problems(text: str, interviews: list[Interview]) -> list[str]:
             problems.append(f"{section}: empty")
             continue
         if section == "Owner":
-            if len(lines) != 1 or lines[0] not in STAKEHOLDERS:
+            if len(lines) != 1 or lines[0].removeprefix("- ").strip() not in STAKEHOLDERS:
                 problems.append("Owner: name one role from the stakeholder map")
             continue
         for number, line in enumerate(lines, start=1):
@@ -142,10 +145,14 @@ def brief_problems(text: str, interviews: list[Interview]) -> list[str]:
             for name in ids:
                 if name not in evidence:
                     problems.append(f"{section}, line {number}: cites {name}, which is not in the evidence")
+            if section == "Real problem" and not any(name in notes and notes[name].kind == "event" for name in ids):
+                problems.append(f"Real problem, line {number}: cites no observed event")
+        cited = {name for line in lines for name in cited_ids(line)}
+        if section == "Workflow" and "workflow" not in cited:
+            problems.append("Workflow: cites no workflow map")
+        if section == "Data" and "sample" not in cited:
+            problems.append("Data: cites no sample")
         if section == "Real problem":
-            cited = [name for line in lines for name in cited_ids(line)]
-            if not any(name in notes and notes[name].kind == "event" for name in cited):
-                problems.append("Real problem: cites no observed event")
             stated = " ".join(words(line) for line in found.get("Stated problem", []))
             if " ".join(words(line) for line in lines) == stated:
                 problems.append("Real problem: the same as the stated problem")

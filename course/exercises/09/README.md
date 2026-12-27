@@ -64,4 +64,4 @@ explanation: >-
 - [Pydantic: models](https://docs.pydantic.dev/latest/concepts/models/), how `model_validate` and `model_copy` work
 - [Python: decimal](https://docs.python.org/3/library/decimal.html), why money is a `Decimal` and not a `float`
 
-**Next:** Module 1, discovery (planned; see `docs/course-plan.md`): interview notes as evidence, the workflow and the data as they really are, and a discovery brief that names the real problem.
+**Next:** Module 1, discovery: interview notes as evidence, the workflow and the data as they really are, and a discovery brief that names the real problem.

@@ -6,9 +6,9 @@ Step 1.2 maps the work: who does what, for how long, and where the release perio
 
 ## Theory
 
-**A sample, not the whole mailbox.** The IT lead counts 142 contracts in the mailbox this season (N15). `sample.json` holds 40 of them, as text: invented, and written the many ways suppliers write. Forty is enough to see how common each trap is, and few enough to read through by eye when a number looks strange. A share from a sample is an estimate: with 40 contracts, one contract more or less moves a figure by 2.5 points, so the brief gives shares in whole percentages, not decimals.
+**A sample, not the whole mailbox.** Step 1.2's shares are the team's estimates; the sample measures them, and the brief uses the measured figures. The IT lead counts 142 contracts in the mailbox this season (N15). `sample.json` holds 40 of them, as text: invented, and written the many ways suppliers write. Forty is enough to see how common each trap is, and few enough to read through by eye when a number looks strange. A share from a sample is an estimate: with 40 contracts, one contract more or less moves a figure by 2.5 points, so the brief gives shares in whole percentages, not decimals.
 
-**Six traps, found with patterns.** A data profile uses the simplest test that works, here a regular expression for each trap:
+**Six traps, found with patterns.** A data profile uses the simplest test that works, here a regular expression (a short text pattern that the code searches for) for each trap:
 
 | Trap | Found when the text | Why it matters (step 0.2) |
 |---|---|---|
@@ -23,7 +23,7 @@ Step 1.2 maps the work: who does what, for how long, and where the release perio
 
 **The report.** One line per trap that turns up, most common first, then the share with no trap at all. At acme-travel the release period is missing from 28% of the sample, and only 38% of contracts have none of the six traps. That second number is the one the sponsor needs to hear: most contracts are not the clean case a demo shows. Percentages are whole numbers with halves rounded up, so 1 of 8 is 13%.
 
-**The people behind the data.** A data profile also records who owns the data and how it can be read: the contracts arrive as PDF attachments in a shared mailbox (N14), which the IT lead runs, and they carry supplier contacts' personal details (N17). Step 1.4's brief puts these beside the numbers, and Module 2 decides what may be done with them.
+**The people behind the data.** A data profile also records who owns the data and how it can be read: the contracts arrive as PDF attachments in a shared mailbox (N14), and they carry supplier contacts' personal details (N17). Step 1.4's brief puts these beside the numbers, and Module 2 decides what may be done with them.
 
 ## Check questions
 

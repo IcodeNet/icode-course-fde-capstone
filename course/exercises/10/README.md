@@ -2,7 +2,7 @@
 
 ## Concept
 
-Module 0 ends with two honest scores for one prototype and a question it cannot answer: which fields matter, and why? Step 0.2 is handed the six fields; on a real engagement nobody hands them over. They come from discovery, and discovery starts with talking to the people who do the work.
+Module 0 ends with two honest scores for one prototype and a question it cannot answer: which fields matter, and why? [Step 0.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/02/README.md) is handed the six fields; [step 0.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/01/README.md) puts discovery first among the seven stages; on a real engagement nobody hands them over. They come from discovery, and discovery starts with talking to the people who do the work.
 
 What people say in an interview is not all the same kind of thing. "Yesterday I checked twelve contracts and two had the wrong release period" is an observation of something that happened. "The release dates are where we lose money" is a view, perhaps right, perhaps not. Both are worth writing down. Only the first is evidence that something happens, how often and at what cost. This step treats the week's notes the way a test treats code: they are checked before anything is built on them.
 
@@ -20,7 +20,7 @@ What people say in an interview is not all the same kind of thing. "Yesterday I 
 
 The words stay the speaker's own, not a summary. A later reader, or the speaker, can then check that the brief says what they said. The id lets every later document cite the note it rests on: step 1.4's brief does exactly that.
 
-**Roles, not names.** Notes name roles from the **stakeholder map**, the list of everyone discovery talks to: here the sponsor, the contracts lead, the contracts assistants, the IT lead and the data protection officer. A role tells a reader what the person's view is worth (the contracts lead knows the checking, the IT lead knows the systems), and a name adds nothing to that except personal data. For the same reason, a quote never keeps an email address or a phone number. People give them in passing, and notes travel further than anyone expects.
+**Roles, not names.** Notes name roles from the **stakeholder map**, the list of everyone discovery talks to: here the sponsor, the contracts lead, the contracts assistants (the members of the contracts team, who type the contracts), the IT lead and the data protection officer. A role tells a reader what the person's view is worth (the contracts lead knows the checking, the IT lead knows the systems), and a name adds nothing to that except personal data. For the same reason, a quote never keeps an email address or a phone number. People give them in passing, and notes travel further than anyone expects. A person's name inside a quote is for you to catch: no simple pattern finds every name.
 
 **What the notes show.** Counting each role's events and opinions shows who has *seen* the problem and who has a view about it. At acme-travel the sponsor, who asked for "the rates loaded", has given two opinions and no events. That is not a criticism: sponsors see results, not the work. It does mean the request rests on no observation yet. The next interview with the sponsor asks about the last time they saw the problem themselves, and the brief does not treat their opinion as a finding.
 

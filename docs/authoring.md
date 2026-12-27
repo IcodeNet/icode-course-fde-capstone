@@ -39,7 +39,7 @@ Every folder ID this course uses, with its learner number. Add a line when a ste
 | `16` | 1.4 | The discovery brief |
 | `19` | 1.5 | Recap: what we learned (Module 1) |
 
-The free IDs `03`–`08`, `11`, `13`, `15`, `17` and `18` leave room for a step added to Modules 0 and 1 later. [The course plan](course-plan.md) gives the planned IDs of Modules 2 to 8; they are reserved here as each module is written.
+The free IDs `03`–`08`, `11`, `13`, `15`, `17` and `18` leave room for a step added to Modules 0 and 1 later. [The course plan](course-plan.md) gives the IDs of Modules 2 to 8, coming soon; they are reserved here as each module is written.
 
 ## Plan the course
 

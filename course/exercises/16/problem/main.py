@@ -106,12 +106,15 @@ def brief_problems(text: str, interviews: list[Interview]) -> list[str]:
     - No citation: "<section>, line <n>: cites no evidence"
     - Each cited id that is neither a note id nor in OTHER_EVIDENCE: "<section>, line <n>: cites <id>, which is not in
       the evidence"
-    Then, for Real problem (when it has lines):
-    - No line cites an event note: "Real problem: cites no observed event"
-    - Its words (see `words`, lines joined with a space) are the stated problem's: "Real problem: the same as the stated
-      problem"
-    For Owner (when it has lines):
-    - Anything but one line that is a role from STAKEHOLDERS: "Owner: name one role from the stakeholder map"
+    - In Real problem only, after those: a line that cites no event note: "Real problem, line <n>: cites no observed
+      event"
+    Then, for the section as a whole (when it has lines):
+    - Real problem whose words (see `words`, lines joined with a space) are the stated problem's: "Real problem: the
+      same as the stated problem"
+    - Workflow that cites `workflow` on no line: "Workflow: cites no workflow map"
+    - Data that cites `sample` on no line: "Data: cites no sample"
+    - Owner that is anything but one line holding a role from STAKEHOLDERS, with or without a leading "- ": "Owner:
+      name one role from the stakeholder map"
     """
     raise NotImplementedError("Not implemented: brief_problems")
 

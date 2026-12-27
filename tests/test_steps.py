@@ -187,6 +187,24 @@ def test_a_step_that_names_a_provider_credential_says_it_can_cost_money():
                 assert kind == "paid-optional", f"{step}: {path.relative_to(EXERCISES / step)}"
 
 
+@pytest.mark.parametrize(
+    ("step", "name"), [(step, name) for step, names in LEARNER_DOCUMENTS.items() for name in names]
+)
+def test_a_learner_documents_starter_holds_only_its_title_and_the_solutions_headings(step, name):
+    starter = [
+        line for line in (EXERCISES / step / "problem" / name).read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
+    solution = (EXERCISES / step / "solution" / name).read_text(encoding="utf-8").splitlines()
+    assert starter and starter[0].startswith("# "), f"{step}: {name} starts with its title"
+    assert all(line.startswith("## ") for line in starter[1:]), f"{step}: {name}'s starter holds only headings"
+    assert starter[0] == solution[0], f"{step}: {name} has the same title in both"
+    assert starter[1:] == [line for line in solution if line.startswith("## ")], f"{step}: {name} has the same headings"
+
+
+def test_learner_documents_are_the_narrow_exception():
+    assert LEARNER_DOCUMENTS == {"16": {"discovery-brief.md"}}
+
+
 def given_json(step):
     return [path for path in sorted((EXERCISES / step / "problem").glob("*.json"))]
 
