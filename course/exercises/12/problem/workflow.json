@@ -1,0 +1,23 @@
+{
+  "_about": "Invented workflow of acme-travel's contracts team, a synthetic tour operator, as observed in week one. Each step cites the interview notes it comes from (step 1.1). Minutes are per contract; share is the fraction of contracts the step happens for.",
+  "customer": "acme-travel",
+  "contracts_per_week": 30,
+  "contracts_per_week_cites": ["N15"],
+  "documented": [
+    "Save the contract",
+    "Enter the contract in the catalogue",
+    "A second person checks every cancellation term",
+    "Lead checks a sample",
+    "Nightly export to the booking system"
+  ],
+  "steps": [
+    {"id": "S1", "who": "contracts assistant", "tool": "contracts mailbox", "action": "Open the contract email and save the PDF", "minutes": "2", "share": "1", "typed": [], "documented_as": "Save the contract", "cites": ["N7"]},
+    {"id": "S2", "who": "contracts assistant", "tool": "catalogue spreadsheet", "action": "Type the six fields into the catalogue", "minutes": "15", "share": "1", "typed": ["nightly_rate", "currency", "season_start", "season_end", "release_days", "cancellation"], "documented_as": "Enter the contract in the catalogue", "cites": ["N7", "N8"]},
+    {"id": "S3", "who": "contracts assistant", "tool": "supplier's website", "action": "Check a numeric date against the supplier's website", "minutes": "3", "share": "0.4", "typed": [], "documented_as": null, "cites": ["N10"]},
+    {"id": "S4", "who": "contracts assistant", "tool": "email", "action": "Ask the supplier for a missing release period, and wait", "minutes": "4", "share": "0.25", "typed": [], "documented_as": null, "cites": ["N9"]},
+    {"id": "S5", "who": "contracts assistant", "tool": "allocation tracker", "action": "Type the release period again", "minutes": "2", "share": "1", "typed": ["release_days"], "documented_as": null, "cites": ["N7", "N12"]},
+    {"id": "S6", "who": "contracts assistant", "tool": "catalogue spreadsheet", "action": "Read a per-person rate a second time", "minutes": "2", "share": "0.3", "typed": [], "documented_as": null, "cites": ["N6"]},
+    {"id": "S7", "who": "contracts lead", "tool": "catalogue spreadsheet", "action": "Check a sample of typed contracts", "minutes": "3", "share": "0.5", "typed": [], "documented_as": "Lead checks a sample", "cites": ["N3"]},
+    {"id": "S8", "who": "IT lead", "tool": "nightly export", "action": "Send the catalogue to the booking system", "minutes": "0", "share": "1", "typed": [], "documented_as": "Nightly export to the booking system", "cites": ["N14"]}
+  ]
+}

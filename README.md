@@ -19,7 +19,11 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 0.1 | Start here | The goal, the main terms and the path; the seven stages of an engagement, each with one document and the role that signs it off | A check of where an engagement stands: the stages done, the next action, and the work that has run ahead of an open stage | Written |
 | 0.2 | Two scores for one prototype | A prototype built from the sponsor's sentence scores 100% on the request and 17% on what the contracts team needs | Both scores, and a finding in plain words for every wrong, missing or guessed value | Written |
 | 0.3 | Recap | What Module 0 solved | | Written |
-| 1 | Discovery: the stated problem and the real one | Interview notes as evidence, the workflow and the data as they really are | A discovery brief whose every claim cites a note, checked by tests | Planned |
+| 1.1 | Interview notes as evidence | Ask about the last time it happened; events kept apart from opinions; roles, not names | Checks on the week's notes, and each role's events against its opinions | Written |
+| 1.2 | The workflow as it really happens | The work on one contract, step by step, with minutes and shares | A baseline of hours a week, every field typed by hand, and the gaps against the process document | Written |
+| 1.3 | The data on a bad day | How often each trap turns up in a sample of real contracts | A profile of 40 contracts and a report in whole percentages | Written |
+| 1.4 | The discovery brief | One page for the sponsor: the stated and the real problem, with every line citing its evidence | The checks on a brief, and acme-travel's discovery brief | Written |
+| 1.5 | Recap | What Module 1 solved | | Written |
 | 2 | Scope of work | In and out of scope, assumptions, risks and data protection, acceptance and change control | A scope of work and a risk register, checked by tests | Planned |
 | 3 | Success criteria as evals | Criteria you can measure, from the discovery notes; a golden set with traps; a pass mark and critical cases the customer signs | An eval specification the contracts lead signs, and the scorer that reads it | Planned |
 | 4 | The thin build | The extractor on the earlier courses' parts: structured output on recorded replies, rules in code, a person for the rest | The supplier contract and rate extractor, gated by the signed specification | Planned |

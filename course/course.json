@@ -46,6 +46,47 @@
           ]
         }
       ]
+    },
+    {
+      "id": "module-01-discovery",
+      "title": "Module 1 · Discovery: the stated problem and the real one",
+      "exercises": [
+        {
+          "id": "interview-notes",
+          "title": "Interview notes as evidence",
+          "steps": [
+            "10"
+          ]
+        },
+        {
+          "id": "workflow",
+          "title": "The workflow as it really happens",
+          "steps": [
+            "12"
+          ]
+        },
+        {
+          "id": "bad-day-data",
+          "title": "The data on a bad day",
+          "steps": [
+            "14"
+          ]
+        },
+        {
+          "id": "discovery-brief",
+          "title": "The discovery brief",
+          "steps": [
+            "16"
+          ]
+        },
+        {
+          "id": "module-01-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "19"
+          ]
+        }
+      ]
     }
   ]
 }

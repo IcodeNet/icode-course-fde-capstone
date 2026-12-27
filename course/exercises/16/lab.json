@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The discovery brief",
+  "description": "Write acme-travel's one-page discovery brief (stated problem, real problem, workflow, data, constraints, owner) from the checked notes, the workflow map and the data profile, with code that checks every section is filled, every line cites evidence that exists, and the real problem rests on observed events.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement cited_ids and brief_problems in main.py, then write discovery-brief.md and run the tests."
+}

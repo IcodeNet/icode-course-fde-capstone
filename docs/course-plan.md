@@ -1,6 +1,6 @@
 # Course plan: The field engagement (capstone)
 
-Course 8, the last, of the forward deployed AI engineer track, in [Icode Workshop](https://github.com/IcodeNet/Icode-workshop). It follows the shape of the worked examples in [AGENTS.md](../AGENTS.md#plan-a-course-from-these-examples) and the plans of [course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/docs/course-plan.md) and [course 2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md). Module 0 is written; Modules 1 to 8 follow this plan, one reviewed pull request per module.
+Course 8, the last, of the forward deployed AI engineer track, in [Icode Workshop](https://github.com/IcodeNet/Icode-workshop). It follows the shape of the worked examples in [AGENTS.md](../AGENTS.md#plan-a-course-from-these-examples) and the plans of [course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/docs/course-plan.md) and [course 2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md). Modules 0 and 1 are written; Modules 2 to 8 follow this plan, one reviewed pull request per module.
 
 Every example follows acme-travel, an invented tour operator that sells holidays on Rhodes, and its invented suppliers (Acme Harbour Hotel, Acme Olive Grove Suites and others). Every person, contract, price, note and message is made up. The roles at acme-travel are the sponsor (the head of operations, who pays and decides), the contracts lead (who leads the contracts team, the system's users), the contracts team, the IT lead (the service owner after handover) and the data protection officer. The practice lead works at the engineer's own firm.
 
@@ -60,17 +60,19 @@ Folder IDs follow the template's rule: Module M owns `M0`–`M9`, its recap is `
 
 Planted bugs: 7 for step 0.1 (any role's sign-off counts, counting past a gap, an existing artefact counts as done, the wrong signer not named, other roles not sorted, the open stage warned about, one warning per artefact) and 10 for step 0.2 (a wrong rate fails the request, an output for another contract counts, a guess passes, an unflagged gap passes, a flagged empty stated field passes, a flagged right value passes, money compared as text, a missing output skipped, findings sorted by id, the needed score counting any output).
 
-### Module 1 · Discovery: the stated problem and the real one
+### Module 1 · Discovery: the stated problem and the real one (written)
 
-Module 0 leaves open where the six fields and the real problem come from. Module 1 finds them, the way edition 2 of the Forward Deployed newsletter describes, hands-on.
+Module 0 leaves open where the six fields and the real problem come from. Module 1 finds them hands-on, with the ideas of edition 2 of the Forward Deployed newsletter (stated and real problem, the last real event, the brief's six fields) in its own words.
 
 | Step | Folder | Title | The learner builds |
 |---|---|---|---|
-| 1.1 | `10` | Interview notes as evidence | A reader for invented interview notes (`notes/*.md`: role, date, observations with ids such as `N3`), and checks: each observation is about a dated real event, in the person's words; an opinion with no event behind it is marked as such; a note that names a person instead of a role is refused |
-| 1.2 | `12` | The workflow as it really happens | The contracts team's workflow from the notes: each step with who, which tool, minutes and waits; hours per week, the hand-offs, and every point where a value is retyped; the gap between the process document and the observed steps |
-| 1.3 | `14` | The data on a bad day | A profile of 40 invented contracts: how often each needed field is missing, ambiguous (rate per person, day-first dates, no currency) or in a sentence instead of a table; who owns the contracts and how they can be read. Data handling at scale belongs to course 6 (planned); this step profiles only what discovery needs |
-| 1.4 | `16` | The discovery brief | The learner writes `discovery-brief.md` for acme-travel: stated problem, real problem, workflow, data, constraints and owner, with every claim citing a note id and the baseline numbers from 1.2 and 1.3. The tests check that every section is filled, every citation exists, and the real problem is not the stated one; the lesson says which judgement is for the reader |
+| 1.1 | `10` | Interview notes as evidence | `note_problems` over six invented interviews in `interviews.md` (one line per note: an id, a dated event or an opinion, the speaker's words): roles on the stakeholder map, ids used once, events within 30 days before the interview and not after it, no email addresses or phone numbers; `evidence_by_role` and `opinion_only`, which show the sponsor's request rests on opinion |
+| 1.2 | `12` | The workflow as it really happens | From eight observed steps in `workflow.json`, each citing its notes: `minutes_per_contract` (23.3), `hours_per_week` (11.7 at 30 contracts a week, `Decimal`, halves rounded up), `typed_by_hand` (the release period typed twice) and `against_process` (four workarounds missing from the process document, one documented check nobody does) |
+| 1.3 | `14` | The data on a bad day | `traps_in`, `trap_counts` and `report` over a sample of 40 invented contracts: six traps found with simple patterns (no currency, per person, numeric dates, no release period, no cancellation terms, cancellation in a sentence), reported in whole percentages; only 38% have no trap. Data handling at scale is course 6's (planned) |
+| 1.4 | `16` | The discovery brief | `cited_ids` and `brief_problems`, and the learner's own `discovery-brief.md`: six sections, every line citing a note id, `workflow` or `sample`; a real problem that cites an observed event and differs from the request; one owner from the stakeholder map. The lesson says which judgement is for the reader |
 | 1.5 | `19` | Recap: what we learned | |
+
+Planted bugs: 6 for step 1.1, 5 for step 1.2, 4 for step 1.3 and 5 for step 1.4.
 
 ### Module 2 · Scope of work
 

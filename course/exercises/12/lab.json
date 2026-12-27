@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The workflow as it really happens",
+  "description": "Turn the observed steps of acme-travel's contracts work into the numbers a discovery brief needs: people's minutes per contract and hours per week, every field typed by hand and where, and the gaps between the observed work and the process document.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement minutes_per_contract, hours_per_week, typed_by_hand and against_process in main.py, then run the tests."
+}

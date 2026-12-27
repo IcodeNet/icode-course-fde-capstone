@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Interview notes as evidence",
+  "description": "Check week one's invented interview notes at acme-travel before anything is built on them: roles on the stakeholder map, ids used once, events that are recent and not in the future, no contact details; then count each role's observed events against its opinions, and find whose view rests on opinion alone.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement note_problems, evidence_by_role and opinion_only in main.py, then run the tests."
+}
