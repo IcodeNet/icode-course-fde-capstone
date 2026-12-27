@@ -63,7 +63,7 @@ explanation: >-
 
 ## Further reading
 
-- [UK Information Commissioner's Office: guide to the UK GDPR](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/), including what a contract with a processor must cover
+- UK Information Commissioner's Office, "UK GDPR guidance and resources", at `ico.org.uk`: what a contract with a processor must cover
 - [Calling frontier models in production, step 5.5](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/56/README.md): the fallback provider whose data flow step 2.2 checks
 - [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship), course 7 of the track, coming soon: keeping data where the rules say it must stay
 - [Pydantic: models](https://docs.pydantic.dev/latest/concepts/models/), the models behind the register, the map and the plan
