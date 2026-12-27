@@ -1,5 +1,7 @@
 """Tests for step 4.5. The build runs over the signed specification, with the model played by recorded replies."""
 
+from decimal import Decimal
+
 import pytest
 
 from main import FIELDS, PAID_IN, accept, gate, gate_report, load_spec, recorded_client, run_build
@@ -55,14 +57,19 @@ def test_a_case_for_a_person_is_empty_and_flagged_in_full():
 
 
 def test_a_broken_rule_flags_its_field():
-    supplier = SPEC.cases[0].supplier
-    saved = PAID_IN[supplier]
-    PAID_IN[supplier] = ("EUR",) if SPEC.cases[0].agreed.currency == "GBP" else ("GBP",)
-    try:
-        run, _ = build()
-    finally:
-        PAID_IN[supplier] = saved
+    # acme-gs-01's supplier is paid in pounds only; this reply prices it in euros.
+    run, _ = build("acme-gs-01-euros", *IDS[1:])
     assert run.outputs[0].flagged == ("currency",)
+    assert gate(SPEC, run).cases_passed == 9
+
+
+def test_the_unit_rate_is_worked_out_from_the_occupancy():
+    run, _ = build("acme-gs-01-three-sharing", *IDS[1:])
+    assert run.outputs[0].terms.nightly_rate == Decimal("120.00")
+
+
+def test_the_supplier_list_agrees_with_the_signed_golden_set():
+    assert all(case.agreed.currency in PAID_IN[case.supplier] for case in SPEC.cases if case.agreed.currency)
 
 
 def test_a_supplier_not_on_the_list_flags_the_currency():

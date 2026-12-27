@@ -106,7 +106,7 @@ def test_the_given_queue():
         (0, "acme-ct-06", ("read the contract: the reply was cut off at the token limit",)),
         (1, "acme-ct-03", ("release_days: not read from the contract",)),
         (2, "acme-ct-04", ("season_end: the season ends before it starts",)),
-        (2, "acme-ct-05", ("currency: the supplier is paid in EUR, not GBP",)),
+        (2, "acme-ct-05", ("currency: the supplier is paid in GBP, not EUR",)),
         (2, "acme-ct-07", ("nightly_rate: a rate per person with no occupancy stated",)),
         (3, "acme-ct-01", ()),
         (3, "acme-ct-02", ()),
@@ -134,6 +134,14 @@ def test_checks_follow_the_fields_order_and_a_costly_field_comes_first():
     )
     assert item.priority == 1
     assert item.row is not None and item.row.nightly_rate is None
+
+
+def test_a_broken_rule_on_a_costly_field_comes_first_too():
+    item = review_queue(
+        [extraction(flagged=(), cancellation=None, release_days=200)], {"Acme Test Hotel, Lindos": ("GBP",)}
+    )[0]
+    assert item.checks == ("release_days: the release period is as long as the season",)
+    assert item.priority == 1
 
 
 def test_a_supplier_not_on_the_list_is_paid_in_nothing():

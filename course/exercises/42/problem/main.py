@@ -39,8 +39,8 @@ CONTRACT = (
 # Step 4.1's contract, as it is: given.
 FIELDS = ("nightly_rate", "currency", "season_start", "season_end", "release_days", "cancellation")
 CURRENCIES = ("GBP", "EUR")
-MONEY = re.compile(r"\d+(\.\d{1,2})?")
-ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+MONEY = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
+ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 LONGEST_RELEASE = 365
 
 

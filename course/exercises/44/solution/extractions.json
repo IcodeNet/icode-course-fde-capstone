@@ -11,13 +11,15 @@
   {
    "supplier": "Acme Olive Grove Suites, Lindos",
    "paid_in": [
+    "GBP",
     "EUR"
    ]
   },
   {
    "supplier": "Acme Cliffside Apartments, Kallithea",
    "paid_in": [
-    "GBP"
+    "GBP",
+    "EUR"
    ]
   },
   {
@@ -29,12 +31,13 @@
   {
    "supplier": "Acme Bay Villas, Pefkos",
    "paid_in": [
-    "EUR"
+    "GBP"
    ]
   },
   {
    "supplier": "Acme Hillside Studios, Faliraki",
    "paid_in": [
+    "GBP",
     "EUR"
    ]
   },
@@ -138,7 +141,7 @@
    "terms": {
     "reading": {
      "nightly_rate": "310.00",
-     "currency": "GBP",
+     "currency": "EUR",
      "season_start": "2027-06-01",
      "season_end": "2027-09-30",
      "release_days": 30,

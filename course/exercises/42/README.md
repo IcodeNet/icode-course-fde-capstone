@@ -10,7 +10,7 @@ Step 4.1 fixes what the extractor hands on, and reads any reply strictly. It has
 
 **Reading a reply, in order.** This is [course 2, step 0.2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/02/README.md) and [step 2.3](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/24/README.md), applied to contracts:
 
-1. **The stop reason first.** A refusal or a reply cut off at the token limit goes to a person, with that reason, and is not repaired: a cut-off reply is missing what came next, and asking again with the same limit stops in the same place.
+1. **The stop reason first.** A refusal or a reply cut off at the token limit goes to a person, with that reason, and is not repaired: a cut-off reply is missing what came next, and asking again with the same limit is likely to stop in the same place.
 2. **Then the text.** The text of every text block, joined. It must be a JSON object as it stands. A reply with words around the JSON, or a list, is not one.
 3. **One repair, at most.** The first time the text is not a JSON object, `ask_again` sends the same request, the reply, and "Your reply was not a JSON object. Answer with the JSON object only." If the second reply is not one either, a person reads the contract. There is never a third call: a loop of repairs costs money and hides a prompt that does not work.
 4. **Then step 4.1's reading.** A JSON object is read by `read_terms`, so a value that does not fit is flagged, not sent to a person: one field to check rather than a whole contract.
@@ -63,7 +63,8 @@ prompt: In your own words, what do this step's tests prove, and what do they not
 answer: >-
   They prove that the code handles every kind of reply recorded here, clean, chatty, cut off, refused, overloaded or
   unreadable, the same way every time and at no cost. They do not prove that a real model reads acme-travel's
-  contracts well: that is what the golden set measures, in step 4.5, with a real model's recorded replies.
+  contracts well: that is what the golden set measures. The replies here are invented, in the API's exact shape; on a
+  real engagement, step 4.5's golden set runs on replies recorded from the real model.
 explanation: >-
   Code and model are tested apart: the code by recorded replies, the model and prompt by the specification.
 ```

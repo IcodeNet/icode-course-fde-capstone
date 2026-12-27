@@ -21,8 +21,8 @@ HERE = Path(__file__).parent
 # The six fields the catalogue needs, in its order (step 0.2).
 FIELDS = ("nightly_rate", "currency", "season_start", "season_end", "release_days", "cancellation")
 CURRENCIES = ("GBP", "EUR")
-MONEY = re.compile(r"\d+(\.\d{1,2})?")
-ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+MONEY = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
+ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 # A release period beyond a year is not a release period anyone agreed.
 LONGEST_RELEASE = 365
 

@@ -18,7 +18,8 @@ from pydantic import BaseModel, ConfigDict
 HERE = Path(__file__).parent
 
 FIELDS = ("nightly_rate", "currency", "season_start", "season_end", "release_days", "cancellation")
-# The fields whose mistakes cost money (N4, N5): a row with one of them flagged is reviewed before the others.
+# The fields whose mistakes cost money (interview notes N4 and N5, step 1.1): a row with one of them flagged is
+# reviewed before the others.
 COSTLY_FIELDS = ("release_days", "cancellation")
 
 

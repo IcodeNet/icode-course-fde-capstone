@@ -24,8 +24,8 @@ from pydantic import BaseModel, ConfigDict, StrictInt
 HERE = Path(__file__).parent
 FIELDS = ("nightly_rate", "currency", "season_start", "season_end", "release_days", "cancellation")
 CURRENCIES = ("GBP", "EUR")
-MONEY = re.compile(r"\d+(\.\d{1,2})?")
-ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+MONEY = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
+ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 LONGEST_RELEASE = 365
 SIGNER = "contracts lead"
 TODAY = date(2027, 1, 22)
@@ -39,13 +39,14 @@ SYSTEM = (
     "not state. Never guess a value."
 )
 REPAIR = "Your reply was not a JSON object. Answer with the JSON object only, and nothing else."
-# Each golden-set supplier's currencies, from acme-travel's supplier list.
+# Each golden-set supplier's currencies, from acme-travel's supplier list: the same list as step 4.3's, and the one the
+# golden set the contracts lead signed agrees with.
 PAID_IN = {
-    "Acme Harbour Hotel, Rhodes Town": ("GBP", "EUR"),
+    "Acme Harbour Hotel, Rhodes Town": ("GBP",),
     "Acme Olive Grove Suites, Lindos": ("GBP", "EUR"),
     "Acme Cliffside Apartments, Kallithea": ("GBP", "EUR"),
-    "Acme Old Town Rooms, Rhodes Town": ("GBP", "EUR"),
-    "Acme Bay Villas, Pefkos": ("GBP", "EUR"),
+    "Acme Old Town Rooms, Rhodes Town": ("GBP",),
+    "Acme Bay Villas, Pefkos": ("GBP",),
     "Acme Hillside Studios, Faliraki": ("GBP", "EUR"),
 }
 # The role that accepts a build on its gate report (step 0.1: the thin build is the contracts lead's to sign off).
