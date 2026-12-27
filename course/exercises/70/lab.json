@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "From one engagement to a pattern",
+  "description": "Write the engagement's lesson as a pattern a stranger can reuse (problem, context, design, traps, evidence and a template), checked by code: general enough for the next customer, every trap tied to a finding of this engagement, and reviewed by the practice lead.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement trap_problems and pattern_problems in main.py, write your pattern in pattern.md, then run the tests."
+}

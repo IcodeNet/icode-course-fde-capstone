@@ -67,4 +67,4 @@ explanation: >-
 - [Langfuse 101](https://github.com/IcodeNet/langfuse-101): tracing and usage data from a real tool
 - [LangChain and LangGraph](https://github.com/IcodeNet/langchain-langgraph-course): its lesson on observability
 
-**Next:** [Module 6](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-6--handover), handover, coming soon.
+**Next:** [Module 6](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/60/README.md), handover.

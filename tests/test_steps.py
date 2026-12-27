@@ -27,6 +27,7 @@ LEARNER_DOCUMENTS: dict[str, set[str]] = {
     "16": {"discovery-brief.md"},
     "20": {"scope-of-work.md"},
     "50": {"demo-script.md"},
+    "70": {"pattern.md"},
 }
 # The functions the learner writes in each hands-on step. Each one's body in the starter is its docstring and one
 # `raise NotImplementedError("Not implemented: <name>")`, and no other function in the starter raises it.
@@ -54,6 +55,9 @@ LEARNER_FUNCTIONS = {
     "60": {"missing_parts", "pack_problems"},
     "62": {"alerts_in", "runbook_entries", "runbook_problems"},
     "64": {"record_problems", "shadow_problems", "accept_handover"},
+    "70": {"trap_problems", "pattern_problems"},
+    "72": {"fill", "name_problems", "new_engagement"},
+    "74": {"need_counts", "recurring", "report"},
 }
 
 
@@ -234,7 +238,12 @@ def test_a_learner_documents_starter_holds_only_its_title_and_the_solutions_head
 
 
 def test_learner_documents_are_the_narrow_exception():
-    assert LEARNER_DOCUMENTS == {"16": {"discovery-brief.md"}, "20": {"scope-of-work.md"}, "50": {"demo-script.md"}}
+    assert LEARNER_DOCUMENTS == {
+        "16": {"discovery-brief.md"},
+        "20": {"scope-of-work.md"},
+        "50": {"demo-script.md"},
+        "70": {"pattern.md"},
+    }
 
 
 def given_json(step):

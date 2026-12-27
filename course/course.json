@@ -271,6 +271,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "module-07-reusable-pattern",
+      "title": "Module 7 · The reusable pattern",
+      "exercises": [
+        {
+          "id": "pattern",
+          "title": "From one engagement to a pattern",
+          "steps": [
+            "70"
+          ]
+        },
+        {
+          "id": "starter-kit",
+          "title": "A starter kit for the next engagement",
+          "steps": [
+            "72"
+          ]
+        },
+        {
+          "id": "recurring-needs",
+          "title": "Needs that keep coming back",
+          "steps": [
+            "74"
+          ]
+        },
+        {
+          "id": "module-07-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "79"
+          ]
+        }
+      ]
     }
   ]
 }

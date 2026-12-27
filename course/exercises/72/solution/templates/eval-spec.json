@@ -1,0 +1,10 @@
+{
+  "customer": "{{customer}}",
+  "version": 1,
+  "criteria": [],
+  "pass_mark": 0.9,
+  "prepared_on": "{{today}}",
+  "signed_off_by": null,
+  "signed_on": null,
+  "cases": []
+}
