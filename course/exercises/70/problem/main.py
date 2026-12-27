@@ -1,0 +1,114 @@
+"""Step 7.1: from one engagement to a pattern.
+
+Module 6 frees acme-travel: its own team runs the extractor. What the engagement learned is still in documents only
+this customer will read. The next team, at the next tour operator, starts from nothing and falls into the same traps.
+A pattern writes the lesson for a stranger: the problem, its context, the design, the traps and the evidence for
+them, and a template to start from. You write it in `pattern.md`, and this step's code checks it: general enough to
+reuse, every trap tied to a finding of this engagement, and reviewed by the practice lead. Run it with
+`python main.py`.
+"""
+
+import json
+import re
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict
+
+HERE = Path(__file__).parent
+
+SECTIONS = ("Problem", "Context", "Design", "Traps", "Evidence", "Template", "Review")
+# The sections written for the next customer, which name no customer and no supplier.
+GENERAL = ("Problem", "Context", "Design", "Traps", "Template")
+# Problem, Context and Design need this many words each; a trap needs TRAP_WORDS.
+MIN_WORDS = 12
+TRAP_WORDS = 6
+MIN_TRAPS = 3
+# Every document of step 0.1's map that the starter kit of step 7.2 holds.
+TEMPLATE_FILES = ("discovery-brief.md", "scope-of-work.md", "eval-spec.json", "demo-script.md", "handover/README.md")
+REVIEWER = "practice lead"
+TRAP = re.compile(r"^- (T[0-9]+): (.*)$")
+CITATION = re.compile(r"\[([^\]]+)\]")
+NAMES = re.compile(r"\bacme-|\bAcme ")
+REVIEWED = re.compile(r"^Reviewed by: (.+)$")
+
+
+class Finding(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    id: str
+    what: str
+    source: str
+
+
+def load_findings(path: Path = HERE / "findings.json") -> dict[str, Finding]:
+    """The engagement's findings, by id. Given: nothing to write."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {item["id"]: Finding.model_validate(item) for item in data["findings"]}
+
+
+def sections(text: str) -> dict[str, list[str]]:
+    """Each "## " section, with its lines stripped and blank lines left out. Given: nothing to write."""
+    found: dict[str, list[str]] = {}
+    current: list[str] | None = None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            current = found.setdefault(line[3:].strip(), [])
+        elif current is not None and line.strip():
+            current.append(line.strip())
+    return found
+
+
+def cited_ids(line: str) -> list[str]:
+    """The ids a line cites in square brackets, in order, each once. Given: nothing to write."""
+    ids: list[str] = []
+    for group in CITATION.findall(line):
+        for part in group.split(","):
+            name = part.strip()
+            if name and name not in ids:
+                ids.append(name)
+    return ids
+
+
+def words(line: str) -> int:
+    """The words of a line, without its leading "- ", its id and its citations. Given: nothing to write."""
+    text = re.sub(r"^- ?(?:T[0-9]+: )?", "", line)
+    return len(CITATION.sub(" ", text).split())
+
+
+def trap_problems(lines: list[str], findings: dict[str, Finding]) -> list[str]:
+    """Every problem with the Traps section's lines, in this order:
+
+    - Each line, numbered from 1, not "- T<number>: ...": "Traps, line <n>: start with an id such as T1:", and
+      nothing else for that line.
+    - An id used before: "<id>: the id is used twice"
+    - Fewer than TRAP_WORDS words (see `words`): "<id>: too short to stand on its own"
+    - No id cited: "<id>: ties to no finding"; each cited id not in findings: "<id>: cites <cited>, which is not a
+      finding of this engagement"
+    - After the lines, fewer than MIN_TRAPS traps with an id: "Traps: name at least 3"
+    """
+    raise NotImplementedError("Not implemented: trap_problems")
+
+
+def pattern_problems(text: str, findings: dict[str, Finding]) -> list[str]:
+    """Every problem with a pattern, in this order:
+
+    - The sections not exactly SECTIONS, in order: "the pattern's sections are <SECTIONS joined with ", ">, in this
+      order", and nothing else is checked.
+    - Problem, Context and Design, each with fewer than MIN_WORDS words: "<section>: too short to stand on its own"
+    - Each of GENERAL, in order, with a line that matches NAMES: "<section>: names a customer or a supplier; write it
+      for the next customer"
+    - `trap_problems` on the Traps lines.
+    - Evidence: no lines: "Evidence: cite the findings behind the traps"; each line, numbered from 1, that cites no id:
+      "Evidence, line <n>: cites no finding"; each cited id not in findings: "Evidence, line <n>: cites <id>, which is
+      not a finding of this engagement"
+    - Template: each of TEMPLATE_FILES its text does not hold: "Template: does not name <file>"
+    - Review: no REVIEWED line: "Review: not reviewed by the practice lead"; another role: "Review: reviewed by the
+      <role>; the practice lead reviews a pattern"
+    """
+    raise NotImplementedError("Not implemented: pattern_problems")
+
+
+if __name__ == "__main__":
+    pattern = (HERE / "pattern.md").read_text(encoding="utf-8")
+    for line in pattern_problems(pattern, load_findings()) or ["The pattern is ready for the next engagement."]:
+        print(line)

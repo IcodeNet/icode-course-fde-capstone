@@ -1,6 +1,6 @@
 # Course plan: The field engagement (capstone)
 
-Course 8, the last, of the forward deployed AI engineer track, in [Icode Workshop](https://github.com/IcodeNet/Icode-workshop). It follows the shape of the worked examples in [AGENTS.md](../AGENTS.md#plan-a-course-from-these-examples) and the plans of [course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/docs/course-plan.md) and [course 2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md). Modules 0 to 6 are written; Modules 7 and 8 follow this plan, one reviewed pull request per module.
+Course 8, the last, of the forward deployed AI engineer track, in [Icode Workshop](https://github.com/IcodeNet/Icode-workshop). It follows the shape of the worked examples in [AGENTS.md](../AGENTS.md#plan-a-course-from-these-examples) and the plans of [course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/docs/course-plan.md) and [course 2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md). Modules 0 to 7 are written; Module 8 follows this plan, one reviewed pull request per module.
 
 Every example follows acme-travel, an invented tour operator that sells holidays on Rhodes, and its invented suppliers (Acme Harbour Hotel, Acme Olive Grove Suites and others). Every person, contract, price, note and message is made up. The roles at acme-travel are the sponsor (the head of operations, who pays and decides), the contracts lead (who leads the contracts team, the system's users), the contracts team, the IT lead (the service owner after handover) and the data protection officer. The practice lead works at the engineer's own firm.
 
@@ -143,14 +143,16 @@ Planted bugs: 12 for step 6.1 (a blank file counts as a part; an empty decisions
 
 ### Module 7 · The reusable pattern
 
-Module 6 frees this customer. Module 7 makes the next engagement cheaper. Reuses edition 10's ideas.
+Module 6 frees this customer. Module 7 makes the next engagement cheaper. Reuses edition 10's ideas. Written.
 
 | Step | Folder | Title | The learner builds |
 |---|---|---|---|
-| 7.1 | `70` | From one engagement to a pattern | `pattern.md`: problem, context, design, traps, evidence and a template, each trap tied to a finding from this engagement; the practice lead's review |
-| 7.2 | `72` | A starter kit for the next engagement | Code that makes a new engagement folder from the pattern: every document's starter, the checks, and an eval specification template, with the new customer's names filled in |
-| 7.3 | `74` | Needs that keep coming back | Needs counted across three invented engagements' discovery notes, and a one-page report for the product team of the needs that recur |
+| 7.1 | `70` | From one engagement to a pattern | `trap_problems` and `pattern_problems` over `pattern.md`, which the learner writes (the fourth learner document): Problem, Context, Design, Traps, Evidence, Template and Review, in that order; Problem, Context and Design of twelve words or more; no customer or supplier named outside Evidence and Review; at least three traps with ids, six words or more, each citing findings from `findings.json`; evidence lines that cite findings; a template naming every document of the starter kit; "Reviewed by: practice lead" |
+| 7.2 | `72` | A starter kit for the next engagement | `fill`, `name_problems` and `new_engagement` over the given `templates/`: placeholders filled exactly and refused when unknown or written another way, a value never filled twice; a customer of lower case words joined by hyphens and an ISO date; a folder that holds files refused; every template filled and every JSON file checked before anything is written; the files written returned sorted. `python main.py` makes acme-excursions' folder for Module 8 |
+| 7.3 | `74` | Needs that keep coming back | `need_counts`, `recurring` and `report` over `engagements.json`, three invented engagements' tagged discovery notes: events only, each need once per engagement with its first event as evidence, needs in one form, ordered by engagements then name; recurring at two engagements or more; a one-page report with the recurring needs, those not recurring yet, and how many opinions were left out |
 | 7.4 | `79` | Recap: what we learned | |
+
+Planted bugs: 12 for step 7.1 (a malformed trap line is skipped; a trap id used twice passes; a short trap passes; a trap may tie to no finding; a trap may cite a finding that does not exist; two traps are enough; the general sections may name the customer; the evidence may cite nothing; the template may leave out a document; anyone may review the pattern; sections in any order pass; an empty evidence section passes); 11 for step 7.2 (a placeholder with no value is left in; a placeholder written another way is left in; a value is filled again; any customer name is accepted; a customer is matched at its start only; a blank name counts as given; an unknown name passes; a folder with files is written over; files are written as they are filled; broken JSON is written; the files written are not sorted); 8 for step 7.3 (opinions count; a need counts for every note; needs are not counted in one form; needs are sorted by name only; the threshold is more than, not at least; the report leaves out the opinions it ignored; the evidence is left out of the report; an empty section is left empty). The learner functions are mutated one change at a time, and the tests tell every mutant apart; junk answers (empty results, the templates listed without being written, a fill that blanks unknown placeholders) fail the tests.
 
 ### Module 8 · Capstone (advanced): a second engagement
 

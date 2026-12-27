@@ -1,0 +1,141 @@
+{
+  "_about": "Invented: discovery notes of three engagements by the same practice, each note tagged with the needs it shows. Events are things that happened; opinions are what someone believes.",
+  "engagements": [
+    {
+      "customer": "acme-travel",
+      "notes": [
+        {
+          "id": "N1",
+          "kind": "opinion",
+          "needs": [
+            "AI automation"
+          ],
+          "quote": "An AI could load the rates from the supplier contracts."
+        },
+        {
+          "id": "N4",
+          "kind": "event",
+          "needs": [
+            "release period"
+          ],
+          "quote": "We sold a room after its release date, and moving the guests cost us £380 more."
+        },
+        {
+          "id": "N6",
+          "kind": "event",
+          "needs": [
+            "per-person rate"
+          ],
+          "quote": "A rate per person went into the catalogue as the room rate, at half price."
+        },
+        {
+          "id": "N9",
+          "kind": "event",
+          "needs": [
+            "chasing missing terms"
+          ],
+          "quote": "When a contract has no release period, I email the supplier and wait."
+        },
+        {
+          "id": "N10",
+          "kind": "event",
+          "needs": [
+            "numeric dates"
+          ],
+          "quote": "A date like 1/6/27, I check against the season on the supplier's website."
+        },
+        {
+          "id": "N12",
+          "kind": "event",
+          "needs": [
+            "release period"
+          ],
+          "quote": "The release periods go into the allocation tracker as well."
+        }
+      ]
+    },
+    {
+      "customer": "acme-excursions",
+      "notes": [
+        {
+          "id": "E1",
+          "kind": "event",
+          "needs": [
+            "release period"
+          ],
+          "quote": "Seats on the boat trip were released back to the skipper the day before we sold them."
+        },
+        {
+          "id": "E2",
+          "kind": "event",
+          "needs": [
+            "per-person rate",
+            "child prices"
+          ],
+          "quote": "A child price went in as the adult price for a whole season of jeep safaris."
+        },
+        {
+          "id": "E3",
+          "kind": "opinion",
+          "needs": [
+            "numeric dates"
+          ],
+          "quote": "Dates are a mess, I'm sure of it."
+        },
+        {
+          "id": "E4",
+          "kind": "event",
+          "needs": [
+            "Chasing missing terms "
+          ],
+          "quote": "I rang the diving school twice last week for its cancellation terms."
+        },
+        {
+          "id": "E5",
+          "kind": "event",
+          "needs": [
+            "currency"
+          ],
+          "quote": "Last month a supplier paid in euros was priced in pounds."
+        }
+      ]
+    },
+    {
+      "customer": "acme-ferries",
+      "notes": [
+        {
+          "id": "R1",
+          "kind": "event",
+          "needs": [
+            "numeric dates"
+          ],
+          "quote": "On Monday a timetable dated 03/04 went in as the 4th of March."
+        },
+        {
+          "id": "R2",
+          "kind": "event",
+          "needs": [
+            "Release  Period"
+          ],
+          "quote": "Twelve cabins went back to the line because nobody saw the release date."
+        },
+        {
+          "id": "R3",
+          "kind": "opinion",
+          "needs": [
+            "per-person rate"
+          ],
+          "quote": "Per-person fares must be confusing for the team."
+        },
+        {
+          "id": "R4",
+          "kind": "event",
+          "needs": [
+            "fuel surcharge"
+          ],
+          "quote": "The fuel surcharge changed in June and the catalogue kept the old one."
+        }
+      ]
+    }
+  ]
+}

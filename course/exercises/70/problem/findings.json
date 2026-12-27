@@ -1,0 +1,46 @@
+{
+  "_about": "Invented: the findings of acme-travel's engagement that the pattern may cite, each with where it was found.",
+  "customer": "acme-travel",
+  "findings": [
+    {
+      "id": "F1",
+      "what": "A room sold after its release date cost £380 to put right",
+      "source": "interview note N4, step 1.1"
+    },
+    {
+      "id": "F2",
+      "what": "A rate per person went into the catalogue as the room rate, at half price",
+      "source": "interview note N6, step 1.1"
+    },
+    {
+      "id": "F3",
+      "what": "Numeric dates are checked against the supplier's website, because day and month read both ways",
+      "source": "interview note N10, step 1.1"
+    },
+    {
+      "id": "F4",
+      "what": "The prototype built from the sponsor's sentence scored 100% on the request and 17% on what the contracts team needs",
+      "source": "step 0.2"
+    },
+    {
+      "id": "F5",
+      "what": "Build v0.3 passed 9 of 10 cases and was blocked by one critical case: a guessed release period",
+      "source": "step 3.3"
+    },
+    {
+      "id": "F6",
+      "what": "The adoption funnel's biggest drop was from tried to came back: 3 of 5 people",
+      "source": "step 5.2"
+    },
+    {
+      "id": "F7",
+      "what": "On day 2 of the shadow week the model-service-error entry of the runbook missed a step",
+      "source": "step 6.3"
+    },
+    {
+      "id": "F8",
+      "what": "The sponsor approved the roll-out on one page, with every number sourced from the evidence",
+      "source": "step 5.3"
+    }
+  ]
+}

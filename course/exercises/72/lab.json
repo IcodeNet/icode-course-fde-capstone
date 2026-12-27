@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "A starter kit for the next engagement",
+  "description": "Make a new engagement's folder from the templates in code: every document's starter with the new customer's names filled in and an unsigned evaluation specification, refusing to write over anything and writing nothing unless every file is right.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement fill, name_problems and new_engagement in main.py, then run the tests."
+}

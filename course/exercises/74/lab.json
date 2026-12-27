@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Needs that keep coming back",
+  "description": "Count the needs in three engagements' discovery notes (events only, once per engagement) and write the one-page report for the product team of the needs that recur, with the notes behind each.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement need_counts, recurring and report in main.py, then run the tests."
+}

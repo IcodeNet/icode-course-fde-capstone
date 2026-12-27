@@ -50,7 +50,10 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 6.2 | A runbook entry for every alert | Alerts read from the service's own code, and the runbook checked against them both ways | The alerts read with `ast`, and the runbook's gaps | Written |
 | 6.3 | Decision records and the shadow week | What each choice gave up, and five days in which each alert's owner answers it while the engineer watches | The checks on the records and the shadow week, and the service owner's acceptance | Written |
 | 6.4 | Recap | What Module 6 solved | | Written |
-| 7 | The reusable pattern | One engagement's lesson, written for the next team | A pattern, a starter kit for the next engagement, and a report of needs that keep coming back | Coming soon |
+| 7.1 | From one engagement to a pattern | The engagement's lesson for a stranger: problem, context, design, traps, evidence and a template, reviewed by the practice lead | The checks on a pattern, and the extractor's pattern | Written |
+| 7.2 | A starter kit for the next engagement | The next engagement's folder made in code: every starter, the new customer's names, nothing over anyone's work | The kit that makes acme-excursions' folder | Written |
+| 7.3 | Needs that keep coming back | Needs counted across three engagements, events only and once per customer | The counts and the one-page report for the product team | Written |
+| 7.4 | Recap | What Module 7 solved | | Written |
 | 8 | Capstone (advanced) | A second engagement, for a new customer, run with your pattern | Every document and the build again, for acme-excursions, whose contracts come in another shape; as an optional, untested stretch, the starter kit run on any portfolio project you pick | Coming soon |
 
 The # column is the step number that the workshop shows: the module, a dot, and the step's place in the module. A module that is coming soon has one row until it is written.
