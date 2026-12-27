@@ -56,8 +56,12 @@ Every folder ID this course uses, with its learner number. Add a line when a ste
 | `52` | 5.2 | The adoption funnel from the usage log |
 | `54` | 5.3 | The one-page executive summary |
 | `59` | 5.4 | Recap: what we learned (Module 5) |
+| `60` | 6.1 | The handover pack, checked like code |
+| `62` | 6.2 | A runbook entry for every alert |
+| `64` | 6.3 | Decision records and the shadow week |
+| `69` | 6.4 | Recap: what we learned (Module 6) |
 
-The free IDs `03`–`08`, `11`, `13`, `15`, `17`, `18`, `21`, `23`, `25`–`28`, `31`, `33`, `35`–`38`, `41`, `43`, `45`, `47`, `51`, `53` and `55`–`58` leave room for a step added to Modules 0 to 5 later. [The course plan](course-plan.md) gives the IDs of Modules 6 to 8, coming soon; they are reserved here as each module is written.
+The free IDs `03`–`08`, `11`, `13`, `15`, `17`, `18`, `21`, `23`, `25`–`28`, `31`, `33`, `35`–`38`, `41`, `43`, `45`, `47`, `51`, `53`, `55`–`58`, `61`, `63` and `65`–`68` leave room for a step added to Modules 0 to 6 later. [The course plan](course-plan.md) gives the IDs of Modules 7 and 8, coming soon; they are reserved here as each module is written.
 
 ## Plan the course
 
@@ -95,7 +99,7 @@ The workshop also has a home page, which opens before any step. It shows `course
 
 From Module 1, many steps ask the learner to write an engagement document as well as code: a discovery brief, a scope of work, an eval specification. The document is a file beside `main.py` with a fixed structure (Markdown headings, or JSON read by a Pydantic model), and `main.py` holds the code that reads and checks it.
 
-- `problem/` holds the document's starter, with its headings and nothing under them; `solution/` holds a finished example for acme-travel. The document is the one file besides `main.py` that differs between the two: add it to `LEARNER_DOCUMENTS` in `tests/test_steps.py`, which the shared-files check reads.
+- `problem/` holds the document's starter, with its headings and nothing under them; `solution/` holds a finished example for acme-travel. The document is the one file besides `main.py` that differs between the two: add it to `LEARNER_DOCUMENTS` in `tests/test_steps.py`, which the shared-files check reads. The shared-files check reads subfolders too, so a given folder such as a handover pack is identical in both.
 - The tests check what a computer can: every section filled, every claim citing evidence that exists, every sign-off by the role that owns the document. They never score judgement. The lesson says which part is checked and which part is for the reader.
 - Interview notes and other evidence name roles, never people.
 

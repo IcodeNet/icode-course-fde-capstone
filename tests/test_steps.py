@@ -51,6 +51,9 @@ LEARNER_FUNCTIONS = {
     "50": {"timings", "script_problems"},
     "52": {"funnel", "biggest_drop", "hours_saved"},
     "54": {"numbers_in", "summary", "summary_problems"},
+    "60": {"missing_parts", "pack_problems"},
+    "62": {"alerts_in", "runbook_entries", "runbook_problems"},
+    "64": {"record_problems", "shadow_problems", "accept_handover"},
 }
 
 
@@ -80,15 +83,26 @@ def test_each_module_owns_its_block_of_ids_and_ends_with_its_recap():
         assert lab(steps[-1]).get("isRecap") is True
 
 
+CACHES = {"__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache"}
+
+
+def given_files(folder):
+    """Every file in a step's folder, in its subfolders too (a handover pack, decision records), as paths relative to
+    the folder, leaving out the tools' caches."""
+    return sorted(
+        path.relative_to(folder).as_posix()
+        for path in folder.rglob("*")
+        if path.is_file() and not CACHES & set(path.relative_to(folder).parts)
+    )
+
+
 @pytest.mark.parametrize("step", HANDS_ON)
 def test_problem_and_solution_share_their_tests_and_given_files(step):
     problem, solution = EXERCISES / step / "problem", EXERCISES / step / "solution"
-    assert sorted(path.name for path in problem.iterdir() if path.is_file()) == sorted(
-        path.name for path in solution.iterdir() if path.is_file()
-    )
-    for path in problem.iterdir():
-        if path.is_file() and path.name != "main.py" and path.name not in LEARNER_DOCUMENTS.get(step, set()):
-            assert path.read_bytes() == (solution / path.name).read_bytes(), f"{step}: {path.name}"
+    assert given_files(problem) == given_files(solution), step
+    for name in given_files(problem):
+        if name != "main.py" and name not in LEARNER_DOCUMENTS.get(step, set()):
+            assert (problem / name).read_bytes() == (solution / name).read_bytes(), f"{step}: {name}"
 
 
 PREFIX = "Not implemented: "

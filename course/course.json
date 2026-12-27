@@ -237,6 +237,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "module-06-handover",
+      "title": "Module 6 · Handover",
+      "exercises": [
+        {
+          "id": "handover-pack",
+          "title": "The handover pack, checked like code",
+          "steps": [
+            "60"
+          ]
+        },
+        {
+          "id": "runbook-for-every-alert",
+          "title": "A runbook entry for every alert",
+          "steps": [
+            "62"
+          ]
+        },
+        {
+          "id": "decisions-and-shadow-week",
+          "title": "Decision records and the shadow week",
+          "steps": [
+            "64"
+          ]
+        },
+        {
+          "id": "module-06-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "69"
+          ]
+        }
+      ]
     }
   ]
 }

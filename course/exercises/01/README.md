@@ -24,7 +24,7 @@ Module 7   the reusable pattern: the lesson as a pattern, a starter kit for the 
 Module 8   capstone (advanced): a second engagement, for a new customer, run with your pattern
 ```
 
-Modules 0 to 5 are written. Modules 6 to 8 are coming soon; the course plan, `docs/course-plan.md` in [the course's repository](https://github.com/IcodeNet/icode-course-fde-capstone), describes each one. Each module starts with what the module before it leaves unsolved.
+Modules 0 to 6 are written. Modules 7 and 8 are coming soon; the course plan, `docs/course-plan.md` in [the course's repository](https://github.com/IcodeNet/icode-course-fde-capstone), describes each one. Each module starts with what the module before it leaves unsolved.
 
 **New to Icode Workshop?** Watch how it works before you go on: the [short video](https://cdn.jsdelivr.net/gh/IcodeNet/Icode-workshop@bd0797be1fec09676fd2e42664b6fc4026d1062d/docs/video/workshop-how-it-works-90s.mp4) (1 minute 24 seconds) or the [full tour](https://cdn.jsdelivr.net/gh/IcodeNet/Icode-workshop@bd0797be1fec09676fd2e42664b6fc4026d1062d/docs/video/workshop-how-it-works-3min.mp4) (3 minutes 20 seconds). Both show how to read a lesson, run the tests, reset your code and compare it with the solution. They are filmed in another iCode course, so the lessons look different and the buttons are the same. The voice is AI-generated, and [captions](https://github.com/IcodeNet/Icode-workshop/tree/main/docs/video) are available.
 
@@ -80,7 +80,7 @@ The contracts lead leads the team that will use the system, and so agrees what a
 | 5. [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals) | Regression gates in CI, and watching a system after release | Modules 0 to 3 written; Module 4 coming soon |
 | 6. [Data pipelines for AI](https://github.com/IcodeNet/icode-course-fde-data) | Moving and preparing a customer's data for AI | Coming soon |
 | 7. [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship) | Containers, deployment, secrets and sign-in where the customer runs things | Coming soon |
-| **8. The field engagement (this course)** | The engagement from first interview to handover and a reusable pattern | Modules 0 to 5 written |
+| **8. The field engagement (this course)** | The engagement from first interview to handover and a reusable pattern | Modules 0 to 6 written |
 
 Before this course, the track also asks for [Prompt engineering with local models](https://github.com/IcodeNet/icode-course-prompt-engineering) if prompting is new to you, [LangChain and LangGraph](https://github.com/IcodeNet/langchain-langgraph-course), and [RAG and semantic search](https://github.com/IcodeNet/icode-course-rag-search) (answers from your own documents). This course does not teach evals from the start: [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals) teaches golden sets and metrics, and [course 5](https://github.com/IcodeNet/icode-course-fde-evals) teaches regression gates in its [Module 3](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/30/README.md). Here, evals are the contract with the customer. After this course, the track is complete, and its result is a portfolio piece: the first version of the [supplier contract and rate extractor](https://github.com/IcodeNet/icode-travel-supplier-extractor), project 4 in iCode's holiday and travel portfolio, with the documents of two engagements that show how it was found, agreed, built, accepted and handed over.
 
