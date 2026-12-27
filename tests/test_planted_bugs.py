@@ -1467,8 +1467,8 @@ PLANTED = [
     (
         "72",
         "a placeholder written another way is left in",
-        '    if "{{" in leftover or "}}" in leftover:',
-        "    if False:",
+        '    if "{{" in leftover or "}}" in leftover or against:',
+        "    if against:",
     ),
     (
         "72",
@@ -1504,15 +1504,7 @@ PLANTED = [
         "72",
         "a folder with files is written over",
         "    if target.exists() and any(target.iterdir()):",
-        "    if False:",
-    ),
-    (
-        "72",
-        "files are written as they are filled",
-        "        files[relative] = text\n    for relative, text in files.items():\n        out = target / relativ"
-        'e\n        out.parent.mkdir(parents=True, exist_ok=True)\n        out.write_text(text, encoding="utf-8")',
-        "        files[relative] = text\n        out = target / relative\n        out.parent"
-        '.mkdir(parents=True, exist_ok=True)\n        out.write_text(text, encoding="utf-8")',
+        "    if target.exists() and any(target.iterdir()):\n        shutil.rmtree(target)\n    if False:",
     ),
     (
         "72",
@@ -1559,7 +1551,7 @@ PLANTED = [
     (
         "74",
         "the report leaves out the opinions it ignored",
-        "Only events count, once per engagement; {opinions} opinions are left out.",
+        "Only events count, once per engagement; {left_out}.",
         "Only events count, once per engagement.",
     ),
     (
@@ -1914,6 +1906,55 @@ PLANTED = [
         "step 7.1's problems are not checked first",
         "    problems = pattern_problems(new, findings)\n    if problems:\n        return problems\n",
         "    problems: list[str] = []\n",
+    ),
+    (
+        "72",
+        "a value is filled again by the next name",
+        '    filled = "".join(names[piece] if index % 2 else piece for index, piece in enumerate(pieces))',
+        "    filled = text\n    for key, value in names.items():\n"
+        '        filled = filled.replace("{{" + key + "}}", value)',
+    ),
+    (
+        "72",
+        "a brace against a placeholder passes",
+        '    if "{{" in leftover or "}}" in leftover or against:',
+        '    if "{{" in leftover or "}}" in leftover:',
+    ),
+    (
+        "72",
+        "any ISO form of a date passes",
+        "                written = ISO_DATE.fullmatch(value) is not None",
+        "                written = True",
+    ),
+    (
+        "72",
+        "the staging folder is left behind",
+        "        shutil.rmtree(folder, ignore_errors=True)\n",
+        "        pass\n",
+    ),
+    (
+        "72",
+        "files are written straight into the target",
+        "            out = folder / relative",
+        "            target.mkdir(parents=True, exist_ok=True)\n            out = target / relative",
+    ),
+    (
+        "70",
+        "the name is matched in one case only",
+        'NAMES = re.compile(r"\\bacme\\b", re.IGNORECASE)',
+        'NAMES = re.compile(r"\\bacme-|\\bAcme ")',
+    ),
+    (
+        "74",
+        "the counts are always plural",
+        '    return f"{number} {word}" if number == 1 else f"{number} {word}s"',
+        '    return f"{number} {word}s"',
+    ),
+    (
+        "72",
+        "an empty target folder is not taken away before the rename",
+        "            target.rmdir()\n",
+        "            pass\n",
     ),
 ]
 

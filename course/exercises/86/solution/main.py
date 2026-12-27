@@ -22,12 +22,13 @@ GENERAL = ("Problem", "Context", "Design", "Traps", "Template")
 MIN_WORDS = 12
 TRAP_WORDS = 6
 MIN_TRAPS = 3
-# Every document of step 0.1's map that the starter kit of step 7.2 holds.
+# The documents whose starters the starter kit of step 7.2 holds: the ones the team writes in Modules 1 to 6.
 TEMPLATE_FILES = ("discovery-brief.md", "scope-of-work.md", "eval-spec.json", "demo-script.md", "handover/README.md")
 REVIEWER = "practice lead"
 TRAP = re.compile(r"^- (T[0-9]+): (.*)$")
 CITATION = re.compile(r"\[([^\]]+)\]")
-NAMES = re.compile(r"\bacme-|\bAcme ")
+# Any form of the customers' and suppliers' shared name: acme-travel, Acme Harbour Hotel, ACME, Acme's.
+NAMES = re.compile(r"\bacme\b", re.IGNORECASE)
 REVIEWED = re.compile(r"^Reviewed by: (.+)$")
 
 

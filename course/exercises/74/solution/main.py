@@ -42,6 +42,11 @@ def load_engagements(path: Path = HERE / "engagements.json") -> list[Engagement]
     return [Engagement.model_validate(item) for item in data["engagements"]]
 
 
+def counted(number: int, word: str) -> str:
+    """A number with its word, singular for 1: "1 engagement", "3 engagements". Given: nothing to write."""
+    return f"{number} {word}" if number == 1 else f"{number} {word}s"
+
+
 def normal(need: str) -> str:
     """A need as it is counted: lower case, single spaced, stripped. Given: nothing to write."""
     return " ".join(need.lower().split())
@@ -75,15 +80,16 @@ def report(engagements: list[Engagement], at_least: int = AT_LEAST) -> str:
     """The one-page report for the product team, exactly these lines, with a blank line after the title and after
     each section, from `need_counts`:
 
-    # Needs that keep coming back: <number of engagements> engagements
+    # Needs that keep coming back: <number of engagements> engagement(s)
     ## Recurring
-    - <need>: <k> of <n> engagements [<customer> <note id>, ...]   (one line per need of `recurring`, in order)
+    - <need>: <k> of <n> engagement(s) [<customer> <note id>, ...]   (one line per need of `recurring`, in order)
     ## Not recurring yet
     - <need> [<customer> <note id>]   (one line per other need, in order)
     ## How it is counted
-    Only events count, once per engagement; <number of opinion notes> opinions are left out.
+    Only events count, once per engagement; <number of opinion notes> opinion(s) are left out.
 
-    A section with no needs holds the line "- none".
+    A section with no needs holds the line "- none". "engagement(s)" and "opinion(s)" are singular for 1 and plural
+    otherwise (`counted`), "<k> of <n> engagement(s)" follows <n>, and 1 opinion "is" left out.
     """
     counts = need_counts(engagements)
     total = len(engagements)
@@ -92,14 +98,17 @@ def report(engagements: list[Engagement], at_least: int = AT_LEAST) -> str:
     def cite(evidence: list[tuple[str, str]]) -> str:
         return "[" + ", ".join(f"{customer} {note}" for customer, note in evidence) + "]"
 
-    lines_recurring = [f"- {need}: {len(counts[need])} of {total} engagements {cite(counts[need])}" for need in common]
+    lines_recurring = [
+        f"- {need}: {len(counts[need])} of {counted(total, 'engagement')} {cite(counts[need])}" for need in common
+    ]
     lines_once = [f"- {need} {cite(evidence)}" for need, evidence in counts.items() if need not in common]
     opinions = sum(1 for engagement in engagements for note in engagement.notes if note.kind == "opinion")
+    left_out = f"{counted(opinions, 'opinion')} {'is' if opinions == 1 else 'are'} left out"
     parts = [
-        f"# Needs that keep coming back: {total} engagements",
+        f"# Needs that keep coming back: {counted(total, 'engagement')}",
         "## Recurring\n" + "\n".join(lines_recurring or ["- none"]),
         "## Not recurring yet\n" + "\n".join(lines_once or ["- none"]),
-        f"## How it is counted\nOnly events count, once per engagement; {opinions} opinions are left out.",
+        f"## How it is counted\nOnly events count, once per engagement; {left_out}.",
     ]
     return "\n\n".join(parts) + "\n"
 

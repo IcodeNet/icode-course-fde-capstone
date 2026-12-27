@@ -26,14 +26,14 @@ A model reads each contract into a strict shape that holds every way the custome
 
 - The first prototype scored 100% on the request and 17% on the team's needs [F4].
 - A single guessed release period blocked a build at 9 of 10, because that case was critical [F5].
-- The biggest drop in adoption came after the first try, so the second week matters most [F6].
+- The biggest drop in adoption came after the first try, so the first week, and the first return, matter most [F6].
 - The shadow week found a missing runbook step while the engineer could still help [F7].
 - At the second customer, every supplier drew its age bands differently, and the reading had to change shape [X1, X5].
 - Overlapping bands from one reply blocked a critical case, as a guessed release period did at the first [X3, F5].
 
 ## Template
 
-Start from the starter kit, which holds every document of the engagement: discovery-brief.md, scope-of-work.md, eval-spec.json, demo-script.md and handover/README.md, each with its headings and checks. Change the reading's shape to the customer's prices before the golden set is agreed.
+Start from the starter kit, which holds the starter of each document the team writes: discovery-brief.md, scope-of-work.md, eval-spec.json, demo-script.md and handover/README.md, each with its headings and checks. Change the reading's shape to the customer's prices before the golden set is agreed.
 
 ## Review
 

@@ -1,6 +1,7 @@
 """Tests for step 7.2. Every engagement folder is made in a temporary folder; nothing is written beside the step."""
 
 import json
+from pathlib import Path
 
 import pytest
 
@@ -36,7 +37,19 @@ def test_a_placeholder_with_no_value_is_refused():
     assert str(refused.value) == "no value for {{sponsor}}"
 
 
-@pytest.mark.parametrize("text", ["{{ customer }}", "{{Customer}}", "{{customer}", "customer}}", "{{}}"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "{{ customer }}",
+        "{{Customer}}",
+        "{{customer}",
+        "customer}}",
+        "{{}}",
+        "{{{customer}}}",
+        "{{{customer}}",
+        "{{customer}}}",
+    ],
+)
 def test_a_placeholder_written_another_way_is_refused(text):
     with pytest.raises(ValueError) as refused:
         fill(f"# {text}", NAMES)
@@ -153,7 +166,7 @@ def test_json_that_breaks_once_filled_is_refused(tmp_path):
     templates = tmp_path / "templates"
     templates.mkdir()
     (templates / "a.md").write_text("# {{customer}}\n", encoding="utf-8")
-    (templates / "b.json").write_text('{"project": {{project}}}', encoding="utf-8")
+    (templates / "b.json").write_text('{"project": {{project}} }', encoding="utf-8")
     with pytest.raises(ValueError) as refused:
         new_engagement(tmp_path / "e", NAMES, templates)
     assert str(refused.value) == "b.json: not valid JSON once filled"
@@ -183,3 +196,79 @@ def test_the_files_written_are_sorted_whatever_order_the_folder_lists_them_in(tm
     for name in reversed(names):
         (templates / name).write_text("{{customer}}", encoding="utf-8")
     assert new_engagement(tmp_path / "e", NAMES, templates) == names
+
+
+@pytest.mark.parametrize("order", [("project", "today"), ("today", "project")])
+def test_a_value_naming_another_placeholder_is_not_filled_whatever_the_order(order):
+    values = {"project": "the {{today}} kit", "today": "2027-02-02"}
+    names = {key: values[key] for key in order}
+    assert fill("{{project}} on {{today}}", names) == "the {{today}} kit on 2027-02-02"
+
+
+@pytest.mark.parametrize("today", ["20270202", "2027-W05-2", "2027-02-02T09:00", "2027-2-2"])
+def test_a_date_is_written_exactly_yyyy_mm_dd(today):
+    assert name_problems({**NAMES, "today": today}) == [f"today: {today} is not a date such as 2027-02-02"]
+
+
+def test_a_target_that_is_a_file_is_refused(tmp_path):
+    target = tmp_path / "e"
+    target.write_text("notes", encoding="utf-8")
+    with pytest.raises(ValueError) as refused:
+        new_engagement(target, NAMES)
+    assert str(refused.value) == "e is a file; a new engagement starts in an empty folder"
+    assert target.read_text(encoding="utf-8") == "notes"
+
+
+def test_a_write_that_fails_leaves_nothing_behind_and_a_retry_works(tmp_path, monkeypatch):
+    real = Path.write_text
+    calls = []
+
+    def failing(self, *args, **kwargs):
+        calls.append(self)
+        if len(calls) == 3:
+            raise OSError("disk full")
+        return real(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", failing)
+    target = tmp_path / "acme-excursions"
+    with pytest.raises(OSError):
+        new_engagement(target, NAMES)
+    assert not target.exists()
+    assert list(tmp_path.iterdir()) == []
+    monkeypatch.setattr(Path, "write_text", real)
+    assert new_engagement(target, NAMES) == FILES
+
+
+def test_a_failed_write_into_an_empty_folder_leaves_it_empty(tmp_path, monkeypatch):
+    target = tmp_path / "e"
+    target.mkdir()
+
+    def failing(self, *args, **kwargs):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(Path, "write_text", failing)
+    with pytest.raises(OSError):
+        new_engagement(target, NAMES)
+    assert [p.name for p in tmp_path.iterdir()] == ["e"] and list(target.iterdir()) == []
+    monkeypatch.undo()
+    assert new_engagement(target, NAMES) == FILES
+
+
+def test_an_empty_target_folder_is_taken_away_before_the_rename(tmp_path, monkeypatch):
+    # On Windows a rename onto an existing folder fails, even an empty one; this plays that rule here.
+    real = Path.replace
+
+    def strict(self, target):
+        if Path(target).exists():
+            raise FileExistsError(target)
+        return real(self, target)
+
+    monkeypatch.setattr(Path, "replace", strict)
+    target = tmp_path / "e"
+    target.mkdir()
+    try:
+        made = new_engagement(target, NAMES)
+    except FileExistsError:
+        pytest.fail("the empty target folder was in the way of the rename")
+    assert made == FILES
+    assert new_engagement(tmp_path / "f", NAMES) == FILES
