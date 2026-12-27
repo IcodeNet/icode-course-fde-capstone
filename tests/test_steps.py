@@ -69,6 +69,9 @@ def test_problem_and_solution_share_their_tests_and_given_files(step):
             assert path.read_bytes() == (solution / path.name).read_bytes(), f"{step}: {path.name}"
 
 
+PREFIX = "Not implemented: "
+
+
 def not_implemented_name(function):
     """The name in a body that is only a docstring and `raise NotImplementedError("Not implemented: <name>")`."""
     body = function.body
@@ -80,12 +83,42 @@ def not_implemented_name(function):
     if getattr(call.func, "id", None) != "NotImplementedError" or len(call.args) != 1:
         return None
     message = call.args[0].value if isinstance(call.args[0], ast.Constant) else None
-    return message.removeprefix("Not implemented: ") if isinstance(message, str) else None
+    if not isinstance(message, str) or not message.startswith(PREFIX):
+        return None
+    return message[len(PREFIX) :]
 
 
 def functions(path):
-    tree = ast.parse(path.read_text(encoding="utf-8"))
+    return functions_in(path.read_text(encoding="utf-8"))
+
+
+def starter_function(body):
+    return functions_in(f'def done_stages(record):\n    """Doc."""\n    {body}\n')["done_stages"]
+
+
+def functions_in(source):
+    tree = ast.parse(source)
     return {node.name: node for node in ast.walk(tree) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        'raise NotImplementedError("done_stages")',
+        'raise NotImplementedError("not implemented: done_stages")',
+        'raise NotImplementedError("Not implemented:done_stages")',
+        'raise ValueError("Not implemented: done_stages")',
+        'raise NotImplementedError("Not implemented: done_stages")\n    return []',
+    ],
+)
+def test_a_starter_body_without_the_exact_message_is_not_counted(body):
+    assert not_implemented_name(starter_function(body)) is None
+
+
+def test_the_exact_message_is_counted():
+    assert not_implemented_name(starter_function('raise NotImplementedError("Not implemented: done_stages")')) == (
+        "done_stages"
+    )
 
 
 def test_every_hands_on_step_lists_its_learner_functions():
