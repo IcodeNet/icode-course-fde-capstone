@@ -503,6 +503,102 @@ PLANTED = [
         "and not MADE_UP.search(rest)",
         "",
     ),
+    (
+        "30",
+        "a vague word inside another word counts",
+        're.search(rf"(?<![\\w-]){re.escape(word)}(?![\\w-])", text)',
+        "re.search(re.escape(word), text)",
+    ),
+    (
+        "30",
+        "vague words are matched in one case only",
+        "    text = statement.lower()",
+        "    text = statement",
+    ),
+    (
+        "30",
+        "an opinion counts as an observed event",
+        'any(name in notes and notes[name].kind == "event" for name in criterion.cites)',
+        "any(name in notes for name in criterion.cites)",
+    ),
+    (
+        "30",
+        "a costly field measured by a criterion that is not critical passes",
+        'if c.kind == "exact_match" and c.critical for f in c.fields}',
+        'if c.kind == "exact_match" for f in c.fields}',
+    ),
+    (
+        "30",
+        "a field flagged but never matched counts as measured",
+        'measured = {f for c in criteria if c.kind == "exact_match" for f in c.fields}',
+        "measured = {f for c in criteria for f in c.fields}",
+    ),
+    (
+        "30",
+        "a pass rate of a half is accepted",
+        "not 0.5 < criterion.threshold <= 1",
+        "not 0.5 <= criterion.threshold <= 1",
+    ),
+    (
+        "32",
+        "one case is enough for a trap",
+        "        if coverage[trap] < MIN_PER_TRAP\n",
+        "        if coverage[trap] < 1\n",
+    ),
+    (
+        "32",
+        "an empty reading without its trap passes",
+        "            elif trap not in case.traps and value is None:",
+        "            elif False:",
+    ),
+    (
+        "32",
+        "any case may be critical",
+        "        if case.critical and not set(case.traps) & set(COSTLY_TRAPS):",
+        "        if False:",
+    ),
+    (
+        "32",
+        "any role may sign the specification",
+        "    if spec.signed_off_by != SIGNER or spec.signed_on is None:",
+        "    if spec.signed_off_by is None:",
+    ),
+    (
+        "32",
+        "a case id used twice passes",
+        "        if case.id in seen:",
+        "        if False:",
+    ),
+    (
+        "34",
+        "the average alone decides",
+        "        if case.critical and failures[case.id]",
+        "        if False",
+    ),
+    (
+        "34",
+        "a run of another version is accepted",
+        "    if run.spec_version != spec.version:",
+        "    if False:",
+    ),
+    (
+        "34",
+        "a score at the pass mark fails",
+        "Fraction(passed, total) < Fraction(str(spec.pass_mark))",
+        "Fraction(passed, total) <= Fraction(str(spec.pass_mark))",
+    ),
+    (
+        "34",
+        "an unsigned specification is accepted",
+        "    if spec.signed_off_by is None:",
+        "    if False:",
+    ),
+    (
+        "34",
+        "a case with no output passes",
+        '        return ["no output"]',
+        "        return []",
+    ),
 ]
 
 

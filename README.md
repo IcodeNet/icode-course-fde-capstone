@@ -32,7 +32,10 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 2.2 | Risks, data protection and who approves | Risks scored, owned and mitigated; every place the contracts' data goes | A risk register and a data map checked by code, and the questions for the data protection officer | Written |
 | 2.3 | Milestones, acceptance and change control | Thin slices accepted by named criteria, estimates as ranges, and a scope that changes only as a new version | Milestone checks, the plan's estimate, and change requests applied with a fresh sign-off | Written |
 | 2.4 | Recap | What Module 2 solved | | Written |
-| 3 | Success criteria as evals | Criteria you can measure, from the discovery notes; a golden set with traps; a pass mark and critical cases the customer signs | An eval specification the contracts lead signs, and the scorer that reads it | Coming soon |
+| 3.1 | From "accurate" to criteria you can measure | Each criterion names its measure, its fields and the event it answers; the costly fields are critical | The checks on acme-travel's criteria | Written |
+| 3.2 | The golden set and the specification the customer signs | Agreed readings of 30 contracts, every trap covered, critical cases, a pass mark and a signature | The checks on the evaluation specification | Written |
+| 3.3 | The scorer the build is judged by | A gate that blocks on any critical case, whatever the average | The gate and its report, run on build v0.3 | Written |
+| 3.4 | Recap | What Module 3 solved | | Written |
 | 4 | The thin build | The extractor on the earlier courses' parts: structured output on recorded replies, rules in code, a person for the rest | The supplier contract and rate extractor, gated by the signed specification | Coming soon |
 | 5 | The executive demo and the adoption number | Outcome first, a live case, one failure on purpose, and people using it | A demo script, an adoption funnel from the usage log, and a one-page executive summary | Coming soon |
 | 6 | Handover | Everything the customer's team needs to run it without you | A handover pack checked like code, a runbook entry for every alert, decision records | Coming soon |

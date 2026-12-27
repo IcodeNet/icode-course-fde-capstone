@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The scorer the build is judged by",
+  "description": "Score build v0.3 of acme-travel's extractor against the signed evaluation specification: field by field, case by case, the pass mark compared exactly, every critical case, the sign-off and the specification's version, with a result the contracts lead can read.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement failed_fields, gate and report in main.py, then run the tests."
+}

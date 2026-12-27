@@ -36,6 +36,9 @@ LEARNER_FUNCTIONS = {
     "20": {"confirmer", "scope_problems"},
     "22": {"risk_problems", "ranked", "data_map_problems", "dpo_questions"},
     "24": {"milestone_problems", "total_estimate", "apply_change"},
+    "30": {"vague_words", "criteria_problems"},
+    "32": {"trap_coverage", "spec_problems"},
+    "34": {"failed_fields", "gate", "report"},
 }
 
 

@@ -121,6 +121,40 @@
           ]
         }
       ]
+    },
+    {
+      "id": "module-03-evals",
+      "title": "Module 3 · Success criteria written as evals",
+      "exercises": [
+        {
+          "id": "measurable-criteria",
+          "title": "From \"accurate\" to criteria you can measure",
+          "steps": [
+            "30"
+          ]
+        },
+        {
+          "id": "golden-set",
+          "title": "The golden set and the specification the customer signs",
+          "steps": [
+            "32"
+          ]
+        },
+        {
+          "id": "scorer",
+          "title": "The scorer the build is judged by",
+          "steps": [
+            "34"
+          ]
+        },
+        {
+          "id": "module-03-recap",
+          "title": "Recap: what we learned",
+          "steps": [
+            "39"
+          ]
+        }
+      ]
     }
   ]
 }

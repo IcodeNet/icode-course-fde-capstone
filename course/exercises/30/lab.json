@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "From \"accurate\" to criteria you can measure",
+  "description": "Check acme-travel's first written success criteria: each says how it is measured (exact match, flagged not guessed, approval, pass rate), on which catalogue fields, with no vague words, answering an observed event; the costly fields measured by critical criteria, and every field measured.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement vague_words and criteria_problems in main.py, then run the tests."
+}

@@ -1,0 +1,137 @@
+"""Tests for step 3.3. They score the given run and runs made here against the given specification: no network."""
+
+import pytest
+
+from main import Gate, Output, Run, failed_fields, gate, load_run, load_spec, report
+
+SPEC = load_spec()
+RUN = load_run()
+
+
+def perfect() -> list[Output]:
+    """An output for every case that reads it exactly as agreed."""
+    return [
+        Output(case_id=c.id, terms=c.agreed, flagged=tuple(f for f, v in c.agreed.model_dump().items() if v is None))
+        for c in SPEC.cases
+    ]
+
+
+def run(outputs: list[Output] | None = None, version: int = 1) -> Run:
+    return Run(
+        customer="acme-travel",
+        build="v0.9",
+        spec_version=version,
+        outputs=tuple(perfect() if outputs is None else outputs),
+    )
+
+
+def wrong(output: Output, **changes: object) -> Output:
+    return output.model_copy(update={"terms": output.terms.model_copy(update=changes)})
+
+
+CASES = {c.id: c for c in SPEC.cases}
+
+
+# failed_fields
+
+
+def test_a_perfect_output_fails_no_field():
+    assert all(failed_fields(CASES[o.case_id], o) == [] for o in perfect())
+
+
+def test_a_missing_output_fails_as_no_output():
+    assert failed_fields(SPEC.cases[0], None) == ["no output"]
+
+
+def test_wrong_fields_are_named_in_field_order():
+    out = wrong(perfect()[0], currency="USD", nightly_rate=None)
+    assert failed_fields(SPEC.cases[0], out) == ["nightly_rate", "currency"]
+
+
+def test_a_guess_for_a_field_the_contract_does_not_state_fails():
+    # acme-gs-07 has no release period: the agreed reading is empty, and a guess of 7 days fails.
+    case = CASES["acme-gs-07"]
+    out = next(o for o in RUN.outputs if o.case_id == "acme-gs-07")
+    assert failed_fields(case, out) == ["release_days"]
+
+
+def test_a_right_value_that_is_flagged_fails():
+    out = perfect()[0].model_copy(update={"flagged": ("currency",)})
+    assert failed_fields(SPEC.cases[0], out) == ["currency"]
+
+
+# gate
+
+
+def test_the_given_run_is_blocked_by_one_critical_case_at_ninety_percent():
+    result = gate(SPEC, RUN)
+    assert result == Gate(
+        passed=False, cases_passed=9, cases=10, reasons=("critical case acme-gs-07 fails: release_days",)
+    )
+
+
+def test_a_perfect_run_passes():
+    assert gate(SPEC, run()) == Gate(passed=True, cases_passed=10, cases=10, reasons=())
+
+
+def test_a_junk_run_fails_every_rule():
+    unsigned = SPEC.model_copy(update={"signed_off_by": None})
+    result = gate(unsigned, run(outputs=[], version=2))
+    assert result.reasons == (
+        "the specification is not signed off",
+        "the run used version 2 of the specification; it is version 1",
+        "0 of 10 cases pass (0%), below the pass mark of 90%",
+        "critical case acme-gs-07 fails: no output",
+        "critical case acme-gs-09 fails: no output",
+        "critical case acme-gs-10 fails: no output",
+    )
+    assert result.passed is False
+
+
+def test_one_non_critical_failure_at_the_pass_mark_passes():
+    outputs = perfect()
+    outputs[0] = wrong(outputs[0], currency="USD")
+    assert gate(SPEC, run(outputs)) == Gate(passed=True, cases_passed=9, cases=10, reasons=())
+
+
+def test_two_failures_fall_below_the_pass_mark():
+    outputs = perfect()
+    outputs[0] = wrong(outputs[0], currency="USD")
+    outputs[1] = wrong(outputs[1], currency="USD")
+    assert gate(SPEC, run(outputs)).reasons == ("8 of 10 cases pass (80%), below the pass mark of 90%",)
+
+
+def test_a_score_exactly_at_the_pass_mark_passes():
+    # 7 of 10 meets a pass mark of 0.7: at the mark is enough.
+    spec = SPEC.model_copy(update={"pass_mark": 0.7})
+    outputs = perfect()
+    for i in (0, 1, 5):
+        outputs[i] = wrong(outputs[i], currency="USD")
+    assert gate(spec, run(outputs)).passed is True
+
+
+def test_an_output_for_no_case_is_ignored():
+    extra = perfect()[0].model_copy(update={"case_id": "acme-gs-99"})
+    assert gate(SPEC, run([*perfect(), extra])).passed is True
+
+
+def test_a_specification_with_no_cases_never_passes():
+    assert gate(SPEC.model_copy(update={"cases": ()}), run([])).reasons == (
+        "0 of 0 cases pass (0%), below the pass mark of 90%",
+    )
+
+
+# report
+
+
+def test_the_given_report():
+    assert report(gate(SPEC, RUN), RUN.build) == [
+        "v0.3: BLOCKED, 9 of 10 cases (90%)",
+        "- critical case acme-gs-07 fails: release_days",
+    ]
+
+
+@pytest.mark.parametrize(("passed", "word"), [(True, "PASSED"), (False, "BLOCKED")])
+def test_the_report_says_passed_or_blocked(passed, word):
+    result = Gate(passed=passed, cases_passed=2, cases=3, reasons=() if passed else ("x",))
+    assert report(result, "v1")[0] == f"v1: {word}, 2 of 3 cases (67%)"

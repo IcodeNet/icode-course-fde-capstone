@@ -1,0 +1,12 @@
+{
+  "_about": "Invented first draft of acme-travel's success criteria, written from Module 2's draft criteria and the discovery notes. It has gaps on purpose, for the step's code to find.",
+  "customer": "acme-travel",
+  "criteria": [
+    {"id": "C1", "statement": "Every proposed release period matches the agreed reading of its contract", "kind": "exact_match", "fields": ["release_days"], "critical": true, "cites": ["N3", "N4"]},
+    {"id": "C2", "statement": "A field the contract does not state is flagged for a person, and never guessed", "kind": "flagged_not_guessed", "fields": ["release_days", "currency", "cancellation"], "critical": false, "cites": ["N9"]},
+    {"id": "C3", "statement": "A rate per person becomes a room rate only when the contract states the occupancy", "kind": "exact_match", "fields": ["nightly_rate"], "critical": false, "cites": ["N6"]},
+    {"id": "C4", "statement": "Cancellation terms are better than the team's typing today", "kind": "exact_match", "fields": ["cancellation"], "critical": true, "cites": ["N5"]},
+    {"id": "C5", "statement": "The extractor is accurate and fast on this season's contracts", "kind": "pass_rate", "fields": [], "threshold": 0.95, "critical": false, "cites": ["sample"]},
+    {"id": "C6", "statement": "No proposed row reaches the catalogue without a person's approval", "kind": "approval_required", "fields": [], "critical": true, "cites": ["N3"]}
+  ]
+}
