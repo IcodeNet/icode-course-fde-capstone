@@ -16,7 +16,7 @@ There is no hands-on in this step. `notes.md` is yours to fill in.
 
 - **The problem.** A risk nobody writes down has nobody watching it, and contract text can go somewhere it must not through a setting nobody thought about.
 - **Our approach.** A register scored by likelihood times impact, each risk with an owner, evidence and, when high, a mitigation; a data map of every flow, one rule from the data protection officer in code, and every other flow of contact details turned into a question for them.
-- **On a real engagement?** Yes. Customers often have a risk template and a data protection impact assessment of their own: the register and the map feed them. The data protection officer's answers go into the scope's assumptions.
+- **On a real engagement?** Yes. Customers often have a risk template and a data protection impact assessment (a DPIA: the review the UK GDPR asks for before processing that is likely to put people's personal data at high risk) of their own: the register and the map feed them. The data protection officer's answers go into the scope's assumptions.
 
 ### 2.3 · Milestones, acceptance and change control
 
@@ -68,4 +68,4 @@ explanation: >-
 - [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship), course 7 of the track, coming soon: keeping data where the rules say it must stay
 - [Pydantic: models](https://docs.pydantic.dev/latest/concepts/models/), the models behind the register, the map and the plan
 
-**Next:** Module 3, success criteria written as evals, coming soon: the draft criteria become a golden set and a pass mark that the contracts lead signs.
+**Next:** [Module 3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md), success criteria written as evals, coming soon: the draft criteria become a golden set and a pass mark that the contracts lead signs.

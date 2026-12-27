@@ -8,11 +8,11 @@ Step 2.1 agrees what is built, and step 2.2 what could go wrong. Neither says in
 
 **Milestones as thin slices.** A milestone is a piece of the build that works from start to end and that the customer can see: "one contract in, one proposed row out, on the contracts team's screen", not "the database layer". Each milestone in `plan.json` names the scope items it delivers (from step 2.1), the draft criteria that accept it, and its estimate. Every scope item is delivered by some milestone; one that no milestone delivers is in the scope and in nobody's plan.
 
-**Acceptance by criteria, drafted now and signed in Module 3.** Each milestone is accepted by named criteria such as C1, "every proposed release period matches the agreed reading". They are drafts here: Module 3 turns them into the eval specification that the contracts lead signs, with a golden set and a pass mark. Naming them now means the question "is M3 done?" already has an answer that is not someone's mood. A milestone accepted by nothing is accepted whenever someone gets tired of it.
+**Acceptance by criteria, drafted now and signed in [Module 3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md), coming soon.** Each milestone is accepted by named criteria such as C1, "every proposed release period matches the agreed reading". They are drafts here: Module 3 turns them into the eval specification that the contracts lead signs, with a golden set and a pass mark. Naming them now means the question "is M3 done?" already has an answer that is not someone's mood. A milestone accepted by nothing is accepted whenever someone gets tired of it, and a criterion no milestone uses is one nobody will check. Each milestone has its own id and a slice described in words.
 
 **Estimates as ranges.** "Five days" is a promise; "four to six days" is an estimate, with its uncertainty in view. Each milestone's estimate is a range of whole working days, from at least one. A range wider than three times its low end, such as 5 to 20, says the slice is not understood well enough to plan: split it into slices that are. The plan's total is the lows added up and the highs added up: at acme-travel, 12 to 34 days, which the gaps in the draft make wider than it needs to be.
 
-**Change control.** A change request names what to add or remove, why, and who asks. Applying it makes a **new version** of the scope: the version number goes up, the history gains a line that says what changed, from whom and why, and the sign-off is **cleared**, because nobody has agreed the new version yet. That last part is what makes change control worth having: the contracts lead can ask for the allocation to be read too (CR1), and the sponsor still decides whether it is paid for, by signing version 2 or not. A change with no reason, from a role nobody knows, or that changes nothing, is refused.
+**Change control.** A change request names what to add or remove, why, and who asks. Applying it makes a **new version** of the scope: the version number goes up, the history gains a line that says what changed, from whom and why, and the sign-off is **cleared**, because nobody has agreed the new version yet. That last part is what makes change control worth having: the contracts lead can ask for the allocation to be read too (CR1), and the sponsor still decides whether it is paid for, by signing version 2 or not. A change with no reason, from a role nobody knows, or that changes nothing, is refused, and so is one that adds an item without a scope id such as S6 or with fewer than six words to it.
 
 **What the code checks, and what it cannot.** The code checks that every milestone delivers and is accepted by something real, that estimates are usable ranges, that every scope item is in a milestone, and that a change makes an honest new version. Whether the slices are thin enough, the estimates right, or a change worth its cost, the team and the sponsor judge.
 
@@ -28,7 +28,7 @@ options:
 answer: '"One contract in, one proposed row out, on the contracts team''s screen"'
 explanation: >-
   A thin slice works from start to end and someone at the customer can see it. Database tables are a layer, and
-  "every field for every supplier" is the whole build. Course 2's capstone and Module 4 build this way.
+  "every field for every supplier" is the whole build. [Course 2's capstone](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md) and this course's [Module 4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md), both coming soon, build this way.
 ```
 
 ```question
@@ -58,10 +58,10 @@ explanation: >-
 
 ```question
 id: draft-criteria
-prompt: In your own words, why do the milestones name draft criteria now, before Module 3 signs the eval specification?
+prompt: In your own words, why do the milestones name draft criteria now, before Module 3, coming soon, signs the eval specification?
 answer: >-
   So that each milestone already has a definition of done that is not a matter of opinion. The criteria can still be
-  sharpened, with a golden set and a pass mark, in Module 3; their names and meaning are agreed now, and the
+  sharpened, with a golden set and a pass mark, in Module 3, coming soon; their names and meaning are agreed now, and the
   milestones point to them.
 explanation: >-
   Acceptance agreed after the work is acceptance argued about. Drafting the criteria with the plan keeps the build and
@@ -84,6 +84,8 @@ cd .workshop/tracks/python/playgrounds/24   # this step's folder: 24 is step 2.3
 python main.py
 ```
 
+It prints four problems with the draft milestones (M3's unknown criterion C9 and its wide range, M4's missing scope item and its estimate from zero days), the estimate of 12 to 34 working days, and the scope's version 2, signed off by nobody yet, with its history.
+
 ## Recap and next
 
-The plan is a set of thin slices, each accepted by named criteria and estimated as a range, and the scope changes only as a new version that someone signs. **Next:** the Module 2 recap, then Module 3, which turns the draft criteria into success criteria written as evals that the contracts lead signs.
+The plan is a set of thin slices, each accepted by named criteria and estimated as a range, and the scope changes only as a new version that someone signs. **Next:** the Module 2 recap, then [Module 3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md), coming soon, which turns the draft criteria into success criteria written as evals that the contracts lead signs.

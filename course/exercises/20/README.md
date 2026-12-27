@@ -6,7 +6,7 @@ Module 1 ends with a discovery brief that the sponsor signs: the request, the re
 
 ## Theory
 
-**Four sections.** acme-travel's scope has a goal and three lists, and every item in the lists has an id that later documents cite: the milestones of step 2.3, the success criteria of Module 3.
+**Four sections.** acme-travel's scope has a goal and three lists, and every item in the lists has an id that later documents cite: the milestones of step 2.3, and the success criteria of [Module 3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md), coming soon.
 
 | Section | What it says | At acme-travel |
 |---|---|---|
@@ -15,13 +15,13 @@ Module 1 ends with a discovery brief that the sponsor signs: the request, the re
 | Out of scope (`O1`, …) | What is not built, said out loud | O1: writing to the booking system, which only the nightly export does [N16] |
 | Assumptions (`A1`, …) | What must be true for the plan to work, each with the role that confirms it | A1: contract text may go to a model provider in the UK or the EU under a data processing agreement (confirmed by: data protection officer) |
 
-**In scope traces to the real problem.** Every item in scope cites at least one id that the brief's real problem cites. An item that traces to nothing in the real problem is someone's idea of a good feature, and it costs the time the real problem needs. If it really matters, it goes back to the sponsor as a change to the brief, not quietly into the scope.
+**In scope traces to the real problem.** Every item in scope cites at least one id that the brief's real problem cites. An item that traces to nothing in the real problem is someone's idea of a good feature, and it costs the time the real problem needs. If it really matters, it goes back to the sponsor as a change to the brief, not quietly into the scope. A citation can still be wrong, pointing at a note that does not support the item: the code sees that the id is there, and the sponsor's review checks that it says what the item claims.
 
-**Out of scope is half the agreement.** The exclusions are where expectations go wrong. The sponsor of step 0.2 may well imagine rates loaded straight into the booking system; the IT lead says nothing should write to it but the nightly export (N16). Writing that down as O1 turns a future argument into a sentence everyone has read. A scope with fewer than two exclusions has not thought about its edges. And an item cannot be both in and out: the code flags the same words in both lists, which is the usual sign of a list copied and half edited.
+**Out of scope is half the agreement.** The exclusions are where expectations go wrong. The sponsor of step 0.2 may well imagine rates loaded straight into the booking system; the IT lead says nothing should write to it but the nightly export (N16). Writing that down as O1 turns a future argument into a sentence everyone has read. A scope with fewer than two exclusions has not thought about its edges. And an item cannot be both in and out: the code flags an in-scope and an out-of-scope item that share four fifths or more of their words, which is the usual sign of a list copied and half edited.
 
 **Assumptions have owners.** An assumption is a fact the plan depends on and nobody has checked yet: that a service account can read the mailbox, that contract text may go to a provider in the EU. Each one names the role that confirms it, so it gets checked by the person who knows, before the build depends on it. "(confirmed by: sponsor)" for a question about data protection is a signature in the wrong place, and the review of the scope is where someone says so.
 
-**What the code checks, and what it cannot.** `scope_problems` checks the form: four sections, items with their ids, ids used once, at least six words to each item, every item in scope tracing to the real problem, at least two exclusions, nothing both in and out, and a confirmer on the map for every assumption. Your own scope is also checked for what this brief requires: the release period, flagged gaps and a person's approval in scope, the booking system out, and a data processing agreement confirmed by the data protection officer. Whether the goal is the right size, or an assumption the right one, is for you and the sponsor to judge.
+**What the code checks, and what it cannot.** `scope_problems` checks the form, and a scope can pass it while saying the opposite of what it should, such as "nobody needs to approve a row". So the tests on your own scope read it line by line: each required fact needs a line that states it and does not reverse it with "nobody", "no one", "never", "not", "a default" or "anything other than", and the data processing agreement needs an assumption that says it is in place and is confirmed by the data protection officer. `scope_problems` checks four sections, items with their ids, ids used once, at least six words to each item, every item in scope tracing to the real problem, at least two exclusions, nothing both in and out, and a confirmer on the map for every assumption. Your own scope is also checked for what this brief requires: the release period, flagged gaps and a person's approval in scope, the booking system out, and a data processing agreement confirmed by the data protection officer. Whether the goal is the right size, or an assumption the right one, is for you and the sponsor to judge.
 
 ## Check questions
 
@@ -88,6 +88,8 @@ source .venv/bin/activate
 cd .workshop/tracks/python/playgrounds/20   # this step's folder: 20 is step 2.1
 python main.py
 ```
+
+It lists every problem with your scope, or prints "The scope of work is ready for the sponsor to sign off." With the starter's empty scope it lists the four empty sections.
 
 ## Recap and next
 

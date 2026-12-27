@@ -8,11 +8,11 @@ RISKS = load_risks()
 FLOWS = load_flows()
 
 
-def risk(rid="R1", likelihood=3, impact=4, owner="contracts lead", cites=("N4",), mitigation=None) -> Risk:
+def risk(rid="R1", likelihood=3, impact=4, owner="contracts lead", cites=("N4",), mitigation=None, text=None) -> Risk:
     words = "Show every proposed release period to a person before it is used"
     return Risk(
         id=rid,
-        risk="A release period is wrong",
+        risk="A proposed release period is wrong and trusted" if text is None else text,
         likelihood=likelihood,
         impact=impact,
         owner=owner,
@@ -49,8 +49,13 @@ def test_a_complete_risk_has_no_problems():
 
 
 def test_a_junk_register_fails_every_rule():
-    junk = [risk(owner="", cites=(), mitigation="fix"), risk(owner="team", cites=("N99",), mitigation="")]
+    junk = [
+        risk(owner="", cites=(), mitigation="fix", text="Bad"),
+        risk(owner="team", cites=("N99",), mitigation=""),
+        risk("R2", owner="IT lead", cites=("N17",), text="x"),
+    ]
     assert risk_problems(junk) == [
+        "R1: say what the risk is in six words or more",
         "R1: name an owner from the stakeholder map",
         "R1: cites no evidence",
         "R1: a high risk needs a mitigation",
@@ -58,7 +63,31 @@ def test_a_junk_register_fails_every_rule():
         "R1: name an owner from the stakeholder map",
         "R1: cites no evidence",
         "R1: a high risk needs a mitigation",
+        "R2: say what the risk is in six words or more",
+        "R2: a risk to personal data is owned by the data protection officer",
     ]
+
+
+@pytest.mark.parametrize(
+    ("text", "short"), [("Rates go wrong", True), ("A release period proposed wrongly is trusted", False)]
+)
+def test_a_risk_says_what_it_is(text, short):
+    assert (risk_problems([risk(text=text)]) == ["R1: say what the risk is in six words or more"]) is short
+
+
+@pytest.mark.parametrize(
+    ("cites", "owner", "flagged"),
+    [
+        (("N17",), "IT lead", True),
+        (("N4", "N18"), "sponsor", True),
+        (("N17",), "data protection officer", False),
+        (("N4",), "IT lead", False),
+    ],
+)
+def test_a_risk_to_personal_data_is_owned_by_the_data_protection_officer(cites, owner, flagged):
+    problems = risk_problems([risk(cites=cites, owner=owner)])
+    assert (problems == ["R1: a risk to personal data is owned by the data protection officer"]) is flagged
+    assert problems == [] or flagged
 
 
 @pytest.mark.parametrize(
@@ -121,6 +150,14 @@ def test_the_given_map_sends_contact_details_to_the_us_with_no_agreement():
 )
 def test_the_rule_needs_all_four_conditions(safe):
     assert data_map_problems([safe]) == []
+
+
+@pytest.mark.parametrize("region", ["United Kingdom", "uk", "Europe"])
+def test_regions_are_written_exactly_uk_or_eu(region):
+    # Anything but "UK" or "EU" counts as outside them, so a map written loosely is flagged, not trusted.
+    assert data_map_problems([flow(region=region)]) == [
+        "F1: contact details leave the UK and the EU with no data processing agreement"
+    ]
 
 
 def test_a_flow_with_no_region_is_named():

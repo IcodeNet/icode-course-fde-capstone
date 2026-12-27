@@ -19,10 +19,13 @@ def milestone(mid="M1", delivers=("S1", "S2"), accepted_by=("C1",), days=(2, 4))
     return Milestone(id=mid, slice="A slice", delivers=delivers, accepted_by=accepted_by, days=days)
 
 
+ADDED = "Read the allocation of every contract for the tracker"
+
+
 def change(add=None, remove=(), reason=REASON, requested_by="contracts lead", cid="CR7") -> Change:
     return Change(
         id=cid,
-        add={"S3": "Read the allocation"} if add is None else add,
+        add={"S3": ADDED} if add is None else add,
         remove=remove,
         reason=reason,
         requested_by=requested_by,
@@ -42,7 +45,31 @@ def test_the_given_milestones_have_four_problems():
 
 
 def test_good_milestones_have_no_problems():
-    assert milestone_problems((milestone(),), SCOPE, CRITERIA) == []
+    assert milestone_problems((milestone(accepted_by=("C1", "C2")),), SCOPE, CRITERIA) == []
+
+
+def test_a_milestone_id_used_twice_is_named():
+    two = (
+        milestone("M1", delivers=("S1",), accepted_by=("C1",)),
+        milestone("M1", delivers=("S2",), accepted_by=("C2",)),
+    )
+    assert milestone_problems(two, SCOPE, CRITERIA) == ["M1: the id is used twice"]
+
+
+def test_a_milestone_with_no_slice_is_named():
+    blank = Milestone(id="M1", slice=" ", delivers=("S1", "S2"), accepted_by=("C1", "C2"), days=(2, 4))
+    assert milestone_problems((blank,), SCOPE, CRITERIA) == ["M1: describe the slice"]
+
+
+def test_a_criterion_no_milestone_uses_is_named():
+    assert milestone_problems((milestone(accepted_by=("C1",)),), SCOPE, CRITERIA) == [
+        "C2: no milestone is accepted by it"
+    ]
+
+
+def test_a_milestone_accepted_by_nothing_still_delivers_its_items():
+    given = (milestone(accepted_by=()), milestone("M2", delivers=("S1",), accepted_by=("C1", "C2")))
+    assert milestone_problems(given, SCOPE, CRITERIA) == ["M1: accepted by no criterion"]
 
 
 def test_a_junk_plan_fails():
@@ -53,20 +80,21 @@ def test_a_junk_plan_fails():
         "M1: give the estimate as a range of whole days, low to high",
         "S1: no milestone delivers it",
         "S2: no milestone delivers it",
+        "C1: no milestone is accepted by it",
+        "C2: no milestone is accepted by it",
     ]
 
 
 def test_an_unknown_criterion_is_named():
-    assert milestone_problems((milestone(accepted_by=("C1", "C7")),), SCOPE, CRITERIA) == [
-        "M1: C7 is not a draft criterion"
-    ]
+    given = (milestone(accepted_by=("C1", "C2", "C7")),)
+    assert milestone_problems(given, SCOPE, CRITERIA) == ["M1: C7 is not a draft criterion"]
 
 
 @pytest.mark.parametrize(
     ("days", "problem"), [((0, 2), "range"), ((3, 2), "range"), ((2, 6), None), ((2, 7), "wide"), ((1, 1), None)]
 )
 def test_an_estimate_is_a_usable_range(days, problem):
-    problems = milestone_problems((milestone(days=days),), SCOPE, CRITERIA)
+    problems = milestone_problems((milestone(days=days, accepted_by=("C1", "C2")),), SCOPE, CRITERIA)
     expected = {
         None: [],
         "range": ["M1: give the estimate as a range of whole days, low to high"],
@@ -77,14 +105,17 @@ def test_an_estimate_is_a_usable_range(days, problem):
 
 def test_coverage_follows_the_scopes_order():
     given = Scope(version=1, items={"S2": "b", "S1": "a", "S3": "c"}, signed_off_by=None, history=())
-    assert milestone_problems((milestone(delivers=("S1",)),), given, CRITERIA) == [
+    assert milestone_problems((milestone(delivers=("S1",), accepted_by=("C1", "C2")),), given, CRITERIA) == [
         "S2: no milestone delivers it",
         "S3: no milestone delivers it",
     ]
 
 
 def test_an_item_delivered_twice_is_covered_once():
-    two = (milestone("M1", delivers=("S1",)), milestone("M2", delivers=("S1", "S2")))
+    two = (
+        milestone("M1", delivers=("S1",), accepted_by=("C1",)),
+        milestone("M2", delivers=("S1", "S2"), accepted_by=("C2",)),
+    )
     assert milestone_problems(two, SCOPE, CRITERIA) == []
 
 
@@ -93,6 +124,11 @@ def test_an_item_delivered_twice_is_covered_once():
 
 def test_the_given_plan_takes_12_to_34_days():
     assert total_estimate(PLAN.milestones) == (12, 34)
+
+
+def test_estimates_are_added_as_given_even_when_inverted():
+    # milestone_problems reports an inverted range; the total adds what is written, so the report and the sum agree.
+    assert total_estimate((milestone(days=(5, 1)), milestone("M2", days=(2, 4)))) == (7, 5)
 
 
 def test_no_milestones_take_no_days():
@@ -120,8 +156,8 @@ def test_the_scope_passed_in_is_not_changed():
 
 
 def test_removals_go_and_additions_come_at_the_end():
-    changed = apply_change(SCOPE, change(add={"S9": "New"}, remove=("S1",)))
-    assert changed.items == {"S2": "Flag every gap", "S9": "New"}
+    changed = apply_change(SCOPE, change(add={"S9": ADDED}, remove=("S1",)))
+    assert changed.items == {"S2": "Flag every gap", "S9": ADDED}
     assert changed.history == ("v3: signed", f"v4: CR7 from the contracts lead: {REASON}")
 
 
@@ -136,6 +172,9 @@ def test_a_removal_alone_is_a_change():
         ({"requested_by": "finance"}, "CR7: requested by a role off the stakeholder map"),
         ({"remove": ("S8",)}, "CR7: S8 is not in the scope"),
         ({"add": {"S1": "Again"}}, "CR7: S1 is already in the scope"),
+        ({"add": {"X1": ADDED}}, "CR7: X1 is not a scope id such as S7"),
+        ({"add": {"S": ADDED}}, "CR7: S is not a scope id such as S7"),
+        ({"add": {"S4": "Read it"}}, "CR7: S4 needs six words or more"),
         ({"add": {}}, "CR7: changes nothing"),
     ],
 )

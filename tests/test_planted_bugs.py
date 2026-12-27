@@ -326,8 +326,8 @@ PLANTED = [
     (
         "20",
         "an item both in and out of scope passes",
-        "            if words == other:",
-        "            if words is None:",
+        "            if overlap(words, other) >= ALIKE:",
+        "            if False:",
     ),
     (
         "22",
@@ -406,6 +406,60 @@ PLANTED = [
         "any reason will do",
         "    if len(change.reason.split()) < MIN_WORDS:",
         "    if not change.reason:",
+    ),
+    (
+        "20",
+        "only identical items count as the same",
+        "if overlap(words, other) >= ALIKE:",
+        "if overlap(words, other) >= 1:",
+    ),
+    (
+        "22",
+        "a risk of a word or two passes",
+        "        if len(risk.risk.split()) < MIN_WORDS:",
+        "        if False:",
+    ),
+    (
+        "22",
+        "anyone may own a risk to personal data",
+        '        elif set(risk.cites) & set(PERSONAL_DATA_NOTES) and risk.owner != "data protection officer":',
+        "        elif False:",
+    ),
+    (
+        "22",
+        "a region written in lower case counts as UK",
+        "            and flow.region not in UK_AND_EU\n",
+        "            and flow.region.upper() not in UK_AND_EU\n",
+    ),
+    (
+        "24",
+        "a milestone id used twice passes",
+        "        if milestone.id in seen:",
+        "        if False:",
+    ),
+    (
+        "24",
+        "a blank slice passes",
+        "        if not milestone.slice.strip():",
+        "        if not milestone.slice:",
+    ),
+    (
+        "24",
+        "an unused criterion passes",
+        "for name in criteria if name not in used]",
+        "for name in criteria if False]",
+    ),
+    (
+        "24",
+        "any id starting with S may be added",
+        '        if not re.fullmatch(r"S\\d+", item):',
+        '        if not item.startswith("S"):',
+    ),
+    (
+        "24",
+        "added text of a word or two passes",
+        "        if len(text.split()) < MIN_WORDS:",
+        "        if not text:",
     ),
 ]
 

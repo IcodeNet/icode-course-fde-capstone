@@ -6,19 +6,19 @@ Step 2.1 agrees what is built and what is not. It says nothing about what could 
 
 ## Theory
 
-**A risk register.** `risks.json` is the first draft of acme-travel's register, written in week two from the brief. Each risk has a **likelihood** and an **impact**, each from 1 (rare, minor) to 5 (almost certain, severe), and its **score** is the two multiplied. The levels are agreed with the customer: here 12 or more is high, 6 to 11 medium, and below 6 low. Each risk names an **owner**, the role who watches it and acts, and a **mitigation**, what is done to make it less likely or less harmful. Each cites its evidence, as the brief does.
+**A risk register.** `risks.json` is the first draft of acme-travel's register, written in week two from the brief. Each risk has a **likelihood** and an **impact**, each from 1 (rare, minor) to 5 (almost certain, severe), and its **score** is the two multiplied. The levels are agreed with the customer: here 12 or more is high, 6 to 11 medium, and below 6 low. Each risk names an **owner**, the role who watches it and acts, and a **mitigation**, what is done to make it less likely or less harmful. Each cites its evidence, as the brief does: the ids are the notes in [step 1.1's interviews](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/10/problem/interviews.md). N11, the November event that step 1.1 found too old, is not evidence, so a risk cannot rest on it.
 
 | Risk | Score | Why it is on the list |
 |---|---|---|
-| R4 The team stops checking proposed rows once the tool seems right | 4 × 4 = 16 | The checks of N3 are why mistakes are caught today |
+| R4 The team stops checking proposed rows once the tool seems right | 4 × 4 = 16 | N3, the contracts lead's check of twelve typed contracts, is why mistakes are caught today |
 | R3 A wrong release period is trusted, and a room is sold after its release | 3 × 5 = 15 | N4 cost £380 |
-| R2 The model provider keeps contract text that names supplier contacts | 2 × 5 = 10 | N17 and N18 |
+| R2 The model provider keeps contract text that names supplier contacts | 2 × 5 = 10 | N17, the data protection officer finding contacts' names and mobile numbers in contracts; N18, their rule on sending contract text abroad |
 
-The scores are judgements, agreed in a meeting, not measurements. Their use is the order: the team talks about R4 before R5. The draft has three gaps on purpose, and the code finds them: a high risk with no mitigation, a risk with no owner, and a risk that cites nothing. Every high risk needs a mitigation of at least six words, because "monitor it" tells nobody what to do.
+The scores are judgements, agreed in a meeting, not measurements. Their use is the order: the team talks about R4 before R5. The draft has three gaps on purpose, and the code finds them: a high risk with no mitigation, a risk with no owner, and a risk that cites nothing. Every risk needs at least six words to say what it is, and every high risk a mitigation of at least six words, because "rates wrong" and "monitor it" tell nobody what to do. A risk that cites N17 or N18, the notes on personal data, is the data protection officer's to own, whoever wrote it.
 
-**A data map.** `flows.json` lists every place the contracts' data goes: what, to where, which company runs it (the **operator**), in which region the data is held, whether it carries supplier contacts' names and numbers (N17 says the inspected contracts do), and whether a **data processing agreement** is signed. That is the contract a data protection law, such as the UK GDPR, requires before another company handles personal data for you.
+**A data map.** `flows.json` lists every place the contracts' data goes: what, to where, which company runs it (the **operator**), in which region the data is held, whether it carries supplier contacts' names and numbers (N17 says the inspected contracts do), and whether a **data processing agreement** is signed. That is the contract a data protection law requires before another company handles personal data for you. In the UK the law is the UK GDPR (the General Data Protection Regulation, kept in UK law), and its Article 28 asks for such a contract with any company that processes personal data for you, wherever it is. Regions are written exactly "UK" or "EU" in the map: anything else, "United Kingdom" included, counts as outside them, so a loosely written map is flagged rather than trusted.
 
-The data protection officer's condition (N18) becomes one rule in code: contact details going to another company, outside the UK and the EU, with no agreement, is a problem. At acme-travel the fallback model provider, F3, breaks it: a setting chosen for reliability, as in [course 2's fallback step](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/56/README.md), turns into a data protection question. Everything else that takes contact details to another company becomes a **question for the data protection officer**, because the law has more to it than one rule, and that judgement is theirs, not the engineer's. Where data may be held by law, and how a deployment keeps it there, is the work of [course 7, Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship), coming soon.
+The data protection officer's condition (N18) becomes one rule in code, applied to the flows that carry contact details: contact details going to another company, outside the UK and the EU, with no agreement, is a problem. At acme-travel the fallback model provider, F3, breaks it: a setting chosen for reliability, as in [course 2's fallback step](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/56/README.md), turns into a data protection question. Everything else that takes contact details to another company becomes a **question for the data protection officer**, because the law has more to it than one rule, and that judgement is theirs, not the engineer's. The UK Information Commissioner's Office explains both sides in its "UK GDPR guidance and resources" and its "International transfers" guidance, at `ico.org.uk`. Where data may be held by law, and how a deployment keeps it there, is the work of [course 7, Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship), coming soon.
 
 **Who approves.** The register is owned by the people named in it: the contracts lead for the contracts risks, the data protection officer for the data ones. The engineer writes the first draft and keeps it current; the owners agree their lines. That is the difference between a register and a list of worries.
 
@@ -57,8 +57,9 @@ options:
   - Flags it as a problem, because contact details would leave the UK and the EU with no agreement, which the data protection officer's condition forbids
 answer: Flags it as a problem, because contact details would leave the UK and the EU with no agreement, which the data protection officer's condition forbids
 explanation: >-
-  A fallback runs exactly when things go wrong, which is when nobody is looking. The fix is a decision: an agreement, a
-  fallback in the UK or the EU, or contract text with contacts removed before it leaves.
+  A fallback runs exactly when things go wrong, which is when nobody is looking. The fix is a decision: an agreement
+  with the right terms for sending data abroad, which is the data protection officer's call, a fallback in the UK or
+  the EU, or contract text with contacts removed before it leaves.
 ```
 
 ```question
@@ -89,6 +90,8 @@ source .venv/bin/activate
 cd .workshop/tracks/python/playgrounds/22   # this step's folder: 22 is step 2.2
 python main.py
 ```
+
+It prints the register ranked (R4, 16, high, first), then four problems: R3's missing mitigation, R4's missing owner, R5's missing evidence, and the fallback flow F3. Last come two questions for the data protection officer, about F2 and F3.
 
 ## Recap and next
 

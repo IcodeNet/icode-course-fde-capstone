@@ -55,6 +55,17 @@ def same_words(line: str) -> str:
     return " ".join(re.findall(r"[\w%'-]+", body(line).lower()))
 
 
+def overlap(one: str, other: str) -> float:
+    """The share of words two lines have in common (see `same_words`): shared words over all their words, from 0 to 1.
+    Given: nothing to write."""
+    a, b = set(same_words(one).split()), set(same_words(other).split())
+    return len(a & b) / len(a | b) if a | b else 0.0
+
+
+# Two items this alike are one item written twice, which the scope cannot hold both in and out.
+ALIKE = 0.8
+
+
 def real_problem_evidence(brief: str) -> set[str]:
     """The ids that the brief's real problem cites. Given: nothing to write."""
     return {name for line in sections(brief).get("Real problem", []) for name in cited_ids(line)}
@@ -81,8 +92,8 @@ def scope_problems(text: str, brief: str, stakeholders: tuple[str, ...] = STAKEH
     - Assumptions only: no confirmer, or one that is not on the stakeholder map: "<id>: name the role that confirms it"
     Then:
     - Out of scope with fewer than two items: "Out of scope: name at least two exclusions"
-    - An in-scope and an out-of-scope item with the same words (see `same_words`): "<S id> and <O id>: the same item
-      is in and out of scope", in the order of the in-scope items.
+    - An in-scope and an out-of-scope item whose words overlap by ALIKE or more (see `overlap`): "<S id> and <O id>:
+      the same item is in and out of scope", in the order of the in-scope items, then of the out-of-scope ones.
     """
     found = sections(text)
     evidence = real_problem_evidence(brief)
@@ -119,12 +130,12 @@ def scope_problems(text: str, brief: str, stakeholders: tuple[str, ...] = STAKEH
                 problems.append(f"{item}: traces to nothing in the real problem")
             if section == "Assumptions" and confirmer(line) not in stakeholders:
                 problems.append(f"{item}: name the role that confirms it")
-            kept[section].append((item, same_words(line)))
+            kept[section].append((item, line))
         if section == "Out of scope" and len(lines) < 2:
             problems.append("Out of scope: name at least two exclusions")
     for inside, words in kept.get("In scope", []):
         for outside, other in kept.get("Out of scope", []):
-            if words == other:
+            if overlap(words, other) >= ALIKE:
                 problems.append(f"{inside} and {outside}: the same item is in and out of scope")
     return problems
 

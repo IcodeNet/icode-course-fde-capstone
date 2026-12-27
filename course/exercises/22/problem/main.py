@@ -19,10 +19,15 @@ STAKEHOLDERS = ("sponsor", "contracts lead", "contracts assistant", "IT lead", "
 EVIDENCE = frozenset([f"N{n}" for n in range(1, 19) if n != 11] + ["workflow", "sample"])
 # A risk's score is likelihood times impact, each from 1 to 5. These are the levels, as acme-travel agrees them.
 HIGH, MEDIUM = 12, 6
-# A mitigation needs this many words to say what is done.
+# A risk and a mitigation each need this many words to say what they are.
 MIN_WORDS = 6
-# Regions where contract text may go without a data processing agreement being asked for first (N18).
+# The regions, written exactly as in flows.json: "UK" and "EU" ("United Kingdom" is not "UK"). Inside N18's line:
+# contact details going to another company outside these regions with no agreement is a problem. (UK GDPR Art. 28
+# needs a contract with any processor, wherever it is: inside these regions too, which is why dpo_questions asks.)
 UK_AND_EU = ("UK", "EU")
+# Notes about personal data in the contracts (N17) and the rule for sending it out (N18): a risk that cites one is the
+# data protection officer's to own.
+PERSONAL_DATA_NOTES = ("N17", "N18")
 OWN_COMPANY = "acme-travel"
 
 
@@ -61,8 +66,11 @@ def risk_problems(risks: list[Risk]) -> list[str]:
     """Every problem with the register, risk by risk in order, and for each in this order:
 
     - An id used before: "<id>: the id is used twice"
+    - A risk of fewer than MIN_WORDS words: "<id>: say what the risk is in six words or more"
     - An owner that is not on the stakeholder map (an empty one included): "<id>: name an owner from the stakeholder
       map"
+    - Otherwise, a risk citing a note in PERSONAL_DATA_NOTES and owned by anyone but the data protection officer:
+      "<id>: a risk to personal data is owned by the data protection officer"
     - No cited id in EVIDENCE: "<id>: cites no evidence"
     - A high risk (see `level`) whose mitigation has fewer than MIN_WORDS words: "<id>: a high risk needs a
       mitigation"

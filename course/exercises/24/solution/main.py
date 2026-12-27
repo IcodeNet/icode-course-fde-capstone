@@ -7,6 +7,7 @@ its sign-off stay honest. Run it with `python main.py`.
 """
 
 import json
+import re
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict
@@ -69,15 +70,25 @@ def milestone_problems(milestones: tuple[Milestone, ...], scope: Scope, criteria
     """Every problem with the milestones, milestone by milestone in order, then the scope's coverage.
 
     For each milestone, in this order:
+    - An id used before: "<M>: the id is used twice"
+    - A slice with no words: "<M>: describe the slice"
     - Delivers nothing: "<M>: delivers no item in scope"; each id not in the scope: "<M>: <S> is not in the scope"
     - Accepted by nothing: "<M>: accepted by no criterion"; each id not in the criteria: "<M>: <C> is not a draft
       criterion"
     - Low under 1 day, or high under low: "<M>: give the estimate as a range of whole days, low to high"
     - Otherwise, high more than WIDEST times low: "<M>: the range is too wide to plan with; split the slice"
     Then, for each scope item in the scope's order that no milestone delivers: "<S>: no milestone delivers it"
+    Then, for each criterion in the criteria's order that no milestone is accepted by: "<C>: no milestone is accepted
+    by it"
     """
     problems: list[str] = []
+    seen: set[str] = set()
     for milestone in milestones:
+        if milestone.id in seen:
+            problems.append(f"{milestone.id}: the id is used twice")
+        seen.add(milestone.id)
+        if not milestone.slice.strip():
+            problems.append(f"{milestone.id}: describe the slice")
         if not milestone.delivers:
             problems.append(f"{milestone.id}: delivers no item in scope")
         problems += [
@@ -95,6 +106,8 @@ def milestone_problems(milestones: tuple[Milestone, ...], scope: Scope, criteria
             problems.append(f"{milestone.id}: the range is too wide to plan with; split the slice")
     delivered = {item for milestone in milestones for item in milestone.delivers}
     problems += [f"{item}: no milestone delivers it" for item in scope.items if item not in delivered]
+    used = {name for milestone in milestones for name in milestone.accepted_by}
+    problems += [f"{name}: no milestone is accepted by it" for name in criteria if name not in used]
     return problems
 
 
@@ -110,7 +123,9 @@ def apply_change(scope: Scope, change: Change) -> Scope:
     - A reason of fewer than MIN_WORDS words: "<id>: a change needs a reason of six words or more"
     - Requested by a role not on the stakeholder map: "<id>: requested by a role off the stakeholder map"
     - Each id to remove that is not in the scope: "<id>: <S> is not in the scope"
-    - Each id to add that is in the scope already: "<id>: <S> is already in the scope"
+    - Each id to add, in order: in the scope already: "<id>: <S> is already in the scope"; otherwise not "S" and a
+      number: "<id>: <S> is not a scope id such as S7"; otherwise text of fewer than MIN_WORDS words: "<id>: <S> needs
+      six words or more"
     - Nothing to add or remove: "<id>: changes nothing"
     Otherwise: the version goes up by one; the items lose the removed ones and gain the added ones at the end; the
     sign-off is cleared, because nobody has agreed the new version; and the history gains
@@ -123,9 +138,13 @@ def apply_change(scope: Scope, change: Change) -> Scope:
     for item in change.remove:
         if item not in scope.items:
             raise ValueError(f"{change.id}: {item} is not in the scope")
-    for item in change.add:
+    for item, text in change.add.items():
         if item in scope.items:
             raise ValueError(f"{change.id}: {item} is already in the scope")
+        if not re.fullmatch(r"S\d+", item):
+            raise ValueError(f"{change.id}: {item} is not a scope id such as S7")
+        if len(text.split()) < MIN_WORDS:
+            raise ValueError(f"{change.id}: {item} needs six words or more")
     if not change.add and not change.remove:
         raise ValueError(f"{change.id}: changes nothing")
     items = {item: text for item, text in scope.items.items() if item not in change.remove}
