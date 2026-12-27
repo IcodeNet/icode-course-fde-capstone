@@ -1,5 +1,5 @@
 {
- "_about": "Invented replies in the exact shape the Anthropic Messages API sends, one for each case of the signed specification, with synthetic ids, one variant that guesses a release period, and an overloaded service. Nothing here came from a real model.",
+ "_about": "Invented replies in the exact shape the Anthropic Messages API sends, one for each case of the signed specification, with synthetic ids, one variant that guesses a release period, one that prices the first case in euros, one that gives its rate for three sharing, and an overloaded service. Nothing here came from a real model.",
  "acme-gs-01": {
   "status": 200,
   "headers": {
@@ -274,6 +274,54 @@
    "error": {
     "type": "overloaded_error",
     "message": "Overloaded"
+   }
+  }
+ },
+ "acme-gs-01-euros": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_01"
+  },
+  "body": {
+   "id": "msg_acme_gate_01_eur",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"107.00\", \"currency\": \"EUR\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 7, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 100}, \"rate_basis\": \"per_unit\", \"occupancy\": null}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
+   }
+  }
+ },
+ "acme-gs-01-three-sharing": {
+  "status": 200,
+  "headers": {
+   "request-id": "req_acme_gate_01"
+  },
+  "body": {
+   "id": "msg_acme_gate_01_three",
+   "type": "message",
+   "role": "assistant",
+   "model": "claude-haiku-5-5",
+   "content": [
+    {
+     "type": "text",
+     "text": "{\"nightly_rate\": \"40.00\", \"currency\": \"GBP\", \"season_start\": \"2027-04-15\", \"season_end\": \"2027-10-31\", \"release_days\": 7, \"cancellation\": {\"free_until_days\": 21, \"charge_percent\": 100}, \"rate_basis\": \"per_person\", \"occupancy\": 3}"
+    }
+   ],
+   "stop_reason": "end_turn",
+   "stop_sequence": null,
+   "usage": {
+    "input_tokens": 320,
+    "output_tokens": 90
    }
   }
  }

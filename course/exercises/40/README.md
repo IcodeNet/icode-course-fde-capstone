@@ -20,7 +20,7 @@ Module 3 ends with a signed specification and a gate that blocks build v0.3 on o
 
 **Why a date is ISO only.** "1/6/27" is 1 June in Rhodes and 6 January in New York. The step 0.2 prototype read it the American way. An ISO date has one reading, so it is the only form accepted; anything else is a question for a person.
 
-**Empty and flagged, never guessed.** Every field that is missing, null or unreadable becomes empty, and is flagged. Nothing is repaired: a reply that needs repairing may be wrong in other ways too, as [course 2, step 0.2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/02/README.md) shows. A flagged field goes to a person in step 4.3, and the gate of step 3.3 counts a flagged field as not yet right, so a build that flags too much cannot pass either.
+**Empty and flagged, never guessed.** Every field that is missing, null or unreadable becomes empty, and is flagged. The code repairs no value (step 4.2 may ask the model once more, for a reply that is not JSON at all): a reply that needs repairing may be wrong in other ways too, as [course 2, step 0.2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/02/README.md) shows. A flagged field goes to a person in step 4.3, and the gate of step 3.3 counts a flagged field as not yet right, so a build that flags too much cannot pass either.
 
 **What the code checks, and what it cannot.** The reading checks the form of each value. Whether 142.00 is the right rate for that contract is the golden set's question, in step 4.5.
 

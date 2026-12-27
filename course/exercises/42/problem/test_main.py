@@ -73,6 +73,15 @@ def test_a_reply_that_did_not_finish_goes_to_a_person_without_a_repair(name, rea
     assert (result.terms, result.for_person, result.calls, len(sent)) == (None, reason, 1, 1)
 
 
+@pytest.mark.parametrize(
+    ("name", "reason"),
+    [("cut_off", "the reply was cut off at the token limit"), ("refusal", "the model refused")],
+)
+def test_the_stop_reason_of_the_repair_is_read_too(name, reason):
+    result, sent = run("chatty", name)
+    assert (result.terms, result.for_person, result.calls, len(sent)) == (None, reason, 2, 2)
+
+
 def test_another_stop_reason_is_named():
     client, _ = recorded_client("harbour")
     recorded = json.loads(open(__file__.replace("test_main.py", "recorded.json"), encoding="utf-8").read())

@@ -81,4 +81,4 @@ explanation: >-
 - [Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/30/README.md), Module 3: the gate in CI with pytest
 - [Python: sqlite3](https://docs.python.org/3/library/sqlite3.html), the catalogue's database
 
-**Next:** Module 5, the executive demo and the adoption number, coming soon.
+**Next:** [Module 5](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-5--the-executive-demo-and-the-adoption-number), the executive demo and the adoption number, coming soon.

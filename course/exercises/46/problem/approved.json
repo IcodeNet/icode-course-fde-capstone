@@ -1,5 +1,5 @@
 {
- "_about": "Invented review items from step 4.3's queue, after the contracts team's review: the rows people approved, and who approved them.",
+ "_about": "Invented review items from step 4.3's queue, after the contracts team's review: the rows people approved, and who approved them. acme-ct-03's contract states no release period; the contracts assistant confirmed it with the supplier, 14 days, and recorded it before approving the row.",
  "customer": "acme-travel",
  "items": [
   {

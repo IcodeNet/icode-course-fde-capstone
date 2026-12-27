@@ -8,13 +8,13 @@ Step 4.3 leaves a review queue, and the contracts team approves rows from it. An
 
 **The catalogue.** It is a table, one row per contract, with money stored as text so that nothing is rounded, as [course 1's capstone](https://github.com/IcodeNet/icode-course-fde-python/blob/main/course/exercises/60/README.md) stores its records in SQLite. Here it is a SQLite database in memory, so the tests write no files.
 
-**Ready to load.** A row is loaded only if it is approved by a role allowed to approve catalogue rows (a contracts assistant or the contracts lead), has every field filled, and appears once. A row with an empty field is not ready: the person reviewing it fills the value in from the contract first. The review queue's flags end here, one way or the other. The catalogue's schema refuses an empty value as well (`NOT NULL`), as a last line of defence, but the code checks first, so the error names every problem in words the team can act on.
+**Ready to load.** A row is loaded only if it is approved by a role allowed to approve catalogue rows (a contracts assistant or the contracts lead), has every field filled, and appears once. A row with an empty field is not ready: the person reviewing it fills the value in first. acme-ct-03's contract states no release period, so the contracts assistant confirms it with the supplier, as the team does today, and records it (14 days) before approving the row. The review queue's flags end here, one way or the other. The catalogue's schema refuses an empty value as well (`NOT NULL`), as a last line of defence, but the code checks first, so the error names every problem in words the team can act on.
 
 **All or none.** If any row is not ready, nothing is loaded, and the error lists every reason. A half-loaded catalogue is worse than an unloaded one: nobody knows which half.
 
 **Safe to repeat.** Loading the same rows twice changes nothing the second time: each row replaces the row with its case id, and a row the same as the stored one counts as unchanged. That is **idempotency** (an operation that has the same effect however many times it runs), which [course 1, step 6.4](https://github.com/IcodeNet/icode-course-fde-python/blob/main/course/exercises/63/README.md) builds for an API. A load that is safe to repeat can be retried after a failure without anyone checking what got through.
 
-**The diff first.** Before loading, `diff` lists what would change: new rows, and each field whose stored value differs, old value then new. At acme-travel it shows acme-ct-02's rate going from 84.00 to 168.00: last season's per-person rate, typed in as a room rate, put right at last. The contracts lead reads the diff before the load, because a change in the catalogue changes prices customers see.
+**The diff first.** Before loading, `diff` lists what would change: new rows, and each field whose stored value differs, old value then new. At acme-travel it shows acme-ct-02's rate going from 84.00 to 168.00: a per-person rate the team typed in by hand as a room rate, put right at last. The contracts lead reads the diff before the load, because a change in the catalogue changes prices customers see.
 
 ## Check questions
 
@@ -62,12 +62,12 @@ answer: >-
   new, so a surprising one, such as a rate doubling, is questioned before it is live rather than after a customer has
   paid it.
 explanation: >-
-  Here the doubling is right: it corrects last season's half-price room. The diff is how the lead knows that.
+  Here the doubling is right: it corrects a half-price room typed in by hand. The diff is how the lead knows that.
 ```
 
 ## Hands-on
 
-`main.py` holds `FIELDS`, `APPROVERS`, the models, the catalogue's `SCHEMA` and `COLUMNS`, `open_catalogue`, `values`, `stored`, `show` and `read_items`. `catalogue.json` holds last season's rows, and `approved.json` the rows the team approved this week. Write three functions, and read `test_main.py` first:
+`main.py` holds `FIELDS`, `APPROVERS`, the models, the catalogue's `SCHEMA` and `COLUMNS`, `open_catalogue`, `values`, `stored`, `show` and `read_items`. `catalogue.json` holds the rows the team typed in by hand before the extractor, and `approved.json` the rows the team approved this week. Write three functions, and read `test_main.py` first:
 
 - `not_ready(items)`: why each item cannot be loaded, in the docstring's order and wording.
 - `diff(db, items)`: what loading would change, without changing anything.

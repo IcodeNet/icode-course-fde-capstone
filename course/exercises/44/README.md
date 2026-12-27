@@ -18,12 +18,12 @@ Step 4.2 leaves terms read strictly, and a reason for each contract a person mus
 
 **The unit rate.** The catalogue prices per unit (room, suite, apartment, villa, studio) per night. A rate per unit is used as it is; a rate per person is multiplied by the occupancy, and only when the occupancy is stated. Code does the multiplication, so it can be tested; the model only reports what the contract says.
 
-**Every row waits for a person.** Scope item S5 says nothing enters the catalogue until a person approves it, so every extraction becomes a **review item**: the proposed row and the checks a person must make. The queue is sorted so the riskiest work comes first:
+**Every row waits for a person.** Scope item S5 of [step 2.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/20/README.md)'s scope of work says nothing enters the catalogue until a person approves it, so every extraction becomes a **review item**: the proposed row and the checks a person must make. The queue is sorted so the riskiest work comes first:
 
 | Priority | When |
 |---|---|
 | 0 | The whole contract must be read: step 4.2 sent it to a person |
-| 1 | A check names a costly field: the release period or the cancellation terms (N4, N5) |
+| 1 | A check names a costly field: the release period or the cancellation terms, where interview notes N4 and N5 of [step 1.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/10/README.md) say the money is lost |
 | 2 | Any other check |
 | 3 | Nothing to check: approve as read |
 
@@ -96,7 +96,7 @@ cd .workshop/tracks/python/playgrounds/44   # this step's folder: 44 is step 4.3
 python main.py
 ```
 
-It prints the queue: the cut-off contract first, then the missing release period, then a swapped season, a villa priced in pounds, a rate per person with no occupancy, and two rows to approve as read, one of them at 168.00 a room.
+It prints the queue: the cut-off contract first, then the missing release period, then a swapped season, a villa priced in euros by a supplier paid only in pounds, a rate per person with no occupancy, and two rows to approve as read, one of them at 168.00 a room.
 
 ## Recap and next
 

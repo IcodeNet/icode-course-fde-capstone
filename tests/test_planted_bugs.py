@@ -947,6 +947,30 @@ PLANTED = [
         '        "accepted_by": None,\n    }',
         '        "accepted_by": ACCEPTOR,\n    }',
     ),
+    (
+        "42",
+        "a refusal on the repair is not read",
+        '        if message.stop_reason == "refusal":',
+        '        if message.stop_reason == "refusal" and previous is None:',
+    ),
+    (
+        "44",
+        "only step 4.1's flags make a row costly",
+        "priority = 1 if fields & set(COSTLY_FIELDS)",
+        "priority = 1 if set(terms.flagged) & set(COSTLY_FIELDS)",
+    ),
+    (
+        "48",
+        "the unit rate is worked out for two sharing",
+        "rate = unit_rate(terms.reading.nightly_rate, terms.rate_basis, terms.occupancy)",
+        "rate = unit_rate(terms.reading.nightly_rate, terms.rate_basis, 2 if terms.occupancy else None)",
+    ),
+    (
+        "48",
+        "every supplier may be paid in either currency",
+        "rule_flags(terms, PAID_IN.get(case.supplier, ()))",
+        'rule_flags(terms, ("GBP", "EUR"))',
+    ),
 ]
 
 

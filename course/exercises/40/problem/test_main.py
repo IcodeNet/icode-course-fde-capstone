@@ -31,7 +31,9 @@ def test_money_written_as_text_is_read_exactly(value, amount):
     assert read_money(value) == Decimal(amount)
 
 
-@pytest.mark.parametrize("value", [142.0, 142, "142.005", "£142", "142,00", "-5", "0", "0.00", "", None, True, "1e3"])
+@pytest.mark.parametrize(
+    "value", [142.0, 142, "142.005", "£142", "142,00", "-5", "0", "0.00", "", None, True, "1e3", "\u0661\u0664\u0662"]
+)
 def test_anything_else_is_not_money(value):
     assert read_money(value) is None
 
@@ -69,6 +71,12 @@ def test_the_given_replies_flag_what_does_not_fit():
         "nothing_stated": ("release_days",),
         "per_person": (),
     }
+
+
+def test_a_value_that_does_not_fit_is_flagged_and_left_empty():
+    for name, raw in REPLIES.items():
+        terms = read_terms(raw)
+        assert all(getattr(terms.reading, field) is None for field in terms.flagged), name
 
 
 @pytest.mark.parametrize("raw", [None, [], "the terms", 42])
