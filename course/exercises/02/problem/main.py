@@ -91,8 +91,10 @@ def findings(contracts: list[Contract], outputs: list[Extraction]) -> list[str]:
     - In the contract, no value, flagged: "<id> <field>: flagged for a person; the agreed reading is <agreed>"
     - In the contract, no value, not flagged: "<id> <field>: missing; the agreed reading is <agreed>"
     - In the contract, a different value: "<id> <field>: <value>, but the agreed reading is <agreed>"
+    - In the contract, the agreed value, flagged: "<id> <field>: <value>, the agreed reading, but flagged for a person"
 
-    Values are written with `show`. A field not in the contract is right only when it has no value and is flagged.
+    Values are written with `show`. A field not in the contract is right only when it has no value and is flagged;
+    a stated field, only when it has the agreed value and is not flagged.
     An output for a contract that is not in the list is ignored.
     """
     raise NotImplementedError("Not implemented: findings")

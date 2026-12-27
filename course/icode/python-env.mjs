@@ -41,7 +41,9 @@ export const venvPython = (root = courseRoot) => join(venvBin(root), process.pla
 /** Put the virtual environment first on `env.PATH` (when it exists), so `python3` and `pytest` are the course's own. */
 export function useCourseVenv(root = courseRoot, env = process.env) {
   if (existsSync(venvPython(root))) {
-    env.PATH = venvBin(root) + delimiter + (env.PATH ?? "");
+    // Windows names it "Path"; set the key that is there, so a second PATH key is never added.
+    const key = Object.keys(env).find((name) => name.toUpperCase() === "PATH") ?? "PATH";
+    env[key] = venvBin(root) + delimiter + (env[key] ?? "");
     env.VIRTUAL_ENV = join(root, ".venv");
   }
   return env;
@@ -89,6 +91,15 @@ function setup() {
     }
   }
   const python = venvPython();
+  // A folder left by an interrupted set-up, or made by a Python without pip, has no working pip: repair it with
+  // ensurepip once, and otherwise stop and say what to do. Set-up never deletes the folder itself.
+  if (run(python, ["-m", "pip", "--version"]).status !== 0) {
+    run(python, ["-m", "ensurepip", "--upgrade"], { stdio: "inherit" });
+    if (run(python, ["-m", "pip", "--version"]).status !== 0) {
+      console.error("The virtual environment in course/.venv has no working pip. Delete the course/.venv folder, then run `npm run setup` again.");
+      return 1;
+    }
+  }
   console.log("Installing the pinned packages from requirements.lock ...");
   const args = ["-m", "pip", "install", "--disable-pip-version-check", "-r", join(repoRoot, "requirements.lock")];
   if (run(python, args, { stdio: "inherit" }).status !== 0) {

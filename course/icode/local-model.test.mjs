@@ -103,13 +103,25 @@ describe("local-model", () => {
 
   it("starts and pulls with no provider keys in Ollama's environment", async () => {
     const { state, options } = ollama();
-    const env = { PATH: "/usr/bin", ANTHROPIC_API_KEY: "test-key-not-real", OPENAI_API_KEY: "test-key-not-real", ACME_AUTH_TOKEN: "x" };
+    const env = {
+      PATH: "/usr/bin", HOME: "/home/a", OLLAMA_MODELS: "/m",
+      ANTHROPIC_API_KEY: "test-key-not-real", OPENAI_API_KEY: "test-key-not-real", ACME_AUTH_TOKEN: "x",
+      AWS_ACCESS_KEY_ID: "x", AWS_SECRET_ACCESS_KEY: "y", AWS_SESSION_TOKEN: "z", ACME_API_TOKEN: "t",
+    };
     expect(await main({ ...options, env })).toBe(EXIT.ready);
+    // --version, serve and pull: every Ollama command gets the same clean environment.
     for (const seen of [state.runEnv, ...state.envs]) {
       expect(seen.PATH).toBe("/usr/bin");
-      expect(Object.keys(seen).filter((name) => /KEY|TOKEN/.test(name))).toEqual([]);
+      expect(seen.HOME).toBe("/home/a");
+      expect(seen.OLLAMA_MODELS).toBe("/m");
+      expect(Object.keys(seen).filter((name) => /KEY|TOKEN|AWS/.test(name))).toEqual([]);
     }
     expect(state.envs).toHaveLength(2);
+  });
+
+  it("drops cloud credentials such as AWS keys and session tokens, and API tokens", () => {
+    const env = { PATH: "/usr/bin", HOME: "/home/a", OLLAMA_MODELS: "/m", AWS_ACCESS_KEY_ID: "x", AWS_SECRET_ACCESS_KEY: "y", AWS_SESSION_TOKEN: "z", ACME_API_TOKEN: "t" };
+    expect(withoutProviderKeys(env)).toEqual({ PATH: "/usr/bin", HOME: "/home/a", OLLAMA_MODELS: "/m" });
   });
 
   it("keeps the variables Ollama needs", () => {

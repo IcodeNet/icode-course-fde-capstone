@@ -94,6 +94,12 @@ PLANTED = [
     ),
     (
         "02",
+        "a right value that is flagged passes",
+        '    if field in output.flagged:\n        return f"{label}: {show(found)}, the agreed reading,',
+        '    if False:\n        return f"{label}: {show(found)}, the agreed reading,',
+    ),
+    (
+        "02",
         "money compared as text",
         "    if found != agreed:",
         "    if str(found) != str(agreed):",

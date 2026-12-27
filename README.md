@@ -26,7 +26,7 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 5 | The executive demo and the adoption number | Outcome first, a live case, one failure on purpose, and people using it | A demo script, an adoption funnel from the usage log, and a one-page executive summary | Planned |
 | 6 | Handover | Everything the customer's team needs to run it without you | A handover pack checked like code, a runbook entry for every alert, decision records | Planned |
 | 7 | The reusable pattern | One engagement's lesson, written for the next team | A pattern, a starter kit for the next engagement, and a report of needs that keep coming back | Planned |
-| 8 | Capstone (advanced) | A second engagement, for a new customer, run with your pattern | Every document and the build again, for a supplier with contracts in another shape | Planned |
+| 8 | Capstone (advanced) | A second engagement, for a new customer, run with your pattern | Every document and the build again, for acme-excursions, whose contracts come in another shape; as an optional, untested stretch, the starter kit run on any portfolio project you pick | Planned |
 
 The # column is the step number that the workshop shows: the module, a dot, and the step's place in the module. A planned module has one row until it is written.
 

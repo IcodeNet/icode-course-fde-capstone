@@ -1,6 +1,7 @@
 """The shape of every step: shared tests and given files, starters that say "Not implemented", module blocks and
 recaps, sizes, costs, synthetic data and no secrets."""
 
+import ast
 import json
 import re
 from pathlib import Path
@@ -23,6 +24,12 @@ RECORDS = {"engagement.json"}
 # Engagement documents that the learner writes in a step, by step: the starter holds the headings and the solution a
 # finished example, so they differ, like main.py. Every other file is the same in both.
 LEARNER_DOCUMENTS: dict[str, set[str]] = {}
+# The functions the learner writes in each hands-on step. Each one's body in the starter is its docstring and one
+# `raise NotImplementedError("Not implemented: <name>")`, and no other function in the starter raises it.
+LEARNER_FUNCTIONS = {
+    "01": {"done_stages", "next_action", "out_of_order"},
+    "02": {"asked_score", "findings", "needed_score"},
+}
 
 
 def course():
@@ -62,13 +69,39 @@ def test_problem_and_solution_share_their_tests_and_given_files(step):
             assert path.read_bytes() == (solution / path.name).read_bytes(), f"{step}: {path.name}"
 
 
+def not_implemented_name(function):
+    """The name in a body that is only a docstring and `raise NotImplementedError("Not implemented: <name>")`."""
+    body = function.body
+    if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
+        body = body[1:]
+    if len(body) != 1 or not isinstance(body[0], ast.Raise) or not isinstance(body[0].exc, ast.Call):
+        return None
+    call = body[0].exc
+    if getattr(call.func, "id", None) != "NotImplementedError" or len(call.args) != 1:
+        return None
+    message = call.args[0].value if isinstance(call.args[0], ast.Constant) else None
+    return message.removeprefix("Not implemented: ") if isinstance(message, str) else None
+
+
+def functions(path):
+    tree = ast.parse(path.read_text(encoding="utf-8"))
+    return {node.name: node for node in ast.walk(tree) if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))}
+
+
+def test_every_hands_on_step_lists_its_learner_functions():
+    assert sorted(LEARNER_FUNCTIONS) == HANDS_ON
+
+
 @pytest.mark.parametrize("step", HANDS_ON)
-def test_every_starter_function_says_not_implemented(step):
-    source = (EXERCISES / step / "problem" / "main.py").read_text(encoding="utf-8")
-    names = re.findall(r'raise NotImplementedError\("Not implemented: (\w+)"\)', source)
-    assert names
-    for name in names:
-        assert re.search(rf"def {name}[\[(]", source), name  # a generic function has [T] before its arguments
+def test_every_learner_function_says_not_implemented_in_the_starter_and_is_written_in_the_solution(step):
+    starter = functions(EXERCISES / step / "problem" / "main.py")
+    solution = functions(EXERCISES / step / "solution" / "main.py")
+    expected = LEARNER_FUNCTIONS[step]
+    for name in expected:
+        assert name in starter and not_implemented_name(starter[name]) == name, f"{step}: {name} in the starter"
+        assert name in solution and not_implemented_name(solution[name]) is None, f"{step}: {name} in the solution"
+    raising = {name for name, node in starter.items() if not_implemented_name(node) is not None}
+    assert raising == expected, f"{step}: the starter's unwritten functions are {sorted(raising)}"
 
 
 def test_every_file_in_a_step_is_under_the_size_limit():
@@ -84,11 +117,34 @@ def test_no_file_holds_something_that_looks_like_a_real_key():
                 assert not KEY_PATTERN.search(path.read_text(encoding="utf-8")), path.relative_to(ROOT)
 
 
+def reads_a_credential(source):
+    """True when the code names a provider credential in any way: os.environ[...], os.environ.get(...), os.getenv(...)
+    or a constant. Words in a comment count too, which errs on the side of the notice."""
+    return any(name in source for name in CREDENTIAL_NAMES)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        'os.getenv("ANTHROPIC_API_KEY")',
+        'os.environ.get("OPENAI_API_KEY", "")',
+        'os.environ["ANTHROPIC_AUTH_TOKEN"]',
+        'KEY = "OPENAI_ADMIN_KEY"',
+    ],
+)
+def test_the_credential_check_finds_every_way_of_reading_a_key(source):
+    assert reads_a_credential(source)
+
+
+def test_the_credential_check_lets_other_settings_through():
+    assert not reads_a_credential('os.getenv("COURSE_CHAT_MODEL")')
+
+
 def test_a_step_that_names_a_provider_credential_says_it_can_cost_money():
     for step in HANDS_ON:
         for path in sorted((EXERCISES / step).glob("*/*.py")):
             source = path.read_text(encoding="utf-8")
-            if any(name in source for name in CREDENTIAL_NAMES):
+            if reads_a_credential(source):
                 cost = lab(step).get("cost")
                 kind = cost.get("kind") if isinstance(cost, dict) else cost
                 assert kind == "paid-optional", f"{step}: {path.relative_to(EXERCISES / step)}"
@@ -107,11 +163,11 @@ def test_every_given_data_file_says_it_is_invented(step):
 
 
 def names_in(value, keys=("customer", "supplier")):
-    """Every customer and supplier named anywhere in a JSON value."""
+    """Every (key, name) pair for a customer or a supplier named anywhere in a JSON value."""
     if isinstance(value, dict):
         for key, item in value.items():
             if key in keys and isinstance(item, str):
-                yield item
+                yield key, item
             else:
                 yield from names_in(item, keys)
     elif isinstance(value, list):
@@ -121,7 +177,8 @@ def names_in(value, keys=("customer", "supplier")):
 
 @pytest.mark.parametrize("step", HANDS_ON)
 def test_every_customer_and_supplier_is_synthetic(step):
-    # Customers are acme-… and suppliers Acme …: no real business appears in the course's data.
+    # Customers are acme-… and suppliers Acme …, exactly: no real business appears in the course's data.
+    prefixes = {"customer": "acme-", "supplier": "Acme "}
     for path in given_json(step):
-        for name in names_in(json.loads(path.read_text(encoding="utf-8"))):
-            assert name.lower().startswith("acme"), f"{step}: {path.name} names {name!r}"
+        for key, name in names_in(json.loads(path.read_text(encoding="utf-8"))):
+            assert name.startswith(prefixes[key]), f"{step}: {path.name} names the {key} {name!r}"

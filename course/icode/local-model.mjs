@@ -5,7 +5,7 @@
 // model when it is missing. When Ollama is not installed it prints the download link and the install command, and
 // stops: running an installer is the learner's decision. The lessons' tests never need any of this.
 //
-// It passes Ollama an environment without provider keys and tokens (ANTHROPIC_API_KEY, OPENAI_API_KEY and the like).
+// It passes Ollama an environment without provider keys and tokens (ANTHROPIC_API_KEY, OPENAI_API_KEY, AWS credentials and the like).
 //
 // Exit codes: 0 ready, 1 failed, 2 Ollama is not installed.
 import { spawn, spawnSync } from "node:child_process";
@@ -44,7 +44,7 @@ export function installHelp(platform = process.platform) {
 
 /** A copy of `env` without provider keys and tokens: Ollama runs on this computer and needs none of them. */
 export function withoutProviderKeys(env = process.env) {
-  const secret = /^(ANTHROPIC|OPENAI|AZURE_OPENAI|GEMINI|GOOGLE_API|MISTRAL|COHERE|GROQ|HF|HUGGINGFACE)_|_(API_KEY|AUTH_TOKEN|ACCESS_TOKEN|SECRET)$/;
+  const secret = /^(ANTHROPIC|OPENAI|AZURE_OPENAI|AWS|GEMINI|GOOGLE_API|MISTRAL|COHERE|GROQ|HF|HUGGINGFACE)_|_(API_KEY|API_TOKEN|AUTH_TOKEN|ACCESS_TOKEN|SECRET)$/;
   return Object.fromEntries(Object.entries(env).filter(([name]) => !secret.test(name)));
 }
 

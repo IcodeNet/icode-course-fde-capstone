@@ -159,6 +159,14 @@ def test_a_stated_field_flagged_for_a_person_says_so():
     ]
 
 
+def test_a_right_value_that_is_flagged_is_still_a_finding():
+    flagged = output(currency="GBP", flagged=("currency",))
+    assert findings([contract()], [flagged]) == [
+        "acme-ct-90 currency: GBP, the agreed reading, but flagged for a person"
+    ]
+    assert needed_score([contract()], [flagged]) == 0.0
+
+
 def test_findings_follow_the_order_of_the_contracts_then_the_fields():
     contracts = [contract("acme-ct-91"), contract("acme-ct-90")]
     outputs = [output("acme-ct-90", currency="EUR", nightly_rate=None), output("acme-ct-91", release_days=3)]

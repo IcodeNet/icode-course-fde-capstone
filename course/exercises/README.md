@@ -20,7 +20,7 @@ A forward deployed engineer is handed a request, and the request is rarely the r
 
 **What is ready:** Module 0, the opening, the stages of an engagement, and one prototype with two scores. Modules 1 to 8 (discovery, scope of work, success criteria as evals, the thin build, the executive demo, handover, the reusable pattern, and a second engagement as the capstone) are planned.
 
-**Before you start:** you need courses 1 to 7, or the same skills, and Python 3.12 or later from [python.org](https://www.python.org/downloads/) (`python3 --version` checks it). `npm run setup` installs Pydantic and the course's tools into its own environment, and `npm run doctor` checks them. No API key is needed. Step 0.1, **Start here**, explains everything in full.
+**Before you start:** for Module 0 you need course 1, or the same skills (later modules build on courses 2 to 7), and Python 3.12 or later from [python.org](https://www.python.org/downloads/) (`python3 --version` checks it). `npm run setup` installs Pydantic and the course's tools into its own environment, and `npm run doctor` checks them. No API key is needed. Step 0.1, **Start here**, explains everything in full.
 
 **Optional, free: a real model on your computer.** [Ollama](https://ollama.com/download) runs open models locally. No test needs it; Module 4 uses it to try the extraction on a real model for free. `npm run local-model` checks it, starts it, and downloads the course's model, llama3.2; if Ollama is missing, it says how to install it.
 

@@ -8,7 +8,7 @@ The next morning the contracts lead, who runs the team that retypes the contract
 
 ## Theory
 
-**What the contracts team needs.** A supplier contract sets out what acme-travel pays a hotel and on what terms. The team retypes six fields from each one into the catalogue, which the itinerary builder prices holidays from:
+**What the contracts team needs.** A supplier contract sets out what acme-travel pays a hotel and on what terms. The team retypes six fields from each one (the season's start and end are two) into the catalogue, which the itinerary builder prices holidays from:
 
 | Field | What it is | Why a mistake costs money |
 |---|---|---|
@@ -18,7 +18,7 @@ The next morning the contracts lead, who runs the team that retypes the contract
 | `release_days` | Unsold rooms go back to the supplier this many days before arrival | A room sold after its release date may no longer be acme-travel's to sell |
 | `cancellation` | Free cancellation until so many days before arrival, then a share of the stay is charged | A customer told they can cancel free, when the supplier charges, costs acme-travel the difference |
 
-`contracts.json` holds six invented contracts, each with the **agreed reading**: the value of each field as the contracts team reads it, or `null` where the contract does not state it. `prototype.json` holds what the prototype read from each. Both are read with the Pydantic models in `main.py`, with money as `Decimal` and dates as `date`, as [Module 2 of course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/course/exercises/20/README.md) teaches.
+`contracts.json` holds six invented contracts, each with the **agreed reading**: the value of each field as the contracts team reads it, or `null` where the contract does not state it. `prototype.json` holds what the prototype read from each. Both are read with the Pydantic models in `main.py`, with dates as `date`, as [Module 2 of course 1](https://github.com/IcodeNet/icode-course-fde-python/blob/main/course/exercises/20/README.md) teaches, and money as `Decimal`, as [step 6.2 of course 2](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/62/README.md) teaches.
 
 **Six contracts, five kinds of trouble.**
 
@@ -31,7 +31,7 @@ The next morning the contracts lead, who runs the team that retypes the contract
 | acme-ct-05 | A rate with no currency | Filled in GBP, its default |
 | acme-ct-06 | Everything, clearly | Got everything right |
 
-Two of those mistakes are guesses: the prototype filled a gap with a default instead of saying it did not know. A guess is worse than a gap, because it looks like a fact. So the rule for a field the contract does not state is strict: the right output is **no value, flagged for a person**. A value that is stated in the contract and flagged for a person is safe, and it still is not right: a person has to do the work.
+Two of those mistakes are guesses: the prototype filled a gap with a default instead of saying it did not know. A guess is worse than a gap, because it looks like a fact. So the rule for a field the contract does not state is strict: the right output is **no value, flagged for a person**. For a field the contract does state, a flag is safe and still not right, because a flagged field always goes to a person, who then does the work: a flagged field is a finding whether it is empty or filled in, and even when its value is the agreed one.
 
 **Two scores.**
 
