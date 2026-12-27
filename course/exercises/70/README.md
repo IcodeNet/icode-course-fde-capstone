@@ -15,7 +15,7 @@ Module 6 frees acme-travel: its own team runs the extractor and its service owne
 | Design | The shape of the solution, without the code | The next customer |
 | Traps | The mistakes this kind of engagement invites, each tied to a finding | The next team |
 | Evidence | What this engagement found, with its findings cited | Anyone who doubts a trap |
-| Template | Where to start: the starter kit of step 7.2 and its documents | The next team |
+| Template | Where to start: the starter kit of [step 7.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/72/README.md) and its documents | The next team |
 | Review | "Reviewed by: practice lead" | The practice |
 
 **Written for the next customer.** Problem, Context, Design, Traps and Template name no customer and no supplier: "a team types supplier contract terms by hand", not "acme-travel's contracts team". The check looks for the shared name of every invented customer and supplier, "acme" in any case and form (acme-travel, Acme Harbour Hotel, ACME, Acme's); a name it cannot know, such as a real person's, is the practice lead's to catch. A pattern that names its first customer is a case study; one that does not can be picked up by someone who has never heard of them. Evidence is where the names belong, because that is where the reader checks the claim.
