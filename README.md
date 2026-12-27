@@ -42,7 +42,10 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 4.4 | Into the catalogue | Approved rows loaded all or none, safe to repeat, after a diff the contracts lead reads | The catalogue load into SQLite and its diff | Written |
 | 4.5 | The gate on every change | The whole build scored by the signed specification; only the contracts lead accepts it, on its gate report | Build v0.4, its gate report and its acceptance | Written |
 | 4.6 | Recap | What Module 4 solved | | Written |
-| 5 | The executive demo and the adoption number | Outcome first, a live case, one failure on purpose, and people using it | A demo script, an adoption funnel from the usage log, and a one-page executive summary | Coming soon |
+| 5.1 | The demo script | Outcome and today's gate score first, a live case the customer chose, one failure on purpose, the adoption measure and one decision, in twenty minutes | The checks on a demo script, and acme-travel's demo script | Written |
+| 5.2 | The adoption funnel from the usage log | Intended, tried, came back, relied on it: adoption read from the log the build writes | The funnel, its biggest drop, and the hours saved against step 1.2's baseline | Written |
+| 5.3 | The one-page executive summary | One page the sponsor forwards: every number from the evidence, with its source | The summary generated from the evidence, and the checks on any version of it | Written |
+| 5.4 | Recap | What Module 5 solved | | Written |
 | 6 | Handover | Everything the customer's team needs to run it without you | A handover pack checked like code, a runbook entry for every alert, decision records | Coming soon |
 | 7 | The reusable pattern | One engagement's lesson, written for the next team | A pattern, a starter kit for the next engagement, and a report of needs that keep coming back | Coming soon |
 | 8 | Capstone (advanced) | A second engagement, for a new customer, run with your pattern | Every document and the build again, for acme-excursions, whose contracts come in another shape; as an optional, untested stretch, the starter kit run on any portfolio project you pick | Coming soon |

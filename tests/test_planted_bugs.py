@@ -973,8 +973,8 @@ PLANTED = [
     (
         "50",
         "a golden-set contract may be the live case",
-        '    elif ids[0] in week.golden_set:\n        problems.append(f"Live case:',
-        '    elif ids[0] in ():\n        problems.append(f"Live case:',
+        '    elif one in week.golden_set:\n        problems.append(f"Live case:',
+        '    elif one in ():\n        problems.append(f"Live case:',
     ),
     (
         "50",
