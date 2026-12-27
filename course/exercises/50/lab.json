@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The demo script",
+  "description": "Write the executive demo as a script the code checks: the agreed outcome and today's gate score first, a live case the customer chose from this week's contracts, one failure on purpose and what the build does with it, the adoption measure, and one decision for the sponsor, within twenty minutes.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement timings and script_problems in main.py, write your demo script in demo-script.md, then run the tests."
+}

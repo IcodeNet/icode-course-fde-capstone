@@ -1,0 +1,132 @@
+"""Step 5.1: the demo script.
+
+Module 4 leaves a build that passes the signed gate, and the contracts lead accepted it. The sponsor still has to
+decide whether the whole contracts team uses it, and gives the engagement twenty minutes to show why. You write the
+demo script in `demo-script.md`, and this step's code checks it: the agreed outcome and today's score first, a live
+case the customer chose, one failure on purpose and what the build does with it, the adoption measure, and one
+decision asked for, within the time. Run it with `python main.py`.
+"""
+
+import json
+import re
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict
+
+HERE = Path(__file__).parent
+
+# acme-travel's stakeholder map (step 1.1): the roles that can choose the live case, all of them at the customer.
+STAKEHOLDERS = ("sponsor", "contracts lead", "contracts assistant", "IT lead", "data protection officer")
+SECTIONS = ("Outcome", "Live case", "Failure on purpose", "Adoption", "Decision")
+# The sponsor's slot, in minutes.
+SLOT_MINUTES = 20
+# A section needs this many words, not counting its time line, to say something a reader can check.
+MIN_WORDS = 6
+TIME = re.compile(r"^Time: (\d+) min$")
+CONTRACT_ID = re.compile(r"\bacme-(?:ct|gs)-\d+\b")
+CHOSEN_BY = re.compile(r"\(chosen by: ([^)]*)\)")
+# A line that says what the build does must say it, not deny it.
+NEGATION = re.compile(r"\b(not|no|never|without|nobody|nothing|cannot|can't|doesn't|don't|isn't|won't)\b")
+# How the fields of step 4.1 are said in words.
+FIELD_WORDS = {
+    "nightly_rate": "rate",
+    "currency": "currency",
+    "season_start": "season",
+    "season_end": "season",
+    "release_days": "release period",
+    "cancellation": "cancellation",
+}
+# The adoption funnel's stages, which step 5.2 measures.
+STAGES = ("intended", "tried", "came back", "relied on it")
+
+
+class Contract(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    id: str
+    supplier: str
+    flagged: tuple[str, ...]
+    for_person: str | None
+
+
+class Week(BaseModel):
+    """The pilot's week: the accepted gate report of step 4.5, and this week's contracts as the build read them."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+    customer: str
+    build: str
+    cases_passed: int
+    cases: int
+    pass_mark_percent: int
+    accepted_by: str
+    golden_set: tuple[str, ...]
+    contracts: tuple[Contract, ...]
+
+
+def load_week(path: Path = HERE / "pilot-week.json") -> Week:
+    """This week's facts. Given: nothing to write."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data.pop("_about", None)
+    return Week.model_validate(data)
+
+
+def sections(text: str) -> dict[str, list[str]]:
+    """Each "## " section, with its lines stripped and blank lines left out. Given: nothing to write."""
+    found: dict[str, list[str]] = {}
+    current: list[str] | None = None
+    for line in text.splitlines():
+        if line.startswith("## "):
+            current = found.setdefault(line[3:].strip(), [])
+        elif current is not None and line.strip():
+            current.append(line.strip())
+    return found
+
+
+def says(line: str, *words: str) -> bool:
+    """Whether a line holds every one of the words, in lower case, and no negation. Given: nothing to write."""
+    lower = line.lower()
+    return all(word in lower for word in words) and not NEGATION.search(lower)
+
+
+def timings(found: dict[str, list[str]]) -> dict[str, int | None]:
+    """Each of SECTIONS with its minutes, in SECTIONS order: from its first line that matches TIME exactly, or None
+    when it has none (or the section is missing)."""
+    raise NotImplementedError("Not implemented: timings")
+
+
+def script_problems(text: str, week: Week) -> list[str]:
+    """Every problem with a demo script, in this order. Ids are contract ids (CONTRACT_ID).
+
+    - The sections not exactly SECTIONS, in order: "the script's sections are <SECTIONS joined with ", ">, in this
+      order", and nothing else is checked.
+    - Each section in order: no time line (see `timings`): "<section>: no time line, such as Time: 3 min"; fewer than
+      MIN_WORDS words in its other lines: "<section>: says too little to check".
+    - The times that are given add up to more than SLOT_MINUTES: "the demo runs <total> minutes; the sponsor has 20".
+    - Outcome, for each fact the text does not hold: "Outcome: does not give the gate score, <passed> of <cases>",
+      "... the pass mark, <percent>%", "... the build, <build>", "... who accepted it, the <role>". And each
+      "<n> of <m>" in it that is not the gate score: "Outcome: <n> of <m> is not the gate score".
+    - Live case: not exactly one id: "Live case: names <count> contracts; name the one the customer chose"; one in the
+      golden set: "Live case: <id> is in the golden set, which the gate has scored already"; one not among this
+      week's contracts: "Live case: <id> is not one of this week's contracts". Then no "(chosen by: <role>)": "Live
+      case: does not say who chose it"; a role not in STAKEHOLDERS: "Live case: chosen by <role>, not by acme-travel".
+    - Failure on purpose: not exactly one id: "Failure on purpose: names <count> contracts; show one"; not among this
+      week's contracts: "Failure on purpose: <id> is not one of this week's contracts"; read cleanly (nothing flagged,
+      not for a person): "Failure on purpose: <id> is read cleanly; show one the build cannot read". Otherwise, for a
+      contract for a person, no line that `says` "a person": "Failure on purpose: does not say that <id> goes to a
+      person"; for a flagged one, the words of each flagged field (FIELD_WORDS, each once) with no line that `says`
+      "flag" and them: "Failure on purpose: does not say that the <words> is flagged".
+    - Adoption: each of STAGES no line holds (in lower case): "Adoption: does not name the stage '<stage>'".
+    - Decision: not exactly one "?" in it: "Decision: asks <count> questions; ask for one decision"; no "sponsor" in
+      it: "Decision: does not say who decides: the sponsor".
+    """
+    raise NotImplementedError("Not implemented: script_problems")
+
+
+if __name__ == "__main__":
+    script = (HERE / "demo-script.md").read_text(encoding="utf-8")
+    week = load_week()
+    times = timings(sections(script))
+    print(", ".join(f"{name}: {minutes} min" for name, minutes in times.items()))
+    for line in script_problems(script, week) or ["The demo script is ready to rehearse."]:
+        print(line)

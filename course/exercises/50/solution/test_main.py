@@ -102,6 +102,11 @@ def test_every_section_needs_a_time_and_enough_words():
     ]
 
 
+def test_six_words_are_enough_for_a_section():
+    text = script(Decision="Time: 2 min\n- Sponsor, will you roll out?")
+    assert script_problems(text, WEEK) == []
+
+
 def test_the_time_line_does_not_count_as_words():
     text = script(Decision="Time: 2 min\n- Sponsor, roll out?")
     assert "Decision: says too little to check" in script_problems(text, WEEK)
@@ -135,16 +140,26 @@ def test_another_score_in_the_outcome_is_named():
 @pytest.mark.parametrize(
     ("live", "problem"),
     [
-        ("- acme-gs-03, from the golden set (chosen by: contracts lead).", "acme-gs-03 is in the golden set"),
-        ("- acme-ct-999, an old contract (chosen by: contracts lead).", "acme-ct-999 is not one of this week's"),
-        ("- acme-ct-112 and acme-ct-113, two cases (chosen by: contracts lead).", "names 2 contracts"),
-        ("- A contract that the team picks on the day (chosen by: contracts lead).", "names 0 contracts"),
+        (
+            "- acme-gs-03, from the golden set (chosen by: contracts lead).",
+            "acme-gs-03 is in the golden set, which the gate has scored already",
+        ),
+        (
+            "- acme-ct-999, an old contract (chosen by: contracts lead).",
+            "acme-ct-999 is not one of this week's contracts",
+        ),
+        (
+            "- acme-ct-112 and acme-ct-113, two cases (chosen by: contracts lead).",
+            "names 2 contracts; name the one the customer chose",
+        ),
+        (
+            "- A contract that the team picks on the day (chosen by: contracts lead).",
+            "names 0 contracts; name the one the customer chose",
+        ),
     ],
 )
 def test_the_live_case_is_one_of_this_weeks_contracts_not_the_golden_set(live, problem):
-    problems = script_problems(script(Live_case=f"Time: 7 min\n{live}"), WEEK)
-    assert len(problems) == 1 and problem in problems[0]
-    assert problems[0].startswith("Live case: ")
+    assert script_problems(script(Live_case=f"Time: 7 min\n{live}"), WEEK) == [f"Live case: {problem}"]
 
 
 def test_the_same_live_case_named_twice_is_one_contract():
@@ -160,7 +175,7 @@ def test_the_same_live_case_named_twice_is_one_contract():
             "(chosen by: forward deployed engineer)",
             "Live case: chosen by forward deployed engineer, not by acme-travel",
         ),
-        ("(chosen by: us)", "Live case: chosen by us, not by acme-travel"),
+        ("(chosen by:  us )", "Live case: chosen by us, not by acme-travel"),
     ],
 )
 def test_the_customer_chooses_the_live_case(chosen, problem):
@@ -177,16 +192,21 @@ def test_any_role_at_acme_travel_may_choose(role):
 @pytest.mark.parametrize(
     ("failure", "problem"),
     [
-        ("- acme-ct-112 is read and the build flags it for review.", "acme-ct-112 is read cleanly"),
-        ("- acme-gs-07 has its release period flagged by the build.", "acme-gs-07 is not one of this week's"),
+        (
+            "- acme-ct-112 is read and the build flags it for review.",
+            "acme-ct-112 is read cleanly; show one the build cannot read",
+        ),
+        (
+            "- acme-gs-07 has its release period flagged by the build.",
+            "acme-gs-07 is not one of this week's contracts",
+        ),
         ("- Nothing fails today, the build reads every contract.", "names 0 contracts; show one"),
         ("- acme-ct-117 and acme-ct-119 both flag their release period.", "names 2 contracts; show one"),
     ],
 )
 def test_the_failure_is_one_contract_the_build_cannot_read(failure, problem):
     problems = script_problems(script(Failure_on_purpose=f"Time: 4 min\n{failure}"), WEEK)
-    assert len(problems) == 1 and problem in problems[0]
-    assert problems[0].startswith("Failure on purpose: ")
+    assert problems == [f"Failure on purpose: {problem}"]
 
 
 @pytest.mark.parametrize(

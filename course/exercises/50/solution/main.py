@@ -159,13 +159,14 @@ def script_problems(text: str, week: Week) -> list[str]:
 
     this_week = {contract.id: contract for contract in week.contracts}
     live = " ".join(found["Live case"])
-    ids = sorted(set(CONTRACT_ID.findall(live)))
-    if len(ids) != 1:
+    ids = set(CONTRACT_ID.findall(live))
+    one = next(iter(ids)) if len(ids) == 1 else None
+    if one is None:
         problems.append(f"Live case: names {len(ids)} contracts; name the one the customer chose")
-    elif ids[0] in week.golden_set:
-        problems.append(f"Live case: {ids[0]} is in the golden set, which the gate has scored already")
-    elif ids[0] not in this_week:
-        problems.append(f"Live case: {ids[0]} is not one of this week's contracts")
+    elif one in week.golden_set:
+        problems.append(f"Live case: {one} is in the golden set, which the gate has scored already")
+    elif one not in this_week:
+        problems.append(f"Live case: {one} is not one of this week's contracts")
     chosen = CHOSEN_BY.search(live)
     if chosen is None:
         problems.append("Live case: does not say who chose it")
@@ -173,13 +174,14 @@ def script_problems(text: str, week: Week) -> list[str]:
         problems.append(f"Live case: chosen by {chosen.group(1).strip()}, not by acme-travel")
 
     failure = found["Failure on purpose"]
-    ids = sorted(set(CONTRACT_ID.findall(" ".join(failure))))
-    if len(ids) != 1:
+    ids = set(CONTRACT_ID.findall(" ".join(failure)))
+    one = next(iter(ids)) if len(ids) == 1 else None
+    if one is None:
         problems.append(f"Failure on purpose: names {len(ids)} contracts; show one")
-    elif ids[0] not in this_week:
-        problems.append(f"Failure on purpose: {ids[0]} is not one of this week's contracts")
+    elif one not in this_week:
+        problems.append(f"Failure on purpose: {one} is not one of this week's contracts")
     else:
-        contract = this_week[ids[0]]
+        contract = this_week[one]
         if contract.for_person is not None:
             if not any(says(line, "a person") for line in failure):
                 problems.append(f"Failure on purpose: does not say that {contract.id} goes to a person")
