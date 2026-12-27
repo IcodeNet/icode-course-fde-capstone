@@ -117,6 +117,9 @@ def new_engagement(target: Path, names: dict[str, str], templates: Path = TEMPLA
             out = folder / relative
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(text, encoding="utf-8")
+        if target.is_dir():
+            # An empty folder is in the way of the rename on some systems (Windows): take it away first.
+            target.rmdir()
         folder.replace(target)
     except BaseException:
         shutil.rmtree(folder, ignore_errors=True)

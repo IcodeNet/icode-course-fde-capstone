@@ -250,3 +250,25 @@ def test_a_failed_write_into_an_empty_folder_leaves_it_empty(tmp_path, monkeypat
     with pytest.raises(OSError):
         new_engagement(target, NAMES)
     assert [p.name for p in tmp_path.iterdir()] == ["e"] and list(target.iterdir()) == []
+    monkeypatch.undo()
+    assert new_engagement(target, NAMES) == FILES
+
+
+def test_an_empty_target_folder_is_taken_away_before_the_rename(tmp_path, monkeypatch):
+    # On Windows a rename onto an existing folder fails, even an empty one; this plays that rule here.
+    real = Path.replace
+
+    def strict(self, target):
+        if Path(target).exists():
+            raise FileExistsError(target)
+        return real(self, target)
+
+    monkeypatch.setattr(Path, "replace", strict)
+    target = tmp_path / "e"
+    target.mkdir()
+    try:
+        made = new_engagement(target, NAMES)
+    except FileExistsError:
+        pytest.fail("the empty target folder was in the way of the rename")
+    assert made == FILES
+    assert new_engagement(tmp_path / "f", NAMES) == FILES

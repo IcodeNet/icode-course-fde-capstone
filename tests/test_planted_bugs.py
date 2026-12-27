@@ -1799,6 +1799,12 @@ PLANTED = [
         '    return f"{number} {word}" if number == 1 else f"{number} {word}s"',
         '    return f"{number} {word}s"',
     ),
+    (
+        "72",
+        "an empty target folder is not taken away before the rename",
+        "            target.rmdir()\n",
+        "            pass\n",
+    ),
 ]
 
 
