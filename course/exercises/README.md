@@ -1,21 +1,28 @@
-This is the course home page, the first thing a learner sees. Say in one or two sentences which problem the course solves. Keep the page short, so that the outline below stays in view. Step 01 explains everything in full.
+A forward deployed engineer is handed a request, and the request is rarely the real problem. This course is the field work around the engineering: finding the real problem, agreeing what is built and how everyone will know it works, building a thin first version, winning the decision to roll it out, handing it over and leaving a pattern for the next team. It follows acme-travel, an invented tour operator, and checks every document of the engagement with tests, offline and at no cost.
 
-**The goal.** Say in one sentence what the learner can do at the end.
+**The goal.** Run a whole engagement for a customer: a discovery brief, a scope of work, success criteria written as evals the customer signs, a thin build of a supplier contract and rate extractor on the earlier courses' parts, an executive demo with an adoption number, a handover pack, and a reusable pattern, then run it all again for a second customer.
 
 **The main terms.**
 
 | Term | The question it answers |
 |---|---|
-| First term | Replace with a plain question |
-| Second term | Replace with a plain question |
+| Stated problem and real problem | What were we asked for, and what is actually costing the customer? |
+| Discovery | How do we find the real problem before building anything? |
+| Scope of work | What is built, what is not, and how is it accepted? |
+| Success criteria and evals | How will everyone know it works, scored by a computer? |
+| Thin build | What is the narrowest version that works from start to end? |
+| Executive demo and adoption | Will the people who decide say yes, and do the people it is for use it? |
+| Handover | Can the customer's team run it without us? |
+| Reusable pattern | Can the next team, at the next customer, start from what we learned? |
+| Sign-off | Who has agreed each document, and does their role own it? |
 
-**Where this course fits.** Show the path to becoming an AI engineer, with this course on it.
+**Where this course fits.** It is course 8, the last, of the forward deployed AI engineer track. Courses 1 to 7 come before it: [Production Python for AI engineers](https://github.com/IcodeNet/icode-course-fde-python) and [Calling frontier models in production](https://github.com/IcodeNet/icode-course-fde-models) are written, and courses 3 to 7 (MCP servers and agent skills, enterprise retrieval, eval gates and monitoring, data pipelines, and shipping in the customer's environment) are planned. Its result is a portfolio piece: the first version of project 4 in iCode's holiday and travel portfolio, with the documents that show how it was found, agreed, built and handed over.
 
-1. The course before, with a link: what it gives the learner.
-2. **This course:** what it adds.
-3. The course after, with a link: what it builds on top.
+**What is ready:** Module 0, the opening, the stages of an engagement, and one prototype with two scores. Modules 1 to 8 (discovery, scope of work, success criteria as evals, the thin build, the executive demo, handover, the reusable pattern, and a second engagement as the capstone) are planned.
 
-**Before you start:** say what the learner needs to know and install, with a link for each program and the command that checks it.
+**Before you start:** you need courses 1 to 7, or the same skills, and Python 3.12 or later from [python.org](https://www.python.org/downloads/) (`python3 --version` checks it). `npm run setup` installs Pydantic and the course's tools into its own environment, and `npm run doctor` checks them. No API key is needed. Step 0.1, **Start here**, explains everything in full.
+
+**Optional, free: a real model on your computer.** [Ollama](https://ollama.com/download) runs open models locally. No test needs it; Module 4 uses it to try the extraction on a real model for free. `npm run local-model` checks it, starts it, and downloads the course's model, llama3.2; if Ollama is missing, it says how to install it.
 
 **Not sure what is set up?** Run `npm run help` in the `course` folder. It shows what is done, explains each step and gives the next command. It changes nothing.
 

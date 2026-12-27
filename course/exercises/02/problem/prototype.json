@@ -1,0 +1,35 @@
+{
+  "_about": "Invented output of the first prototype, built in two days from the sponsor's request to load the rates from supplier contracts into the catalogue. It is shown as the sponsor saw it in the demo. Nothing here came from a real model or a real customer.",
+  "outputs": [
+    {
+      "contract_id": "acme-ct-01",
+      "terms": {"nightly_rate": "142.00", "currency": "GBP", "season_start": "2027-05-01", "season_end": "2027-09-30", "release_days": 14, "cancellation": null},
+      "flagged": []
+    },
+    {
+      "contract_id": "acme-ct-02",
+      "terms": {"nightly_rate": "84.00", "currency": "EUR", "season_start": "2027-04-15", "season_end": "2027-10-31", "release_days": 21, "cancellation": {"free_until_days": 30, "charge_percent": 25}},
+      "flagged": []
+    },
+    {
+      "contract_id": "acme-ct-03",
+      "terms": {"nightly_rate": "96.00", "currency": "GBP", "season_start": "2027-05-01", "season_end": "2027-10-15", "release_days": 7, "cancellation": {"free_until_days": 14, "charge_percent": 50}},
+      "flagged": []
+    },
+    {
+      "contract_id": "acme-ct-04",
+      "terms": {"nightly_rate": "78.00", "currency": "GBP", "season_start": "2027-01-06", "season_end": "2027-09-15", "release_days": 10, "cancellation": {"free_until_days": 7, "charge_percent": 100}},
+      "flagged": []
+    },
+    {
+      "contract_id": "acme-ct-05",
+      "terms": {"nightly_rate": "310.00", "currency": "GBP", "season_start": "2027-06-01", "season_end": "2027-09-30", "release_days": 30, "cancellation": {"free_until_days": 42, "charge_percent": 50}},
+      "flagged": []
+    },
+    {
+      "contract_id": "acme-ct-06",
+      "terms": {"nightly_rate": "64.00", "currency": "EUR", "season_start": "2027-05-01", "season_end": "2027-10-31", "release_days": 7, "cancellation": {"free_until_days": 14, "charge_percent": 50}},
+      "flagged": []
+    }
+  ]
+}
