@@ -380,8 +380,8 @@ def extract(client: anthropic.Anthropic, case_id: str, text: str) -> Extraction:
 def unit_rate(rate: Decimal | None, basis: str | None, occupancy: int | None) -> Decimal | None:
     """Step 4.3: the rate per unit per night, or None when it cannot be known. Given: nothing to write.
 
-    per_unit: the rate as read. per_person: the rate times the occupancy, only when the occupancy is stated. No basis,
-    or no rate: None.
+    per_unit: the rate as read. per_person: the rate times the occupancy, only when the occupancy is stated, and
+    exactly, however many digits the rate has (Decimal's default context keeps only 28). No basis, or no rate: None.
     """
     if rate is None or basis is None:
         return None

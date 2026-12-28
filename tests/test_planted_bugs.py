@@ -851,6 +851,12 @@ PLANTED = [
     ),
     (
         "44",
+        "a rate per person is multiplied with a fixed 50 digits",
+        "        exact.prec = len(rate.as_tuple().digits) + len(str(occupancy)) + 1\n",
+        "        exact.prec = 50\n",
+    ),
+    (
+        "44",
         "a rate per person is multiplied in the default context",
         "    with localcontext() as exact:\n"
         "        exact.prec = len(rate.as_tuple().digits) + len(str(occupancy)) + 1\n",
@@ -971,6 +977,24 @@ PLANTED = [
         "the report is made on the recorded day whatever the day given",
         "    result = gate(spec, run, today)\n",
         "    result = gate(spec, run)\n",
+    ),
+    (
+        "48",
+        "a specification signed on the day itself is dated after it",
+        "(spec.signed_on is not None and spec.signed_on > today)",
+        "(spec.signed_on is not None and spec.signed_on >= today)",
+    ),
+    (
+        "48",
+        "a specification prepared on the day itself is dated after it",
+        "    if spec.prepared_on > today or",
+        "    if spec.prepared_on >= today or",
+    ),
+    (
+        "48",
+        "the reason names the recorded day, not the day given",
+        'reasons.append(f"the specification is dated after today, {today.isoformat()}")',
+        'reasons.append(f"the specification is dated after today, {TODAY.isoformat()}")',
     ),
     (
         "48",
@@ -1920,14 +1944,32 @@ PLANTED = [
     (
         "84",
         "an age in no band is priced at nothing",
-        "        if band is None:\n            return None\n        total += band.price",
-        "        if band is None:\n            continue\n        total += band.price",
+        "        if band is None:\n            return None\n        prices.append(band.price)",
+        "        if band is None:\n            continue\n        prices.append(band.price)",
     ),
     (
         "84",
         "the top of a band is left out",
         "age <= b.to_age",
         "age < b.to_age",
+    ),
+    (
+        "84",
+        "a party's price is added in the default context",
+        "        exact.prec = exact_digits(prices)\n",
+        "        pass\n",
+    ),
+    (
+        "84",
+        "the digits a sum needs leave out the party's size",
+        "    return top - bottom + 1 + len(str(len(prices)))",
+        "    return top - bottom + 1",
+    ),
+    (
+        "84",
+        "the digits a sum needs count only the longest price",
+        "    return top - bottom + 1 + len(str(len(prices)))",
+        "    return max(len(price.as_tuple().digits) for price in prices) + len(str(len(prices))) + 1",
     ),
     (
         "84",

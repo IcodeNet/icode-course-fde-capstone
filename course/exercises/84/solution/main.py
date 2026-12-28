@@ -10,7 +10,7 @@ without the message around it: step 4.2 tests whole replies). Run it with `pytho
 import json
 import re
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
@@ -161,16 +161,34 @@ def read_output(case_id: str, raw: object) -> Output:
     return Output(case_id=case_id, reading=reading, flagged=flagged)
 
 
+def exact_digits(prices: list[Decimal]) -> int:
+    """How many significant digits a sum of the prices needs to be exact. Given: nothing to write.
+
+    A Decimal sum keeps only as many digits as its context allows (28 by default) and rounds the rest. The digits run
+    from the highest place any price reaches (`adjusted`, 2 for 150.00) down to the lowest place any price has (its
+    exponent, -2 for 150.00), and the sum of n prices is less than n times the largest, so it can need as many extra
+    places as n has digits. 1E+30 plus 0.01 needs 30 - (-2) + 1 + 1 = 34.
+    """
+    if not prices:
+        return 1
+    top = max(price.adjusted() for price in prices)
+    bottom = min(int(price.as_tuple().exponent) for price in prices)
+    return top - bottom + 1 + len(str(len(prices)))
+
+
 def party_price(bands: tuple[Band, ...], ages: list[int]) -> Decimal | None:
     """The price for a party, one person per age: the sum of each person's band price, or None when an age falls
-    in no band (a five-year-old on a dive from age 10). An empty party costs 0."""
-    total = Decimal("0")
+    in no band (a five-year-old on a dive from age 10). An empty party costs 0. The sum is exact, however many digits
+    the prices have and however far apart their places are: add them with `exact_digits(prices)` significant digits."""
+    prices = []
     for age in ages:
         band = next((b for b in bands if b.from_age <= age and (b.to_age is None or age <= b.to_age)), None)
         if band is None:
             return None
-        total += band.price
-    return total
+        prices.append(band.price)
+    with localcontext() as exact:
+        exact.prec = exact_digits(prices)
+        return sum(prices, Decimal("0"))
 
 
 def case_passes(case: Case, output: Output) -> bool:
@@ -188,8 +206,9 @@ def case_passes(case: Case, output: Output) -> bool:
 def gate(spec: Spec, outputs: list[Output]) -> tuple[bool, int, list[str]]:
     """Step 3.3's gate, short: (passed, cases passed, reasons). Every case needs one output; the share passed, as a
     fraction, must reach the pass mark, and every critical case must pass. An output given twice for a case blocks the
-    run ("the run gives <id> twice"), so the result never depends on the order of the outputs. Given: nothing to
-    write."""
+    run ("the run gives <id> twice"), so whether the run passes never depends on the order of the outputs. The count
+    of cases passed and the reasons can still differ with the order, because the last output for a case counts. Given:
+    nothing to write."""
     given = [output.case_id for output in outputs]
     reasons: list[str] = [f"the run gives {cid} twice" for i, cid in enumerate(given) if cid in given[:i]]
     by_id = {output.case_id: output for output in outputs}
