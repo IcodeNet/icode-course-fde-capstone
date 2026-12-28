@@ -52,6 +52,11 @@ def test_a_rate_per_person_with_many_digits_is_multiplied_exactly():
     # 29 significant digits: one more than Decimal's default context keeps, so a plain multiplication rounds it.
     rate = Decimal("123456789012345678901234567.89")
     assert unit_rate(rate, "per_person", 2) == Decimal("246913578024691357802469135.78")
+    # 62 digits for 12 people: a fixed precision such as 29 or 50 digits rounds this one too.
+    long_rate = Decimal("987654321098765432109876543210987654321098765432109876543210.99")
+    assert unit_rate(long_rate, "per_person", 12) == Decimal(
+        "11851851853185185185318518518531851851853185185185318518518531.88"
+    )
 
 
 # rule_flags

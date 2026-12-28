@@ -12,7 +12,9 @@ Step 8.2 leaves a signed specification for contracts priced by age band. The thi
 
 **A party's price, in code.** "Rules in code, language in the model": the model reads the bands, and `party_price` adds each person's band price. An age in no band (a five-year-old on a dive from age 10) has no price, and the code says so with None instead of a wrong total.
 
-**The gate, short.** The given `gate` is [step 3.3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/34/README.md)'s, short: a case passes when every field is as agreed, and an agreed empty field is empty and flagged, never guessed; the share must reach the pass mark, as fractions, and every critical case must pass. The adapted build passes 10 of 10. With the overlapping reply it passes 9 of 10, which meets the pass mark, and is still blocked, because acme-xs-02 is critical. A run that gives two outputs for one case is blocked too ("the run gives acme-xs-02 twice"): otherwise the result would depend on which of the two came last, so the same run could pass in one order and fail in another. This short gate scores only: it does not check the sign-off or the pass mark's range, as step 3.3's full gate does.
+**Every penny of the sum.** `Decimal` works in a **context**: a setting that says how many significant digits (digits from the first one that is not zero) an answer keeps. The default keeps 28 and rounds the rest, without an error. So adding prices that sit far apart loses the small one: 1E+30 (a 1 followed by 30 zeros) plus 0.01 is rounded to 1.000000000000000000000000000E+30, and the penny is gone. No excursion costs that much, but a test can build any band. The given `exact_digits` counts the digits the sum needs: from the highest place any price reaches down to the lowest place any price has, plus one digit for each ten-fold of the party's size, because twelve prices can add up to twelve times the largest. `party_price` adds the prices in its own context with that many digits (`decimal.localcontext()`).
+
+**The gate, short.** The given `gate` is [step 3.3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/34/README.md)'s, short: a case passes when every field is as agreed, and an agreed empty field is empty and flagged, never guessed; the share must reach the pass mark, as fractions, and every critical case must pass. The adapted build passes 10 of 10. With the overlapping reply it passes 9 of 10, which meets the pass mark, and is still blocked, because acme-xs-02 is critical. A run that gives two outputs for one case is blocked too ("the run gives acme-xs-02 twice"): otherwise the verdict would depend on which of the two came last, so the same run could pass in one order and fail in another. Only the verdict is fixed: the count of cases passed and the reasons can still change with the order, because the last output for a case is the one scored. This short gate scores only: it does not check the sign-off or the pass mark's range, as step 3.3's full gate does.
 
 **What the code checks, and what it cannot.** The tests check the reading, the price and the gate on the JSON of the given replies. Whether a real model reads bands this well is for a real golden-set run on whole recorded replies of the real model, as in Module 4. The [supplier contract and rate extractor](https://github.com/IcodeNet/icode-travel-supplier-extractor) is the portfolio project this build extends.
 
@@ -53,11 +55,11 @@ explanation: >-
 
 ## Hands-on
 
-`main.py` holds `FIELDS`, `CURRENCIES`, `MONEY`, the limits (`OLDEST`, 120: ages up to 120; `LONGEST_CUT_OFF`, 60: a cut-off of up to 60 days, the longest a supplier holds seats), the models, `load_spec`, `recorded`, `whole`, `read_money`, `case_passes` and `gate`. `eval-spec.json` is step 8.2's signed specification, and `recorded.json` holds the JSON of each recorded reply. Write three functions, and read `test_main.py` first:
+`main.py` holds `FIELDS`, `CURRENCIES`, `MONEY`, the limits (`OLDEST`, 120: ages up to 120; `LONGEST_CUT_OFF`, 60: a cut-off of up to 60 days, the longest a supplier holds seats), the models, `load_spec`, `recorded`, `whole`, `read_money`, `exact_digits`, `case_passes` and `gate`. `eval-spec.json` is step 8.2's signed specification, and `recorded.json` holds the JSON of each recorded reply. Write three functions, and read `test_main.py` first:
 
 - `read_bands(raw)`: the bands, or None.
 - `read_output(case_id, raw)`: a reply read strictly, with its empty fields flagged.
-- `party_price(bands, ages)`: a party's price, or None.
+- `party_price(bands, ages)`: a party's price, added up exactly, or None.
 
 Press **Run tests**. Then run it, in a second terminal in the `course` folder:
 

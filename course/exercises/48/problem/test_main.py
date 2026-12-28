@@ -73,6 +73,11 @@ def test_a_rate_per_person_with_many_digits_is_multiplied_exactly():
     # Decimal's default context keeps 28 significant digits; the given unit_rate keeps them all.
     rate = Decimal("123456789012345678901234567.89")
     assert unit_rate(rate, "per_person", 2) == Decimal("246913578024691357802469135.78")
+    # 62 digits for 12 people: a fixed precision such as 29 or 50 digits rounds this one too.
+    long_rate = Decimal("987654321098765432109876543210987654321098765432109876543210.99")
+    assert unit_rate(long_rate, "per_person", 12) == Decimal(
+        "11851851853185185185318518518531851851853185185185318518518531.88"
+    )
 
 
 def test_the_supplier_list_agrees_with_the_signed_golden_set():
@@ -137,6 +142,19 @@ def test_the_report_is_made_on_the_day_of_the_decision():
     assert gate_report(later, run)["reasons"] == ["the specification is dated after today, 2027-01-22"]
     report = gate_report(later, run, today=date(2027, 2, 1))
     assert (report["passed"], report["reasons"]) == (True, [])
+
+
+def test_the_gate_names_the_day_it_was_given():
+    # SPEC is signed on 21 January 2027, so on the 20th it is dated after today, and the reason names the 20th.
+    run, _ = build()
+    assert gate(SPEC, run, today=date(2027, 1, 20)).reasons == ("the specification is dated after today, 2027-01-20",)
+
+
+def test_a_specification_signed_or_prepared_on_the_day_itself_is_not_after_it():
+    run, _ = build()
+    assert gate(SPEC, run, today=date(2027, 1, 21)).passed
+    same_day = SPEC.model_copy(update={"prepared_on": date(2027, 1, 21)})
+    assert gate(same_day, run, today=date(2027, 1, 21)).passed
 
 
 # accept

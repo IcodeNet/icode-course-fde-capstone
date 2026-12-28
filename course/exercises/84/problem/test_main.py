@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from main import FIELDS, Band, gate, load_spec, party_price, read_bands, read_output, recorded
+from main import FIELDS, Band, exact_digits, gate, load_spec, party_price, read_bands, read_output, recorded
 
 SPEC = load_spec()
 IDS = [case.id for case in SPEC.cases]
@@ -127,6 +127,24 @@ def test_an_age_in_no_band_has_no_price():
     assert party_price(dive, [40, 5]) is None
     pony = read_bands([band(4, 10, "30.00")])
     assert party_price(pony, [11]) is None
+
+
+def test_a_partys_price_is_exact_when_the_prices_have_different_places():
+    # One digit each, but 32 places apart: Decimal's default context gives 1.000000000000000000000000000E+30.
+    bands = (Band(from_age=0, to_age=17, price=Decimal("1E+30")), Band(from_age=18, to_age=None, price=Decimal("0.01")))
+    assert party_price(bands, [9, 40]) == Decimal("1000000000000000000000000000000.01")
+
+
+def test_a_large_partys_price_keeps_every_digit():
+    # 12 people at a 30-digit price: 32 digits, so the sum needs a digit for the party's size too.
+    bands = (Band(from_age=0, to_age=None, price=Decimal("9" * 30)),)
+    assert party_price(bands, [30] * 12) == Decimal(int("9" * 30) * 12)
+
+
+def test_the_digits_a_sum_needs():
+    assert exact_digits([Decimal("1E+30"), Decimal("0.01")]) == 34
+    assert exact_digits([Decimal("150.00")] * 10) == 7
+    assert exact_digits([]) == 1
 
 
 def test_an_empty_party_costs_nothing():
