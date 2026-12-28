@@ -330,9 +330,10 @@ def test_the_pilot_week_the_usage_log_and_the_golden_set_tell_one_story():
     assert log["events"] and all(e["kind"] == "opened" for e in log["events"] if e["user"] not in intended)
 
 
-def function_code(step: str, name: str) -> str:
-    """A function in a step's solution, as its arguments and body without the docstring, written by `ast.dump`."""
-    tree = ast.parse((EXERCISES / step / "solution" / "main.py").read_text(encoding="utf-8"))
+def function_code(step: str, name: str, side: str = "solution") -> str:
+    """A function in a step's `side` ("problem" or "solution"), as its arguments and body without the docstring,
+    written by `ast.dump`."""
+    tree = ast.parse((EXERCISES / step / side / "main.py").read_text(encoding="utf-8"))
     function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == name)
     body = function.body
     if body and isinstance(body[0], ast.Expr) and isinstance(body[0].value, ast.Constant):
@@ -340,7 +341,9 @@ def function_code(step: str, name: str) -> str:
     return ast.dump(function.args) + ast.dump(function.returns) + "".join(ast.dump(node) for node in body)
 
 
+@pytest.mark.parametrize("side", ["problem", "solution"])
 @pytest.mark.parametrize("name", ["unit_rate", "rule_flags"])
-def test_step_4_5_gives_step_4_3s_rules_as_they_are(name):
-    """Step 4.5's given unit_rate and rule_flags are step 4.3's solution, so a fix to one reaches the other."""
-    assert function_code("48", name) == function_code("44", name)
+def test_step_4_5_gives_step_4_3s_rules_as_they_are(name, side):
+    """Both copies of step 4.5's given unit_rate and rule_flags, in the starter and the solution, are step 4.3's
+    solution, so a fix to one reaches the other."""
+    assert function_code("48", name, side) == function_code("44", name)
