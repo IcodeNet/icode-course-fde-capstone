@@ -11,11 +11,11 @@ Module 7 ends with a pattern and a starter kit, and a pattern is only reusable i
 **Shares, rounded once.** `trap_shares` turns each count into a whole percentage, rounded half up: 9 of 40 is 22.5%, which is 23%.
 
 **The brief, checked.** The kit's template gives the six sections. The brief's check is step 1.4's, shorter:
-- The stated problem cites the sponsor's note.
+- The stated problem cites a note (here the sponsor's, E8). The code checks that it cites a note, not whose note it is: that the stated problem is the sponsor's words is for you to see.
 - Every line of the real problem rests on an event; an opinion alone does not count.
 - Every cited id is a note, or `[profile]`.
 - The Data section gives every share as a whole number.
-- One owner, a role at acme-excursions, never the forward deployed engineer.
+- One owner, a role at acme-excursions, never the forward deployed engineer, with or without a leading `- `, as in step 1.4.
 
 **What the code checks, and what it cannot.** The form of the brief and its links to the evidence. Whether the real problem is the right one (children's prices and cut-offs, not "an AI that reads contracts") is for you and the sponsor, as in Module 1.
 

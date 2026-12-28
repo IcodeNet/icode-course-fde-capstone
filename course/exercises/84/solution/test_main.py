@@ -1,4 +1,4 @@
-"""Tests for step 8.3. The model is played by recorded replies; nothing goes over the network."""
+"""Tests for step 8.3. The model is played by the JSON of recorded replies; nothing goes over the network."""
 
 from decimal import Decimal
 

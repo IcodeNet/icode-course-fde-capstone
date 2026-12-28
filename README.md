@@ -56,7 +56,7 @@ Every lesson connects a concept, the theory with links to sources, check questio
 | 7.4 | Recap | What Module 7 solved | | Written |
 | 8.1 | Discovery with the starter kit | The engagement again, for acme-excursions, whose contracts price by age band; step 1.4's rules, less guidance | The traps' shares and the brief's checks, and acme-excursions' brief | Written |
 | 8.2 | Scope and success criteria | Steps 2.1 and 3.2 again: a scope and a signed specification whose readings hold age bands | The specification's checks, and acme-excursions' scope | Written |
-| 8.3 | The build, adapted | Bands read strictly, a party priced in code, the gate run on recorded replies | The adapted reading and a party's price | Written |
+| 8.3 | The build, adapted | Bands read strictly, a party priced in code, the gate run on the JSON of recorded replies | The adapted reading and a party's price | Written |
 | 8.4 | Demo, handover and the pattern updated | What the second engagement taught, put back into the pattern | The pattern's changes and their checks, and the updated pattern | Written |
 | 8.5 | Recap | What Module 8 solved, and an optional, untested stretch on any portfolio project | | Written |
 

@@ -9,10 +9,12 @@ Step 8.1 leaves acme-excursions' brief. Modules 2 and 3 turned acme-travel's bri
 **The scope.** `scope-of-work.md` has [step 2.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/20/README.md)'s four sections, and the given `scope_problems` checks it with step 2.1's rules, short: items with their ids, every item in scope citing the brief's real problem, two exclusions or more, and every assumption confirmed by a role.
 
 **The specification.** `eval-spec.json` is acme-excursions' golden set: ten invented contracts, their agreed readings and their traps, signed by the contracts lead. Its check is [step 3.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/32/README.md)'s, adapted:
-- Each of the four traps (age bands, child free, no cut-off, cancellation in a sentence) is covered twice, and one case is clean.
+- Each of the four traps (age bands, child free, no cut-off, cancellation in a sentence) is covered twice, and one case is clean. Step 3.2 asked for two clean cases and three critical ones in a set of thirty; this set of ten asks for one clean case and two critical ones, so that the minimums stay a small share of the set.
+- The profile's fifth trap, no currency (10%), is not one of the four, on purpose. A missing currency needs no case of its own: step 8.3's strict reading leaves it empty and flags it, as [step 4.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/40/README.md)'s does, and the currency a supplier is paid in is a rule in code, as in [step 4.3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/44/README.md). The ten cases are spent on the traps that age bands make new or costlier.
 - A reading agrees with its traps both ways: "age bands" if and only if there is more than one band; "child free" if and only if a band costs 0; "no cut-off" if and only if no cut-off is agreed.
 - Each critical case holds a costly trap (age bands or no cut-off), and there are at least two.
-- The pass mark is above a half and at most 1, compared as fractions; the signature is the contracts lead's, on a date after the draft and not after today.
+- The pass mark is above a half and at most 1, compared as fractions; the signature is the contracts lead's, on or after the day the draft was prepared, and neither date is after today.
+- Dates are read strictly: exactly YYYY-MM-DD, so `2027-02-17T00:00:00` is refused when the file is loaded, and the version is a whole number, not text such as `"1"`.
 
 **What the code checks, and what it cannot.** The scope's form and its traces, the specification's coverage, consistency and signature. Whether ten cases are enough (they are a teaching set, as [step 3.3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/34/README.md) says), or the readings are right, is the contracts lead's to agree.
 

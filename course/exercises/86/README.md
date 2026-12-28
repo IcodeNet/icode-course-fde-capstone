@@ -6,7 +6,7 @@ Steps 8.1 to 8.3 run the engagement again with the kit. acme-excursions' demo an
 
 ## Theory
 
-**Demo and handover, with your own checks.** Write acme-excursions' demo script and handover pack in the kit's folder, and check them with the code you wrote in [step 5.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/50/README.md) and [step 6.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/60/README.md). This step does not test them: you have the checks, and running them on a new customer's documents is the reuse this module is about.
+**Demo and handover, with your own checks.** This step's folder holds `demo-script.md` and `handover/README.md`: the kit's two starters, filled with acme-excursions' name, as step 7.2's `new_engagement` writes them. Step 7.2's run writes its folder in a temporary folder that is gone afterwards, so these copies are the ones you keep. Write acme-excursions' demo script and handover pack in them, and check them with the code you wrote in [step 5.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/50/README.md) and [step 6.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/60/README.md). This step's tests do not check them: you have the checks, and running them on a new customer's documents is the reuse this module is about.
 
 **The pattern, updated.** `pattern-v1.md` is [step 7.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/70/README.md)'s pattern; `pattern.md` is yours to update. `findings.json` now holds both engagements' findings: F1 to F8 from acme-travel, X1 to X5 from acme-excursions. The update keeps every rule of step 7.1, whose check is given here as it is, and two more: at least one trap ties to what acme-excursions taught, and the evidence cites both engagements, so the next reader sees that each trap held at more than one customer, or where it came from.
 
@@ -24,8 +24,8 @@ options:
   - To make the pattern longer
 answer: So the next reader sees which traps held at two customers, and which came from one
 explanation: >-
-  T2, the guessed term, held at both (F5 and X3); T6 comes from acme-excursions alone. Both are worth knowing, and
-  differently.
+  T3, a price read on the wrong basis, held at both (F2 and X2); T6 comes from acme-excursions alone (X1 and X5).
+  Both are worth knowing, and differently.
 ```
 
 ```question
@@ -53,7 +53,7 @@ explanation: >-
 
 ## Hands-on
 
-`main.py` holds step 7.1's constants, models and checks as they are (`trap_problems`, `pattern_problems`), `load_findings` and `traps`. `pattern-v1.md` is step 7.1's pattern, and `findings.json` both engagements' findings. Write two functions and the update, and read `test_main.py` first:
+`main.py` holds step 7.1's constants, models and checks as they are (`trap_problems`, `pattern_problems`), `load_findings` and `traps`. `pattern-v1.md` is step 7.1's pattern, `findings.json` both engagements' findings, and `demo-script.md` and `handover/README.md` the kit's starters for the demo and the handover, which you write and check with your own code. Write two functions and the update, and read `test_main.py` first:
 
 - `pattern_changes(old, new)`: the traps removed, changed and added.
 - `update_problems(new, findings, customers)`: every problem with the update.

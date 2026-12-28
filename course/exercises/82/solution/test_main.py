@@ -1,10 +1,12 @@
 """Tests for step 8.2. They check changed copies of the signed specification, then your own scope of work."""
 
+import json
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
 import pytest
+from pydantic import ValidationError
 
 from main import TRAPS, Band, coverage, load_spec, scope_problems, sections, spec_problems
 
@@ -112,6 +114,10 @@ def test_the_pass_mark_is_above_a_half_and_at_most_1(mark, ok):
         ({"signed_on": date(2027, 2, 14)}, ["signed before it was prepared"]),
         ({"signed_on": date(2027, 2, 20)}, ["dated after today, 2027-02-19"]),
         ({"prepared_on": date(2027, 2, 20), "signed_on": date(2027, 2, 20)}, ["dated after today, 2027-02-19"]),
+        (
+            {"prepared_on": date(2027, 2, 20), "signed_on": None},
+            ["not signed by the contracts lead", "dated after today, 2027-02-19"],
+        ),
     ],
 )
 def test_the_contracts_lead_signs_on_a_date_that_makes_sense(fields, problems):
@@ -121,6 +127,19 @@ def test_the_contracts_lead_signs_on_a_date_that_makes_sense(fields, problems):
 def test_signed_on_the_day_it_was_prepared_and_today_is_fine():
     spec = SPEC.model_copy(update={"prepared_on": date(2027, 2, 19), "signed_on": date(2027, 2, 19)})
     assert spec_problems(spec) == []
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [("signed_on", "2027-02-17T00:00:00"), ("prepared_on", "20270215"), ("version", "1")],
+)
+def test_dates_and_the_version_are_read_strictly(field, value, tmp_path):
+    data = json.loads((HERE / "eval-spec.json").read_text(encoding="utf-8"))
+    data[field] = value
+    path = tmp_path / "eval-spec.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValidationError):
+        load_spec(path)
 
 
 def test_today_can_be_given():

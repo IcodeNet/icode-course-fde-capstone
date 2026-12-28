@@ -11,15 +11,19 @@ from datetime import date
 from decimal import Decimal
 from fractions import Fraction
 from pathlib import Path
+from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Strict
 
 HERE = Path(__file__).parent
 
 STAKEHOLDERS = ("sponsor", "contracts lead", "contracts assistant", "IT lead", "data protection officer")
 SIGNER = "contracts lead"
 TODAY = date(2027, 2, 19)
-# acme-excursions' traps, from step 8.1's profile, and the costly ones a critical case must hold.
+# acme-excursions' traps, from step 8.1's profile, and the costly ones a critical case must hold. The profile's fifth
+# trap, no currency, is not here: a missing currency is read empty and flagged in step 8.3, and the currency a
+# supplier is paid in is a rule in code, as in step 4.3. Step 3.2 asked for two clean and three critical cases in a
+# set of thirty; this set of ten asks for one clean case and MIN_CRITICAL critical ones.
 TRAPS = ("age bands", "child free", "no cut-off", "cancellation in a sentence")
 COSTLY = ("age bands", "no cut-off")
 MIN_CASES = 2
@@ -69,19 +73,20 @@ class Spec(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
     customer: str
-    version: int
+    # Read strictly: a date is exactly YYYY-MM-DD, and the version a whole number, never text.
+    version: Annotated[int, Strict()]
     pass_mark: Decimal
-    prepared_on: date
+    prepared_on: Annotated[date, Strict()]
     signed_off_by: str | None
-    signed_on: date | None
+    signed_on: Annotated[date, Strict()] | None
     cases: tuple[Case, ...]
 
 
 def load_spec(path: Path = HERE / "eval-spec.json") -> Spec:
-    """The signed specification. Given: nothing to write."""
+    """The signed specification, its dates and version read strictly from the JSON. Given: nothing to write."""
     data = json.loads(path.read_text(encoding="utf-8"))
     data.pop("_about", None)
-    return Spec.model_validate(data)
+    return Spec.model_validate_json(json.dumps(data))
 
 
 def sections(text: str) -> dict[str, list[str]]:
@@ -147,7 +152,7 @@ def spec_problems(spec: Spec, today: date = TODAY) -> list[str]:
     - Fewer than MIN_CRITICAL critical cases: "name at least 2 critical cases"
     - A pass mark not above a half, or above 1 (as fractions): "the pass mark must be above a half, and at most 1"
     - Not signed off by SIGNER on a date: "not signed by the contracts lead"; signed before it was prepared: "signed
-      before it was prepared"; prepared or signed after today: "dated after today, <today>"
+      before it was prepared" (the same day is fine); prepared or signed after today: "dated after today, <today>"
     """
     raise NotImplementedError("Not implemented: spec_problems")
 

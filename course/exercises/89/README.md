@@ -21,7 +21,7 @@ There is no hands-on in this step. `notes.md` is yours to fill in.
 ### 8.3 · The build, adapted
 
 - **The problem.** One nightly rate cannot hold a price for each age band.
-- **Our approach.** Bands read strictly, a party priced in code, the gate run on recorded replies.
+- **Our approach.** Bands read strictly, a party priced in code, the gate run on the JSON of recorded replies.
 - **On a real engagement?** Yes, and the new reading goes into the starter kit's templates for the next activity provider.
 
 ### 8.4 · Demo, handover and the pattern updated
@@ -58,8 +58,9 @@ explanation: >-
 id: recap-track
 prompt: In your own words, what can you now show an employer or a customer at the end of the track?
 answer: >-
-  Two engagements run from discovery to handover, every document checked by tests, a build that passes a signed
-  gate, and a pattern with a starter kit that made the second engagement faster: the evidence that I can find the
+  Two engagements run from discovery to handover: every document of the first checked by tests; for the second, the
+  brief, scope, signed specification, adapted build and updated pattern checked by tests, and the demo script and
+  handover pack checked with my own code of steps 5.1 and 6.1; a build that passes a signed gate, and a pattern with a starter kit that made the second engagement faster: the evidence that I can find the
   real problem, agree it, build it, and leave something the next team can use.
 explanation: >-
   That is the forward deployed engineer's job, end to end.

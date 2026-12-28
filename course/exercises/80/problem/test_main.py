@@ -132,6 +132,12 @@ def test_the_data_gives_every_share_as_a_whole_number():
         ("contracts lead\nsponsor", ["Owner: name one role"]),
         ("forward deployed engineer", ["Owner: the forward deployed engineer leaves; name a role at acme-excursions"]),
         ("the skipper", ["Owner: the skipper is not a role at acme-excursions"]),
+        ("- contracts lead", []),
+        (
+            "- forward deployed engineer",
+            ["Owner: the forward deployed engineer leaves; name a role at acme-excursions"],
+        ),
+        ("- the skipper", ["Owner: the skipper is not a role at acme-excursions"]),
     ],
 )
 def test_one_owner_at_acme_excursions(owner, problems):

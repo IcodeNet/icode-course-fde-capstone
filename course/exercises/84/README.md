@@ -2,17 +2,19 @@
 
 ## Concept
 
-Step 8.2 leaves a signed specification for contracts priced by age band. The thin build of [Module 4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/40/README.md) reads one nightly rate. Here a contract has a price for each age band, and a family's price depends on everyone's age. This step adapts the strict reading to bands, works out a party's price in code, and runs the build over the golden set's recorded replies through the gate.
+Step 8.2 leaves a signed specification for contracts priced by age band. The thin build of [Module 4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/40/README.md) reads one nightly rate. Here a contract has a price for each age band, and a family's price depends on everyone's age. This step adapts the strict reading to bands, works out a party's price in code, and runs the build through the gate over the JSON each recorded reply holds, one for each case of the golden set.
 
 ## Theory
 
-**Bands, read strictly.** As in [step 4.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/40/README.md), a reply is data from outside, and anything that does not fit is left empty and flagged. A list of bands fits when each has exactly from_age, to_age and price, the ages are whole numbers, only the last band may be open-ended (to_age null), the price is text read as `Decimal` (0 allowed: a child may go free), and the bands come in age order and meet exactly, with no gap and no overlap. A reply whose bands overlap, as one recorded reply's do, is flagged rather than guessed at.
+**Bands, read strictly.** As in [step 4.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/40/README.md), a reply is data from outside, and anything that does not fit is left empty and flagged. A list of bands fits when each has exactly from_age, to_age and price, the ages are whole numbers, only the last band may be open-ended (to_age null), the price is text read as `Decimal` (0 allowed: a child may go free), and the bands come in age order and meet exactly, with no gap and no overlap. A reply whose bands overlap, as one of the given replies' do, is flagged rather than guessed at.
+
+**What `recorded.json` holds.** Each entry is the JSON object a recorded reply holds: the reading the model returned, without the message around it. There is no message envelope, no synthetic `msg_acme_…` or `req_acme_…` id, and no client plays it through `httpx2.MockTransport`: [step 4.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/42/README.md) already tests the call, the stop reason and the repair on whole replies, and this step changes only what is read from the JSON.
 
 **A party's price, in code.** "Rules in code, language in the model": the model reads the bands, and `party_price` adds each person's band price. An age in no band (a five-year-old on a dive from age 10) has no price, and the code says so with None instead of a wrong total.
 
 **The gate, short.** The given `gate` is [step 3.3](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/34/README.md)'s, short: a case passes when every field is as agreed, and an agreed empty field is empty and flagged, never guessed; the share must reach the pass mark, as fractions, and every critical case must pass. The adapted build passes 10 of 10. With the overlapping reply it passes 9 of 10, which meets the pass mark, and is still blocked, because acme-xs-02 is critical.
 
-**What the code checks, and what it cannot.** The tests check the reading, the price and the gate on recorded replies. Whether a real model reads bands this well is for a real golden-set run on recorded replies of the real model, as in Module 4. The [supplier contract and rate extractor](https://github.com/IcodeNet/icode-travel-supplier-extractor) is the portfolio project this build extends.
+**What the code checks, and what it cannot.** The tests check the reading, the price and the gate on the JSON of the given replies. Whether a real model reads bands this well is for a real golden-set run on whole recorded replies of the real model, as in Module 4. The [supplier contract and rate extractor](https://github.com/IcodeNet/icode-travel-supplier-extractor) is the portfolio project this build extends.
 
 ## Check questions
 
@@ -51,7 +53,7 @@ explanation: >-
 
 ## Hands-on
 
-`main.py` holds `FIELDS`, `CURRENCIES`, `MONEY`, the limits, the models, `load_spec`, `recorded`, `whole`, `read_money`, `case_passes` and `gate`. `eval-spec.json` is step 8.2's signed specification, and `recorded.json` holds the recorded replies. Write three functions, and read `test_main.py` first:
+`main.py` holds `FIELDS`, `CURRENCIES`, `MONEY`, the limits (`OLDEST`, 120: ages up to 120; `LONGEST_CUT_OFF`, 60: a cut-off of up to 60 days, the longest a supplier holds seats), the models, `load_spec`, `recorded`, `whole`, `read_money`, `case_passes` and `gate`. `eval-spec.json` is step 8.2's signed specification, and `recorded.json` holds the JSON of each recorded reply. Write three functions, and read `test_main.py` first:
 
 - `read_bands(raw)`: the bands, or None.
 - `read_output(case_id, raw)`: a reply read strictly, with its empty fields flagged.

@@ -3,7 +3,8 @@
 Step 8.2 leaves a signed specification for contracts that price per person by age band. The thin build of Module 4
 reads one nightly rate; acme-excursions' contracts give a price for each age band, and a family's price depends on
 everyone's age. This step adapts the strict reading of step 4.1 to bands, works out a party's price in code, and runs
-the build over the golden set's recorded replies through the gate, which must pass. Run it with `python main.py`.
+the build through the gate, which must pass, over the JSON each recorded reply holds (the reading the model returned,
+without the message around it: step 4.2 tests whole replies). Run it with `python main.py`.
 """
 
 import json
@@ -20,6 +21,7 @@ HERE = Path(__file__).parent
 FIELDS = ("price_bands", "currency", "cut_off_days", "cancellation")
 CURRENCIES = ("EUR", "GBP")
 MONEY = re.compile(r"[0-9]+(\.[0-9]{1,2})?")
+# The oldest age a band may name, and the longest cut-off in days: the longest a supplier holds seats.
 OLDEST = 120
 LONGEST_CUT_OFF = 60
 BAND_KEYS = {"from_age", "to_age", "price"}
@@ -84,7 +86,7 @@ def load_spec(path: Path = HERE / "eval-spec.json") -> Spec:
 
 
 def recorded(*names: str) -> list[object]:
-    """The recorded replies with these names, in order. Given: nothing to write."""
+    """The JSON of the recorded replies with these names, in order. Given: nothing to write."""
     replies = json.loads((HERE / "recorded.json").read_text(encoding="utf-8"))
     return [replies[name] for name in names]
 

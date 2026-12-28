@@ -1795,6 +1795,12 @@ PLANTED = [
     ),
     (
         "80",
+        "a bulleted owner is refused",
+        '    owner = [line.removeprefix("- ") for line in found["Owner"]]',
+        '    owner = found["Owner"]',
+    ),
+    (
+        "80",
         "sections in any order pass",
         "    if headings(brief) != list(SECTIONS):",
         "    if set(headings(brief)) != set(SECTIONS):",
@@ -1848,6 +1854,12 @@ PLANTED = [
         "    elif False:",
     ),
     (
+        "82",
+        "a draft dated after today passes",
+        "    if spec.prepared_on > today or (spec.signed_on is not None and spec.signed_on > today):",
+        "    if spec.signed_on is not None and spec.signed_on > today:",
+    ),
+    (
         "84",
         "overlapping bands are read",
         "        if bands and bands[-1].to_age != start - 1:",
@@ -1880,8 +1892,11 @@ PLANTED = [
     (
         "86",
         "a respaced trap counts as changed",
-        'found[match.group(1)] = " ".join(match.group(2).split())',
-        "found[match.group(1)] = match.group(2)",
+        "    before, after = traps(old), traps(new)\n",
+        "    before, after = (\n"
+        '        {m.group(1): m.group(2) for line in sections(text).get("Traps", []) if (m := TRAP.match(line))}\n'
+        "        for text in (old, new)\n"
+        "    )\n",
     ),
     (
         "86",
