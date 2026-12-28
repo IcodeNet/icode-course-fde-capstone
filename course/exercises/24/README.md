@@ -28,7 +28,7 @@ options:
 answer: '"One contract in, one proposed row out, on the contracts team''s screen"'
 explanation: >-
   A thin slice works from start to end and someone at the customer can see it. Database tables are a layer, and
-  "every field for every supplier" is the whole build. [Course 2's capstone](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md) and this course's [Module 4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md), both coming soon, build this way.
+  "every field for every supplier" is the whole build. [Course 2's capstone](https://github.com/IcodeNet/icode-course-fde-models/blob/main/docs/course-plan.md) and this course's [Module 4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/40/README.md) build this way.
 ```
 
 ```question

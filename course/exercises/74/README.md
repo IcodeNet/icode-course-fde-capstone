@@ -84,4 +84,4 @@ It prints the report: the release period in 3 of 3 engagements, three needs in 2
 
 ## Recap and next
 
-Needs are counted across engagements as Module 1 counted evidence: events only, once per customer, every count with its notes. **Next:** the Module 7 recap, then [Module 8](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-8--capstone-advanced-a-second-engagement), the capstone, coming soon.
+Needs are counted across engagements as Module 1 counted evidence: events only, once per customer, every count with its notes. **Next:** the Module 7 recap, then [Module 8](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/80/README.md), the capstone.

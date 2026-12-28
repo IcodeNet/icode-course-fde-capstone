@@ -91,4 +91,4 @@ It prints "v0.3: BLOCKED, 9 of 10 cases (90%)", then "- critical case acme-gs-07
 
 ## Recap and next
 
-The gate turns the signed specification into a decision on every change: the pass mark, every critical case, a signed specification of the right version, and reasons a person can read. **Next:** the Module 3 recap, then [Module 4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md), the thin build, coming soon, which has to get through this gate.
+The gate turns the signed specification into a decision on every change: the pass mark, every critical case, a signed specification of the right version, and reasons a person can read. **Next:** the Module 3 recap, then [Module 4](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/40/README.md), the thin build, which has to get through this gate.

@@ -23,7 +23,7 @@ Module 2 ends with a signed scope and milestones accepted by draft criteria, suc
 
 **What the code cannot check.** The code checks the form of each criterion: its kind, its fields, its words and its evidence. It cannot tell whether the statement means anything: "the fields are fine on Tuesdays", marked `exact_match` on the release period and citing N4, passes every check. Reading each statement aloud with the contracts lead is how that is caught.
 
-**Where this comes from.** Golden sets, metrics and their pitfalls are taught in [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals); regression gates in CI are the work of [course 5, Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), whose Modules 0 to 3 are written, the gates among them ([Module 3](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/30/README.md)), and whose Module 4 is coming soon. This module adds the part neither covers: the criteria as the contract with this customer, traced to their own evidence.
+**Where this comes from.** Golden sets, metrics and their pitfalls are taught in [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals); regression gates in CI are the work of [course 5, Eval gates and production monitoring](https://github.com/IcodeNet/icode-course-fde-evals), whose [Module 3](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/30/README.md) builds the gates. This module adds the part neither covers: the criteria as the contract with this customer, traced to their own evidence.
 
 ## Check questions
 
