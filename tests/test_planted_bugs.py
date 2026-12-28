@@ -850,6 +850,13 @@ PLANTED = [
         "",
     ),
     (
+        "44",
+        "a rate per person is multiplied in the default context",
+        "    with localcontext() as exact:\n"
+        "        exact.prec = len(rate.as_tuple().digits) + len(str(occupancy)) + 1\n",
+        "    with localcontext() as exact:\n",
+    ),
+    (
         "46",
         "a row given twice is loaded",
         '            problems.append(f"{item.case_id}: given twice")\n',
@@ -877,8 +884,9 @@ PLANTED = [
     (
         "46",
         "an unchanged row counts as changed",
-        "            elif before == item.row:\n                unchanged += 1\n            else:",
-        "            elif before is None:\n                unchanged += 1\n            else:",
+        "            elif before == item.row and approved[item.case_id] == item.approved_by:\n"
+        "                unchanged += 1",
+        "            elif before is None:\n                unchanged += 1",
     ),
     (
         "46",
@@ -891,6 +899,18 @@ PLANTED = [
         "the diff lists unchanged fields",
         "            if old != new:\n",
         "            if True:\n",
+    ),
+    (
+        "46",
+        "the diff leaves out a new approver",
+        "        if approved[item.case_id] != item.approved_by:\n            lines.append(",
+        "        if False:\n            lines.append(",
+    ),
+    (
+        "46",
+        "a new approver alone counts as unchanged",
+        "            elif before == item.row and approved[item.case_id] == item.approved_by:",
+        "            elif before == item.row:",
     ),
     (
         "48",
@@ -945,6 +965,19 @@ PLANTED = [
         "the report says it is accepted already",
         '        "accepted_by": None,\n    }',
         '        "accepted_by": ACCEPTOR,\n    }',
+    ),
+    (
+        "48",
+        "the report is made on the recorded day whatever the day given",
+        "    result = gate(spec, run, today)\n",
+        "    result = gate(spec, run)\n",
+    ),
+    (
+        "48",
+        "the given unit rate is multiplied in the default context",
+        "    with localcontext() as exact:\n"
+        "        exact.prec = len(rate.as_tuple().digits) + len(str(occupancy)) + 1\n",
+        "    with localcontext() as exact:\n",
     ),
     (
         "42",
@@ -1172,8 +1205,9 @@ PLANTED = [
     (
         "46",
         "the diff writes the rows it compares",
-        "    current = stored(db)\n    lines: list[str] = []\n",
-        "    current = stored(db)\n    for item in items:\n        if item.case_id in current:\n"
+        "    current, approved = stored(db), approvers(db)\n    lines: list[str] = []\n",
+        "    current, approved = stored(db), approvers(db)\n"
+        "    for item in items:\n        if item.case_id in current:\n"
         '            db.execute(f"INSERT OR REPLACE INTO catalogue ({COLUMNS}) '
         'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", values(item))\n'
         "    lines: list[str] = []\n",
@@ -1894,6 +1928,12 @@ PLANTED = [
         "the top of a band is left out",
         "age <= b.to_age",
         "age < b.to_age",
+    ),
+    (
+        "84",
+        "an output given twice is not noticed",
+        '    reasons: list[str] = [f"the run gives {cid} twice" for i, cid in enumerate(given) if cid in given[:i]]',
+        "    reasons: list[str] = []",
     ),
     (
         "86",

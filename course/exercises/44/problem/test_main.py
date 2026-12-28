@@ -48,6 +48,12 @@ def test_no_rate_has_no_unit_rate():
     assert unit_rate(None, "per_unit", None) is None
 
 
+def test_a_rate_per_person_with_many_digits_is_multiplied_exactly():
+    # 29 significant digits: one more than Decimal's default context keeps, so a plain multiplication rounds it.
+    rate = Decimal("123456789012345678901234567.89")
+    assert unit_rate(rate, "per_person", 2) == Decimal("246913578024691357802469135.78")
+
+
 # rule_flags
 
 

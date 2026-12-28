@@ -114,6 +114,11 @@ def stored(db: sqlite3.Connection) -> dict[str, Reading]:
     return found
 
 
+def approvers(db: sqlite3.Connection) -> dict[str, str]:
+    """Who approved each stored row, by case id. Given: nothing to write."""
+    return dict(db.execute("SELECT case_id, approved_by FROM catalogue"))
+
+
 def show(value: object) -> str:
     """A value as a person reads it (step 0.2). Given: nothing to write."""
     if isinstance(value, Decimal):
@@ -142,7 +147,9 @@ def diff(db: sqlite3.Connection, items: list[Item]) -> list[str]:
 
     - Not in the catalogue: "<id>: new"
     - In it, with fields that differ, each in FIELDS order: "<id> <field>: <stored> -> <new>", values written by `show`
-    - In it and the same: nothing.
+    - In it with another approver (`approvers`), after any changed fields: "<id> approved_by: <stored> -> <new>", so a
+      load never writes a change the diff did not show
+    - In it and the same, approver included: nothing.
     """
     raise NotImplementedError("Not implemented: diff")
 
@@ -152,7 +159,8 @@ def load(db: sqlite3.Connection, items: list[Item]) -> tuple[int, int, int]:
 
     Any problem from `not_ready` refuses the whole load with ValueError, its message the problems joined with "; ",
     and nothing is written. Otherwise each item is inserted, or replaces the row with its case id, in one transaction.
-    A row the same as the stored one counts as unchanged, so loading the same items twice gives (0, 0, n).
+    A row the same as the stored one, approved by the same role, counts as unchanged, so loading the same items twice
+    gives (0, 0, n); a new approver alone counts as a change, as `diff` shows it.
     """
     raise NotImplementedError("Not implemented: load")
 

@@ -140,6 +140,14 @@ def test_the_adapted_build_passes_the_gate():
     assert gate(SPEC, run()) == (True, 10, [])
 
 
+def test_an_output_given_twice_blocks_the_run_whatever_its_order():
+    outputs, empty = run(), read_output("acme-xs-02", None)
+    for given in ([empty, *outputs], [*outputs, empty]):
+        passed, _, reasons = gate(SPEC, given)
+        assert passed is False
+        assert "the run gives acme-xs-02 twice" in reasons
+
+
 def test_overlapping_bands_flag_the_prices_and_block_a_critical_case():
     names = ["acme-xs-02-overlap" if cid == "acme-xs-02" else cid for cid in IDS]
     passed, count, reasons = gate(SPEC, run(*names))
