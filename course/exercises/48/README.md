@@ -8,7 +8,7 @@ Steps 4.1 to 4.4 build the extractor's parts: a strict reading, a model call wit
 
 **The build, end to end.** For each case of the signed specification, `run_build` extracts the case's text (step 4.2), applies the rules (step 4.3) and works out the unit rate, and hands the gate an output: the row, and every field flagged by the reading or by a rule. A contract sent to a person becomes an output with every field empty and flagged, which fails, so a build cannot pass by giving up.
 
-**The gate, unchanged.** `gate` is step 3.3's, as it is: the specification's signature and dates, the pass mark, every critical case. The build is judged by the rules the contracts lead signed before it existed. Build v0.4 passes all ten cases of the extract. With the one reply that guessed a release period for acme-gs-07, it is v0.3 again: 9 of 10, blocked by that critical case.
+**The gate, unchanged.** `gate` is step 3.3's, with the same rules: the specification's signature and dates, the pass mark, every critical case. The build is judged by the rules the contracts lead signed before it existed. One thing is added: the day of the decision. Step 3.3 checks the specification's dates against a fixed day, `TODAY`, 22 January 2027, the day of the recorded demonstration. A real build is judged on the day it runs, so `gate` and `gate_report` take `today`, and use `TODAY` only when no day is given. Without it, a specification signed after 22 January 2027 would be blocked for ever as "dated after today". Build v0.4 passes all ten cases of the extract. With the one reply that guessed a release period for acme-gs-07, it is v0.3 again: 9 of 10, blocked by that critical case.
 
 **The gate report.** The report records the build, the specification's version, the result, every reason, and who accepted it: nobody yet. It is the evidence for the thin build's stage: the gate's verdict in plain words, which the contracts lead reads without reading code. Running the same gate on every change in CI is [course 5's Module 3](https://github.com/IcodeNet/icode-course-fde-evals/blob/main/course/exercises/30/README.md).
 
@@ -67,10 +67,10 @@ explanation: >-
 
 ## Hands-on
 
-`main.py` holds, as given, step 3.3's specification models and `gate`, step 4.2's `extract` and `recorded_client`, step 4.3's `unit_rate` and `rule_flags`, `PAID_IN`, `ACCEPTOR` and `load_spec`. `eval-spec.json` is the signed extract of step 3.3, and `recorded.json` holds a recorded reply for each of its cases. Write three functions, and read `test_main.py` first:
+`main.py` holds, as given, step 3.3's specification models and `gate`, step 4.2's `extract` and `recorded_client`, step 4.3's `unit_rate` (which multiplies a rate per person exactly, however many digits it has) and `rule_flags`, `PAID_IN`, `ACCEPTOR` and `load_spec`. `eval-spec.json` is the signed extract of step 3.3, and `recorded.json` holds a recorded reply for each of its cases. Write three functions, and read `test_main.py` first:
 
 - `run_build(client, spec, build)`: an output for every case, in order, as the docstring says.
-- `gate_report(spec, run)`: the report, with its keys in order and no acceptance yet.
+- `gate_report(spec, run, today)`: the report on the day `today` (`TODAY` when it is not given), with its keys in order and no acceptance yet.
 - `accept(report, role)`: a copy of the report accepted by the contracts lead, or a `ValueError` with the docstring's message.
 
 Press **Run tests**. Then run it, in a second terminal in the `course` folder:

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from main import Cancellation, Item, Reading, diff, load, not_ready, open_catalogue, read_items, stored
+from main import Cancellation, Item, Reading, approvers, diff, load, not_ready, open_catalogue, read_items, stored
 
 HERE = Path(__file__).parent
 CATALOGUE = read_items(HERE / "catalogue.json", "rows")
@@ -57,6 +57,7 @@ def test_the_given_diff():
     assert diff(open_catalogue(CATALOGUE), APPROVED) == [
         "acme-ct-01 nightly_rate: 138.00 -> 142.00",
         "acme-ct-02 nightly_rate: 84.00 -> 168.00",
+        "acme-ct-02 approved_by: contracts assistant -> contracts lead",
         "acme-ct-03: new",
     ]
 
@@ -70,6 +71,21 @@ def test_every_changed_field_is_listed_in_order():
         "acme-ct-90 nightly_rate: 120.00 -> 99.50",
         "acme-ct-90 release_days: 14 -> 10",
         "acme-ct-90 cancellation: free until 21 days, then 50% -> free until 7 days, then 100%",
+    ]
+
+
+def test_a_new_approver_alone_is_shown():
+    db = open_catalogue([item()])
+    assert diff(db, [item(approved_by="contracts lead")]) == [
+        "acme-ct-90 approved_by: contracts assistant -> contracts lead"
+    ]
+
+
+def test_a_new_approver_is_shown_after_the_changed_terms():
+    db = open_catalogue([item()])
+    assert diff(db, [item(approved_by="contracts lead", release_days=10)]) == [
+        "acme-ct-90 release_days: 14 -> 10",
+        "acme-ct-90 approved_by: contracts assistant -> contracts lead",
     ]
 
 
@@ -107,6 +123,12 @@ def test_loading_the_same_rows_twice_changes_nothing():
     before = stored(db)
     assert load(db, APPROVED) == (0, 0, 4)
     assert stored(db) == before
+
+
+def test_a_new_approver_alone_counts_as_a_change():
+    db = open_catalogue([item()])
+    assert load(db, [item(approved_by="contracts lead")]) == (0, 1, 0)
+    assert approvers(db) == {"acme-ct-90": "contracts lead"}
 
 
 def test_a_load_with_one_bad_row_writes_nothing():

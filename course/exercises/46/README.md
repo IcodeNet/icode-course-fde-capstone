@@ -14,7 +14,7 @@ Step 4.3 leaves a review queue, and the contracts team approves rows from it. An
 
 **Safe to repeat.** Loading the same rows twice changes nothing the second time: each row replaces the row with its case id, and a row the same as the stored one counts as unchanged. That is **idempotency** (an operation that has the same effect however many times it runs), which [course 1, step 6.4](https://github.com/IcodeNet/icode-course-fde-python/blob/main/course/exercises/63/README.md) builds for an API. A load that is safe to repeat can be retried after a failure without anyone checking what got through.
 
-**The diff first.** Before loading, `diff` lists what would change: new rows, and each field whose stored value differs, old value then new. At acme-travel it shows acme-ct-02's rate going from 84.00 to 168.00: a per-person rate the team typed in by hand as a room rate, put right at last. The contracts lead reads the diff before the load, because a change in the catalogue changes prices customers see.
+**The diff first.** Before loading, `diff` lists what would change: new rows, and each field whose stored value differs, old value then new. At acme-travel it shows acme-ct-02's rate going from 84.00 to 168.00: a per-person rate the team typed in by hand as a room rate, put right at last. The contracts lead reads the diff before the load, because a change in the catalogue changes prices customers see. The diff shows a new approver too, after any changed fields: for acme-ct-02, the stored row names a contracts assistant as its approver, and the proposed row names the contracts lead. Who approved a row is part of the record, so a load that changes only the approver still counts as a change, and the diff names it: a load never writes a change that nobody saw. The given `approvers` reads who approved each stored row.
 
 ## Check questions
 
@@ -67,7 +67,7 @@ explanation: >-
 
 ## Hands-on
 
-`main.py` holds `FIELDS`, `APPROVERS`, the models, the catalogue's `SCHEMA` and `COLUMNS`, `open_catalogue`, `values`, `stored`, `show` and `read_items`. `catalogue.json` holds the rows the team typed in by hand before the extractor, and `approved.json` the rows the team approved this week. Write three functions, and read `test_main.py` first:
+`main.py` holds `FIELDS`, `APPROVERS`, the models, the catalogue's `SCHEMA` and `COLUMNS`, `open_catalogue`, `values`, `stored`, `approvers`, `show` and `read_items`. `catalogue.json` holds the rows the team typed in by hand before the extractor, and `approved.json` the rows the team approved this week. Write three functions, and read `test_main.py` first:
 
 - `not_ready(items)`: why each item cannot be loaded, in the docstring's order and wording.
 - `diff(db, items)`: what loading would change, without changing anything.
@@ -81,7 +81,7 @@ cd .workshop/tracks/python/playgrounds/46   # this step's folder: 46 is step 4.4
 python main.py
 ```
 
-It prints the diff (two rates changed, one new row), then the first load's counts, (1, 2, 1), and the second's, (0, 0, 4).
+It prints the diff (two rates changed, acme-ct-02's new approver, one new row), then the first load's counts, (1, 2, 1), and the second's, (0, 0, 4).
 
 ## Recap and next
 

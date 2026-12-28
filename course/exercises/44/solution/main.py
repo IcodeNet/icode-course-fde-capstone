@@ -9,7 +9,7 @@ review queue: every proposed row waits for a person, the riskiest first. Run it 
 
 import json
 from datetime import date
-from decimal import Decimal
+from decimal import Decimal, localcontext
 from pathlib import Path
 from typing import Literal
 
@@ -74,14 +74,19 @@ class ReviewItem(BaseModel):
 def unit_rate(rate: Decimal | None, basis: str | None, occupancy: int | None) -> Decimal | None:
     """The rate per unit (room, suite, apartment, villa, studio) per night, or None when it cannot be known.
 
-    per_unit: the rate as read. per_person: the rate times the occupancy, only when the occupancy is stated. No basis,
-    or no rate: None.
+    per_unit: the rate as read. per_person: the rate times the occupancy, only when the occupancy is stated, and
+    exactly, however many digits the rate has (Decimal's default context keeps only 28). No basis, or no rate: None.
     """
     if rate is None or basis is None:
         return None
     if basis == "per_unit":
         return rate
-    return rate * occupancy if occupancy is not None else None
+    if occupancy is None:
+        return None
+    # Exactly, whatever the number of digits: Decimal's default context keeps only 28 significant digits.
+    with localcontext() as exact:
+        exact.prec = len(rate.as_tuple().digits) + len(str(occupancy)) + 1
+        return rate * occupancy
 
 
 def rule_flags(terms: Terms, paid_in: tuple[str, ...]) -> list[tuple[str, str]]:

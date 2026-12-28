@@ -1,10 +1,11 @@
 """Tests for step 4.5. The build runs over the signed specification, with the model played by recorded replies."""
 
+from datetime import date
 from decimal import Decimal
 
 import pytest
 
-from main import FIELDS, PAID_IN, accept, gate, gate_report, load_spec, recorded_client, run_build
+from main import FIELDS, PAID_IN, accept, gate, gate_report, load_spec, recorded_client, run_build, unit_rate
 
 SPEC = load_spec()
 IDS = [case.id for case in SPEC.cases]
@@ -68,6 +69,12 @@ def test_the_unit_rate_is_worked_out_from_the_occupancy():
     assert run.outputs[0].terms.nightly_rate == Decimal("120.00")
 
 
+def test_a_rate_per_person_with_many_digits_is_multiplied_exactly():
+    # Decimal's default context keeps 28 significant digits; the given unit_rate keeps them all.
+    rate = Decimal("123456789012345678901234567.89")
+    assert unit_rate(rate, "per_person", 2) == Decimal("246913578024691357802469135.78")
+
+
 def test_the_supplier_list_agrees_with_the_signed_golden_set():
     assert all(case.agreed.currency in PAID_IN[case.supplier] for case in SPEC.cases if case.agreed.currency)
 
@@ -121,6 +128,15 @@ def test_a_guessed_release_period_blocks_the_build():
         9,
         ["critical case acme-gs-07 fails: release_days"],
     )
+
+
+def test_the_report_is_made_on_the_day_of_the_decision():
+    # Prepared and signed the day after the recorded demonstration's day, TODAY (22 January 2027).
+    later = SPEC.model_copy(update={"prepared_on": date(2027, 1, 23), "signed_on": date(2027, 1, 23)})
+    run, _ = build()
+    assert gate_report(later, run)["reasons"] == ["the specification is dated after today, 2027-01-22"]
+    report = gate_report(later, run, today=date(2027, 2, 1))
+    assert (report["passed"], report["reasons"]) == (True, [])
 
 
 # accept

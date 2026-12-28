@@ -18,6 +18,8 @@ Step 4.2 leaves terms read strictly, and a reason for each contract a person mus
 
 **The unit rate.** The catalogue prices per unit (room, suite, apartment, villa, studio) per night. A rate per unit is used as it is; a rate per person is multiplied by the occupancy, and only when the occupancy is stated. Code does the multiplication, so it can be tested; the model only reports what the contract says.
 
+**Exactly, however long the number.** `Decimal` adds and multiplies in a context, and the default context keeps only 28 significant digits: past that, `Decimal("123456789012345678901234567.89") * 2` is rounded to 246913578024691357802469135.8, and a penny is lost without an error. No real nightly rate is that long, but a model's reply can hold any text, and step 4.2 reads any number of digits. So `unit_rate` multiplies in its own context (`decimal.localcontext()`), with enough digits for the whole answer: the digits of the rate, plus those of the occupancy, plus one. A product never has more digits than its two numbers together.
+
 **Every row waits for a person.** Scope item S5 of [step 2.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/20/README.md)'s scope of work says nothing enters the catalogue until a person approves it, so every extraction becomes a **review item**: the proposed row and the checks a person must make. The queue is sorted so the riskiest work comes first:
 
 | Priority | When |
@@ -84,7 +86,7 @@ explanation: >-
 
 `main.py` holds `FIELDS`, `COSTLY_FIELDS`, the models of steps 4.1 and 4.2, `ReviewItem` and `load`. `extractions.json` holds seven invented results of step 4.2 and the currencies each supplier is paid in. Write three functions, and read `test_main.py` first:
 
-- `unit_rate(rate, basis, occupancy)`: the rate per unit, or `None`.
+- `unit_rate(rate, basis, occupancy)`: the rate per unit, or `None`, multiplied exactly.
 - `rule_flags(terms, paid_in)`: every rule broken, as (field, reason), in the docstring's wording.
 - `review_queue(extractions, currencies)`: a review item for every extraction, sorted by priority, then case id.
 
