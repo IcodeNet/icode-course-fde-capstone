@@ -162,9 +162,26 @@ def test_your_scope_has_items_in_every_list():
     assert len(found["In scope"]) >= 3 and len(found["Out of scope"]) >= 2 and len(found["Assumptions"]) >= 1
 
 
+UNTRACED = """# Scope of work: acme-excursions excursion supplier contracts
+
+## Goal
+- Cut the hand typing of age bands from supplier contracts.
+
+## In scope
+- S1: An AI that reads the suppliers' contracts and loads the prices [E8].
+- S2: Read every age band of a contract, its ages and its price [E2, E7].
+
+## Out of scope
+- O1: Writing to the booking system.
+- O2: Chasing suppliers for missing terms.
+
+## Assumptions
+- A1: The contracts mailbox can be read by a service account (confirmed by: IT lead).
+"""
+
+
 def test_the_given_scope_check_catches_a_scope_that_traces_to_nothing():
-    bad = own().replace("[E2, E7]", "[E8]")
-    assert "S1: traces to nothing in the real problem" in scope_problems(bad, BRIEF)
+    assert scope_problems(UNTRACED, BRIEF) == ["S1: traces to nothing in the real problem"]
 
 
 def test_two_critical_cases_are_enough():

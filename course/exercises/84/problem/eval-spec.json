@@ -143,7 +143,7 @@
     {
       "id": "acme-xs-06",
       "supplier": "Acme Deep Blue Divers, Pefkos",
-      "text": "Snorkel trip: adults EUR 40.00, children 6 to 15 EUR 25.00, under 6 free with an adult. Release 2 days before. We keep the full price if you cancel within 5 days of the trip; before that it costs nothing.",
+      "text": "Snorkel trip: adults EUR 40.00, children 6 to 15 EUR 25.00, under 6 free. Release 2 days before. We keep the full price if you cancel within 5 days of the trip; before that it costs nothing.",
       "traps": [
         "age bands",
         "child free",

@@ -2,11 +2,11 @@
 
 ## Concept
 
-Step 8.1 leaves acme-excursions' brief. Modules 2 and 3 turned acme-travel's brief into a scope and a signed specification; this step does both again, in one step, with the rules you already have. The difference is in the specification: a reading now holds a list of age bands, not one nightly rate, so the golden set's traps and its consistency rules change.
+Step 8.1 leaves acme-excursions' brief. Modules 2 and 3 turned acme-travel's brief into a scope and a signed specification; this step does both again, in one step: the specification with step 3.2's rules, adapted, and the scope with short checks taken from step 2.1's (listed under **The scope** below). The difference is in the specification: a reading now holds a list of age bands, not one nightly rate, so the golden set's traps and its consistency rules change.
 
 ## Theory
 
-**The scope.** `scope-of-work.md` has [step 2.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/20/README.md)'s four sections, and the given `scope_problems` checks it with step 2.1's rules, short: items with their ids, every item in scope citing the brief's real problem, two exclusions or more, and every assumption confirmed by a role.
+**The scope.** `scope-of-work.md` has [step 2.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/20/README.md)'s four sections, and the given `scope_problems` runs short checks taken from step 2.1's, and only these: the four sections in order and none empty, items with their ids, every item in scope citing the brief's real problem, two exclusions or more, and every assumption confirmed by a role. Step 2.1's other rules, such as an id used twice, a Goal too short, or an item both in and out of scope, are not checked here: read your scope against them yourself.
 
 **The specification.** `eval-spec.json` is acme-excursions' golden set: ten invented contracts, their agreed readings and their traps, signed by the contracts lead. Its check is [step 3.2](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/32/README.md)'s, adapted:
 - Each of the four traps (age bands, child free, no cut-off, cancellation in a sentence) is covered twice, and one case is clean. Step 3.2 asked for two clean cases and three critical ones in a set of thirty; this set of ten asks for one clean case and two critical ones, so that the minimums stay a small share of the set.

@@ -1,8 +1,9 @@
 """Step 8.2: scope and success criteria.
 
 Step 8.1 leaves acme-excursions' brief, signed by the sponsor. This step does Modules 2 and 3 again, faster: you write
-the scope of work in `scope-of-work.md`, checked by step 2.1's rules (given here), and two functions that check the
-signed evaluation specification for contracts that price per person by age band. Run it with `python main.py`.
+the scope of work in `scope-of-work.md`, checked by short checks taken from step 2.1's (given here; the lesson lists
+them), and two functions that check the signed evaluation specification for contracts that price per person by age
+band. Run it with `python main.py`.
 """
 
 import json
@@ -102,8 +103,9 @@ def sections(text: str) -> dict[str, list[str]]:
 
 
 def scope_problems(scope: str, brief: str) -> list[str]:
-    """Step 2.1's rules, short: four sections, each item with its id, every item in scope citing the brief's real
-    problem, two exclusions or more, and every assumption confirmed by a role on the map. Given: nothing to write."""
+    """Short checks taken from step 2.1's, and only these: four sections, each item with its id, every item in scope
+    citing the brief's real problem, two exclusions or more, and every assumption confirmed by a role on the map.
+    Given: nothing to write."""
     headings = [line[3:].strip() for line in scope.splitlines() if line.startswith("## ")]
     if headings != list(SCOPE_SECTIONS):
         return [f"the scope's sections are {', '.join(SCOPE_SECTIONS)}, in this order"]

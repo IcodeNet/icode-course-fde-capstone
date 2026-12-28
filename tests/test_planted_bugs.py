@@ -1783,8 +1783,14 @@ PLANTED = [
     (
         "80",
         "a share inside a longer number counts",
-        'rf"(?<![0-9.]){share}%"',
+        'rf"(?<![-0-9.]){share}%"',
         'rf"{share}%"',
+    ),
+    (
+        "80",
+        "a minus sign before a share is not part of the number",
+        'rf"(?<![-0-9.]){share}%"',
+        'rf"(?<![0-9.]){share}%"',
     ),
     (
         "80",

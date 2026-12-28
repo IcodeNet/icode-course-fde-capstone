@@ -64,12 +64,16 @@ def test_a_trap_given_twice_counts_by_its_first_line():
     assert traps(new)["T1"].startswith("Building what the sponsor")
 
 
-def test_the_given_update_changes_t3_and_adds_two():
-    assert pattern_changes(V1, (HERE / "pattern.md").read_text(encoding="utf-8")) == [
-        "T3: changed",
-        "T6: added",
-        "T7: added",
-    ]
+def test_an_update_like_the_finished_one_changes_t3_and_adds_two():
+    t5 = "- T5: Counting a launch as success when people try the tool once and never come back [F6]"
+    new = V1.replace(
+        "as the rate for a room [F2]", "as the rate for a room, or a child's price as an adult's [F2, X2]"
+    ).replace(
+        t5,
+        t5 + "\n- T6: Assuming one price per unit or per person, when suppliers draw age bands their own way [X1, X5]"
+        "\n- T7: Pricing a party without checking that every age falls in a band [X3, X4]",
+    )
+    assert pattern_changes(V1, new) == ["T3: changed", "T6: added", "T7: added"]
 
 
 # update_problems

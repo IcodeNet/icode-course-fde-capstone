@@ -6,7 +6,11 @@ Steps 8.1 to 8.3 run the engagement again with the kit. acme-excursions' demo an
 
 ## Theory
 
-**Demo and handover, with your own checks.** This step's folder holds `demo-script.md` and `handover/README.md`: the kit's two starters, filled with acme-excursions' name, as step 7.2's `new_engagement` writes them. Step 7.2's run writes its folder in a temporary folder that is gone afterwards, so these copies are the ones you keep. Write acme-excursions' demo script and handover pack in them, and check them with the code you wrote in [step 5.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/50/README.md) and [step 6.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/60/README.md). This step's tests do not check them: you have the checks, and running them on a new customer's documents is the reuse this module is about.
+**Demo and handover, with your own checks.** You write two more documents in this step's folder, which holds their starters: `demo-script.md` and `handover/README.md`, the kit's starters filled with acme-excursions' name, as step 7.2's `new_engagement` writes them. Step 7.2's run writes its folder in a temporary folder that is gone afterwards, so these are the copies you keep; the solution holds a finished example of each. This step's tests check only that each starter has the solution's title and headings. You check what you write with your own code of [step 5.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/50/README.md) and [step 6.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/60/README.md), in a copy, changed in these places only:
+- Step 5.1's `script_problems`: `CONTRACT_ID` also matches acme-excursions' ids, such as `acme-xs-13`; `FIELD_WORDS` gains `"price_bands": "age bands"` and `"cut_off_days": "cut-off"`; and the week is this folder's `pilot-week.json`, acme-excursions' gate result and this week's six contracts.
+- Step 6.1's `pack_problems`: acme-excursions' pack in this course is `handover/README.md` and the signed specification, `handover/evals/eval-spec.json` (given). Drop `runbook.md`, `evals/README.md`, `decisions/` and `access.md` from `PARTS`, because this course writes no runbook, evals guide, decision records or access rules for acme-excursions; and read "not a role at acme-travel" as acme-excursions.
+
+Running your checks on a new customer's documents is the reuse this module is about, and what you had to change in them is a finding for the pattern too.
 
 **The pattern, updated.** `pattern-v1.md` is [step 7.1](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/70/README.md)'s pattern; `pattern.md` is yours to update. `findings.json` now holds both engagements' findings: F1 to F8 from acme-travel, X1 to X5 from acme-excursions. The update keeps every rule of step 7.1, whose check is given here as it is, and two more: at least one trap ties to what acme-excursions taught, and the evidence cites both engagements, so the next reader sees that each trap held at more than one customer, or where it came from.
 
@@ -53,7 +57,7 @@ explanation: >-
 
 ## Hands-on
 
-`main.py` holds step 7.1's constants, models and checks as they are (`trap_problems`, `pattern_problems`), `load_findings` and `traps`. `pattern-v1.md` is step 7.1's pattern, `findings.json` both engagements' findings, and `demo-script.md` and `handover/README.md` the kit's starters for the demo and the handover, which you write and check with your own code. Write two functions and the update, and read `test_main.py` first:
+`main.py` holds step 7.1's constants, models and checks as they are (`trap_problems`, `pattern_problems`), `load_findings` and `traps`. `pattern-v1.md` is step 7.1's pattern, `findings.json` both engagements' findings, `pilot-week.json` acme-excursions' week for the demo's check, and `demo-script.md` and `handover/README.md` the starters you write and check with your own code, as above. Write two functions, the update, the demo script and the handover README, and read `test_main.py` first:
 
 - `pattern_changes(old, new)`: the traps removed, changed and added.
 - `update_problems(new, findings, customers)`: every problem with the update.

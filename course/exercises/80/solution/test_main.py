@@ -125,6 +125,15 @@ def test_the_data_gives_every_share_as_a_whole_number():
     ]
 
 
+def test_a_minus_sign_is_part_of_the_number_but_a_bullet_is_not():
+    text = brief(Data="- In a sample of 40: -55% price by age band, 23% let a child go free [profile].")
+    assert brief_problems(text, NOTES, SHARES) == ["Data: does not give the share for age bands, 55%"]
+    assert (
+        brief_problems(brief(Data="- 55% price by age band, and 23% let a child go free [profile]."), NOTES, SHARES)
+        == []
+    )
+
+
 @pytest.mark.parametrize(
     ("owner", "problems"),
     [

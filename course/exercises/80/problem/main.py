@@ -95,8 +95,8 @@ def brief_problems(brief: str, notes: dict[str, str], shares: dict[str, int]) ->
       "<name>: not a note"
     - Stated problem citing no note: "Stated problem: cites no note"
     - Each line of Real problem, numbered from 1, citing no event: "Real problem, line <n>: cites no event"
-    - Each trap of shares whose "<share>%" Data does not hold as a whole number: "Data: does not give the share for
-      <trap>, <share>%"
+    - Each trap of shares whose "<share>%" Data does not hold as a whole number, with no digit, point or minus sign
+      just before it ("-55%" is not 55%; "- 55%" is): "Data: does not give the share for <trap>, <share>%"
     - Owner: not exactly one line: "Owner: name one role". The line is read without a leading "- ", as in step 1.4;
       one that is then the engineer: "Owner: the forward deployed engineer leaves; name a role at acme-excursions";
       one not in STAKEHOLDERS: "Owner: <the line read> is not a role at acme-excursions"

@@ -15,7 +15,7 @@ There is no hands-on in this step. `notes.md` is yours to fill in.
 ### 8.2 · Scope and success criteria
 
 - **The problem.** The specification's shape depends on how the customer prices.
-- **Our approach.** Step 2.1's scope and step 3.2's specification rules, with new traps and readings that agree with them both ways.
+- **Our approach.** Short checks from step 2.1 on the scope, step 3.2's specification rules adapted, with new traps and readings that agree with them both ways.
 - **On a real engagement?** Yes, with the customer's contracts lead agreeing every reading.
 
 ### 8.3 · The build, adapted
@@ -60,8 +60,9 @@ prompt: In your own words, what can you now show an employer or a customer at th
 answer: >-
   Two engagements run from discovery to handover: every document of the first checked by tests; for the second, the
   brief, scope, signed specification, adapted build and updated pattern checked by tests, and the demo script and
-  handover pack checked with my own code of steps 5.1 and 6.1; a build that passes a signed gate, and a pattern with a starter kit that made the second engagement faster: the evidence that I can find the
-  real problem, agree it, build it, and leave something the next team can use.
+  handover README checked with my own code of steps 5.1 and 6.1, adapted; a build that passes a signed gate, and a
+  pattern with a starter kit that made the second engagement faster: the evidence that I can find the real problem,
+  agree it, build it, and leave something the next team can use.
 explanation: >-
   That is the forward deployed engineer's job, end to end.
 ```
