@@ -1,0 +1,12 @@
+{
+  "_about": "Invented profile of 40 supplier contracts from acme-excursions' mailbox this season: how many hold each trap. Every supplier, price and term is made up.",
+  "customer": "acme-excursions",
+  "contracts": 40,
+  "traps": {
+    "age bands": 22,
+    "cancellation in a sentence": 10,
+    "child free": 9,
+    "no cut-off": 7,
+    "no currency": 4
+  }
+}

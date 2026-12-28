@@ -1,0 +1,63 @@
+{
+  "_about": "Invented: acme-excursions' pilot week, for checking the demo script with your own code of step 5.1. Step 8.3's gate result (10 of 10 at a pass mark of 90%, accepted by the contracts lead), the ten cases of the signed golden set of step 8.2, and this week's six contracts as the adapted build read them.",
+  "customer": "acme-excursions",
+  "build": "v0.1",
+  "cases_passed": 10,
+  "cases": 10,
+  "pass_mark_percent": 90,
+  "accepted_by": "contracts lead",
+  "golden_set": [
+    "acme-xs-01",
+    "acme-xs-02",
+    "acme-xs-03",
+    "acme-xs-04",
+    "acme-xs-05",
+    "acme-xs-06",
+    "acme-xs-07",
+    "acme-xs-08",
+    "acme-xs-09",
+    "acme-xs-10"
+  ],
+  "contracts": [
+    {
+      "id": "acme-xs-11",
+      "supplier": "Acme Blue Cave Boats, Lindos",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-xs-12",
+      "supplier": "Acme Jeep Safaris, Kolymbia",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-xs-13",
+      "supplier": "Acme Deep Blue Divers, Pefkos",
+      "flagged": [
+        "cut_off_days"
+      ],
+      "for_person": null
+    },
+    {
+      "id": "acme-xs-14",
+      "supplier": "Acme Old Town Walks, Rhodes Town",
+      "flagged": [],
+      "for_person": null
+    },
+    {
+      "id": "acme-xs-15",
+      "supplier": "Acme Lindos Horse Rides, Lindos",
+      "flagged": [
+        "price_bands"
+      ],
+      "for_person": null
+    },
+    {
+      "id": "acme-xs-16",
+      "supplier": "Acme Blue Cave Boats, Lindos",
+      "flagged": [],
+      "for_person": null
+    }
+  ]
+}

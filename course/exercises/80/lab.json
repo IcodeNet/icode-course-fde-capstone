@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Discovery with the starter kit",
+  "description": "Start acme-excursions' engagement in the folder the starter kit made: work out the traps' shares from a profile of 40 contracts and check the discovery brief you write from the notes, with step 1.4's rules and less guidance.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement trap_shares and brief_problems in main.py, write your brief in discovery-brief.md, then run the tests."
+}

@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "title": "Recap: what we learned",
+  "description": "What each Module 8 step solved, what changes on a real engagement, and an optional, untested stretch: the starter kit run on any portfolio project you pick. No hands-on.",
+  "runtime": "python",
+  "entry": "notes.md",
+  "isRecap": true,
+  "task": "Read the recap and note your takeaways in notes.md, then go on. This step has no tests to run."
+}

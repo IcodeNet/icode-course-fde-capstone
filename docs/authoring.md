@@ -64,8 +64,13 @@ Every folder ID this course uses, with its learner number. Add a line when a ste
 | `72` | 7.2 | A starter kit for the next engagement |
 | `74` | 7.3 | Needs that keep coming back |
 | `79` | 7.4 | Recap: what we learned (Module 7) |
+| `80` | 8.1 | Discovery with the starter kit |
+| `82` | 8.2 | Scope and success criteria |
+| `84` | 8.3 | The build, adapted |
+| `86` | 8.4 | Demo, handover and the pattern updated |
+| `89` | 8.5 | Recap: what we learned (Module 8) |
 
-The free IDs `03`–`08`, `11`, `13`, `15`, `17`, `18`, `21`, `23`, `25`–`28`, `31`, `33`, `35`–`38`, `41`, `43`, `45`, `47`, `51`, `53`, `55`–`58`, `61`, `63`, `65`–`68`, `71`, `73` and `75`–`78` leave room for a step added to Modules 0 to 7 later. [The course plan](course-plan.md) gives the IDs of Module 8, coming soon; they are reserved here as each module is written.
+The free IDs `03`–`08`, `11`, `13`, `15`, `17`, `18`, `21`, `23`, `25`–`28`, `31`, `33`, `35`–`38`, `41`, `43`, `45`, `47`, `51`, `53`, `55`–`58`, `61`, `63`, `65`–`68`, `71`, `73`, `75`–`78`, `81`, `83`, `85`, `87` and `88` leave room for a step added to any module later.
 
 ## Plan the course
 

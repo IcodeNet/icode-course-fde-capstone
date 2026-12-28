@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Scope and success criteria",
+  "description": "Write acme-excursions' scope of work, checked by step 2.1's rules, and check its signed evaluation specification for contracts that price per person by age band: every trap covered, readings that agree with their traps, critical cases and the contracts lead's signature.",
+  "runtime": "python",
+  "entry": "main.py",
+  "task": "Implement coverage and spec_problems in main.py, write your scope in scope-of-work.md, then run the tests."
+}
