@@ -14,7 +14,7 @@
 
 **Nothing over anything, all or none.** The kit refuses a folder that already holds files, so it can never overwrite someone's work. It fills every template first and checks that each JSON file is still valid JSON. Then it writes every file into a staging folder beside the target and renames that folder into place only when every file is written (an empty target folder is taken away just before, because Windows refuses a rename onto any folder); if a write fails, the staging folder is removed and the target is as it was, so the same call can simply be run again. Two people making the same folder at once cannot mix their files either: each writes into a staging folder of its own. This is step 4.4's all-or-none load, applied to files.
 
-**The second engagement.** Module 8, the capstone ([coming soon](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-8--capstone-advanced-a-second-engagement)), starts acme-excursions, a new customer, with this kit: `python main.py` shows the folder it makes, in a temporary folder that is removed afterwards, and Module 8 starts from its own copy.
+**The second engagement.** [Module 8](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/80/README.md), the capstone, starts acme-excursions, a new customer, with this kit: `python main.py` shows the folder it makes, in a temporary folder that is removed afterwards, and Module 8 starts from its own copy.
 
 **What the code checks, and what it cannot.** The tests check the filling, the names, the refusals and that the documents keep their headings. Whether the templates hold the right documents is the pattern's question, reviewed in step 7.1.
 

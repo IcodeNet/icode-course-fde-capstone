@@ -27,7 +27,7 @@ Step 4.2 leaves terms read strictly, and a reason for each contract a person mus
 | 2 | Any other check |
 | 3 | Nothing to check: approve as read |
 
-Human approval for agents' actions is taught in depth in [LangChain and LangGraph](https://github.com/IcodeNet/langchain-langgraph-course) and in [course 3, MCP servers and agent skills for customer systems](https://github.com/IcodeNet/icode-course-fde-agents), coming soon; here the approval is one field on a review item, which step 4.4 refuses to load without.
+Human approval for agents' actions is taught in depth in [LangChain and LangGraph](https://github.com/IcodeNet/langchain-langgraph-course) and in [course 3, MCP servers and agent skills for customer systems](https://github.com/IcodeNet/icode-course-fde-agents); here the approval is one field on a review item, which step 4.4 refuses to load without.
 
 **What the code checks, and what it cannot.** The rules catch what is impossible or unstated. A rate that is possible and wrong, such as 142.00 where the contract says 124.00, passes every rule: that is the golden set's job in step 4.5, and the reviewer's.
 

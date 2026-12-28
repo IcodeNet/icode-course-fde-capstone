@@ -66,4 +66,4 @@ explanation: >-
 - [Design Patterns](https://en.wikipedia.org/wiki/Design_Patterns), the form taken into software
 - [Python: pathlib](https://docs.python.org/3/library/pathlib.html), the folders and files of the starter kit
 
-**Next:** [Module 8](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/docs/course-plan.md#module-8--capstone-advanced-a-second-engagement), the capstone: a second engagement, for acme-excursions, coming soon.
+**Next:** [Module 8](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/80/README.md), the capstone: a second engagement, for acme-excursions.
