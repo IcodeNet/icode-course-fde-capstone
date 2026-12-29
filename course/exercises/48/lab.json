@@ -4,5 +4,6 @@
   "description": "Run the whole thin build (extraction, strict reading, rules and the unit rate) over the signed specification's golden set on recorded replies, score it with step 3.3's gate, write the gate report, and let only the contracts lead accept a build that passed.",
   "runtime": "python",
   "entry": "main.py",
-  "task": "Implement run_build, gate_report and accept in main.py, then run the tests."
+  "task": "Implement run_build, gate_report and accept in main.py, then run the tests.",
+  "testTimeoutSeconds": 20
 }
