@@ -66,6 +66,6 @@ explanation: >-
 - UK Information Commissioner's Office, "UK GDPR guidance and resources", at `ico.org.uk`: what a contract with a processor must cover
 - [Calling frontier models in production, step 5.5](https://github.com/IcodeNet/icode-course-fde-models/blob/main/course/exercises/56/README.md): the fallback provider whose data flow step 2.2 checks
 - [Ship it in the customer's environment](https://github.com/IcodeNet/icode-course-fde-ship), course 7 of the track: keeping data where the rules say it must stay
-- [Pydantic: models](https://docs.pydantic.dev/latest/concepts/models/), the models behind the register, the map and the plan
+- [Pydantic: models](https://pydantic.dev/docs/validation/latest/concepts/models/), the models behind the register, the map and the plan
 
 **Next:** Module 3 ([step 3.1, "From 'accurate' to criteria you can measure"](https://github.com/IcodeNet/icode-course-fde-capstone/blob/main/course/exercises/30/README.md)), success criteria written as evals: the draft criteria become a golden set and a pass mark that the contracts lead signs.
