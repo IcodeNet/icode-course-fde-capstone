@@ -61,7 +61,7 @@ explanation: >-
 - [Production Python for AI engineers](https://github.com/IcodeNet/icode-course-fde-python), course 1 of the track: the Pydantic models and tests that this course uses without teaching again
 - [Calling frontier models in production](https://github.com/IcodeNet/icode-course-fde-models), step 6.2: `Decimal` money
 - [AI Agents and Evals](https://github.com/IcodeNet/icode-course-agents-evals): golden sets and metrics, the ideas behind Module 3
-- [Pydantic: models](https://docs.pydantic.dev/latest/concepts/models/), how `model_validate` and `model_copy` work
+- [Pydantic: models](https://pydantic.dev/docs/validation/latest/concepts/models/), how `model_validate` and `model_copy` work
 - [Python: decimal](https://docs.python.org/3/library/decimal.html), why money is a `Decimal` and not a `float`
 
 **Next:** Module 1, discovery: interview notes as evidence, the workflow and the data as they really are, and a discovery brief that names the real problem.
